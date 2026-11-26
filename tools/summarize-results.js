@@ -8,7 +8,8 @@ const md = readFileSync(new URL('../docs/RESULTS.md', import.meta.url), 'utf8');
 const rows = md
   .split('\n')
   .filter((l) => l.startsWith('| ') && /\(seed \d+\)/.test(l))
-  .map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
+  .map((l) => l.split('|').slice(1, -1).map((c) => c.trim()))
+  .filter((c) => c.length >= 13);
 
 const num = (s) => {
   const m = /−?-?[\d.]+/.exec(s.replace('−', '-'));

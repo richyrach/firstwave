@@ -1,0 +1,4642 @@
+{
+ "meta": {
+  "date": "2026-11-26",
+  "phones": 400,
+  "seeds": [
+   1,
+   2
+  ]
+ },
+ "rows": [
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "la-m7",
+     "name": "Los Angeles M7.0 (hypothetical)",
+     "mw": 7
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 8,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 6.700000000000292,
+     "locationErrorKm": 0.15058080466156856,
+     "depthErrorKm": -1,
+     "originTimeErrorS": 0.27746052674552146,
+     "mw": 6.659999999999957,
+     "magnitudeError": -0.3400000000000434,
+     "radiusAwareKm": 291.5425743594824,
+     "radiusActionKm": 91.82625578796433,
+     "nPhones": 67
+    },
+    "final": {
+     "issuedAtS": 67.10000000000076,
+     "locationErrorKm": 1.0496891992319168,
+     "depthErrorKm": -5,
+     "originTimeErrorS": 0.892307610311649,
+     "mw": 7.099999999999958,
+     "magnitudeError": 0.0999999999999579,
+     "radiusAwareKm": 318.1747074654595,
+     "radiusActionKm": 156.71105895398796,
+     "nPhones": 375
+    },
+    "needAction": 301,
+    "timely": 220,
+    "late": 81,
+    "missed": 0,
+    "warningMedianS": 2.439476143918778,
+    "warningP90S": 38.5288729173189,
+    "overAlerted": 20,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 29,
+      "mmiMedian": 7.843573383392155,
+      "alertedShare": 1,
+      "warningMedianS": -2.6587972191525004,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 79,
+      "mmiMedian": 7.530521797544974,
+      "alertedShare": 1,
+      "warningMedianS": -0.3327098107875024,
+      "timelyShare": 0.35443037974683544
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 111,
+      "mmiMedian": 6.995241056797231,
+      "alertedShare": 1,
+      "warningMedianS": 3.041134020623547,
+      "timelyShare": 0.990990990990991
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 43,
+      "mmiMedian": 5.720357719849201,
+      "alertedShare": 1,
+      "warningMedianS": 12.970144137873127,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 121,
+      "mmiMedian": 4.011264205079017,
+      "alertedShare": 1,
+      "warningMedianS": 42.77067036659371,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 17,
+      "mmiMedian": 3.486062165815536,
+      "alertedShare": 1,
+      "warningMedianS": 51.58583333986523,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 390,
+     "quakeTriggers": 390,
+     "falseTriggers": 0,
+     "rejected": 1,
+     "armedAtOrigin": 398
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "la-m7",
+     "name": "Los Angeles M7.0 (hypothetical)",
+     "mw": 7
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 5,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 6.1000000000002945,
+     "locationErrorKm": 0.8622928950681881,
+     "depthErrorKm": -3,
+     "originTimeErrorS": 0.60790121414741,
+     "mw": 6.0999999999999615,
+     "magnitudeError": -0.9000000000000385,
+     "radiusAwareKm": 199.83150510097403,
+     "radiusActionKm": 52.349230455092766,
+     "nPhones": 52
+    },
+    "final": {
+     "issuedAtS": 11.500000000000275,
+     "locationErrorKm": 0.4681334329874024,
+     "depthErrorKm": -3,
+     "originTimeErrorS": 0.5846341439262708,
+     "mw": 7.079999999999951,
+     "magnitudeError": 0.07999999999995122,
+     "radiusAwareKm": 394.187762625279,
+     "radiusActionKm": 152.903453091767,
+     "nPhones": 183
+    },
+    "needAction": 266,
+    "timely": 200,
+    "late": 66,
+    "missed": 0,
+    "warningMedianS": 3.14978301790147,
+    "warningP90S": 38.25059873158804,
+    "overAlerted": 0,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 25,
+      "mmiMedian": 7.8575107974618845,
+      "alertedShare": 1,
+      "warningMedianS": -1.873203217169877,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 85,
+      "mmiMedian": 7.407756240260021,
+      "alertedShare": 1,
+      "warningMedianS": 0.006006090330485492,
+      "timelyShare": 0.5176470588235295
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 83,
+      "mmiMedian": 6.78756866092861,
+      "alertedShare": 1,
+      "warningMedianS": 4.001483502183788,
+      "timelyShare": 1
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 49,
+      "mmiMedian": 5.553728532381493,
+      "alertedShare": 1,
+      "warningMedianS": 13.898834966471096,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 143,
+      "mmiMedian": 3.9757944729292154,
+      "alertedShare": 1,
+      "warningMedianS": 41.898616864474576,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 15,
+      "mmiMedian": 3.4551751169431473,
+      "alertedShare": 1,
+      "warningMedianS": 54.94667775345052,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 389,
+     "quakeTriggers": 389,
+     "falseTriggers": 0,
+     "rejected": 0,
+     "armedAtOrigin": 398
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "northridge-1994",
+     "name": "Northridge 1994, M6.7",
+     "mw": 6.7
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 6,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 7.000000000000291,
+     "locationErrorKm": 1.148763790715505,
+     "depthErrorKm": -2,
+     "originTimeErrorS": 0.42647419721462265,
+     "mw": 6.659999999999957,
+     "magnitudeError": -0.040000000000043556,
+     "radiusAwareKm": 286.33930047681133,
+     "radiusActionKm": 91.49896858343709,
+     "nPhones": 30
+    },
+    "final": {
+     "issuedAtS": 17.000000000000274,
+     "locationErrorKm": 1.5198832822183916,
+     "depthErrorKm": -4,
+     "originTimeErrorS": 0.8115840951153608,
+     "mw": 6.719999999999959,
+     "magnitudeError": 0.019999999999958717,
+     "radiusAwareKm": 248.1002924509994,
+     "radiusActionKm": 98.79140852763157,
+     "nPhones": 217
+    },
+    "needAction": 236,
+    "timely": 196,
+    "late": 40,
+    "missed": 0,
+    "warningMedianS": 3.4354639869390224,
+    "warningP90S": 10.666038091676757,
+    "overAlerted": 2,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 7,
+      "mmiMedian": 7.4497664005313045,
+      "alertedShare": 1,
+      "warningMedianS": -1.9239779568751958,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 50,
+      "mmiMedian": 7.100496501462842,
+      "alertedShare": 1,
+      "warningMedianS": -0.30144616882008446,
+      "timelyShare": 0.34
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 136,
+      "mmiMedian": 6.3774754692693385,
+      "alertedShare": 1,
+      "warningMedianS": 3.5905181644422903,
+      "timelyShare": 1
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 34,
+      "mmiMedian": 5.197310949967433,
+      "alertedShare": 1,
+      "warningMedianS": 9.275622548948132,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 64,
+      "mmiMedian": 4.091297296677372,
+      "alertedShare": 1,
+      "warningMedianS": 26.86758720670157,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 109,
+      "mmiMedian": 3.3559646443960576,
+      "alertedShare": 1,
+      "warningMedianS": 52.97560514473866,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 365,
+     "quakeTriggers": 365,
+     "falseTriggers": 0,
+     "rejected": 2,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "northridge-1994",
+     "name": "Northridge 1994, M6.7",
+     "mw": 6.7
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 7,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 6.600000000000293,
+     "locationErrorKm": 3.295597752477076,
+     "depthErrorKm": -4,
+     "originTimeErrorS": 0.8762315967765364,
+     "mw": 6.279999999999958,
+     "magnitudeError": -0.42000000000004256,
+     "radiusAwareKm": 222.56352001204505,
+     "radiusActionKm": 61.637619019620615,
+     "nPhones": 18
+    },
+    "final": {
+     "issuedAtS": 15.60000000000026,
+     "locationErrorKm": 1.1579428853908487,
+     "depthErrorKm": -6,
+     "originTimeErrorS": 0.9520649810264334,
+     "mw": 6.639999999999957,
+     "magnitudeError": -0.06000000000004313,
+     "radiusAwareKm": 266.8218412850365,
+     "radiusActionKm": 89.9072781612631,
+     "nPhones": 190
+    },
+    "needAction": 208,
+    "timely": 185,
+    "late": 23,
+    "missed": 0,
+    "warningMedianS": 4.360887353330185,
+    "warningP90S": 11.868226543506504,
+    "overAlerted": 2,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 4,
+      "mmiMedian": 7.184324344835134,
+      "alertedShare": 1,
+      "warningMedianS": -1.8577107055298483,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 44,
+      "mmiMedian": 6.926253924045192,
+      "alertedShare": 1,
+      "warningMedianS": 0.10169238627661814,
+      "timelyShare": 0.5681818181818182
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 120,
+      "mmiMedian": 6.1161038244486665,
+      "alertedShare": 1,
+      "warningMedianS": 4.468400825703467,
+      "timelyShare": 1
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 36,
+      "mmiMedian": 5.058955853971528,
+      "alertedShare": 1,
+      "warningMedianS": 9.681857929253116,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 78,
+      "mmiMedian": 3.9233421104359136,
+      "alertedShare": 1,
+      "warningMedianS": 27.8491038690507,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 118,
+      "mmiMedian": 3.3127165441589446,
+      "alertedShare": 1,
+      "warningMedianS": 52.40280277118765,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 361,
+     "quakeTriggers": 361,
+     "falseTriggers": 0,
+     "rejected": 3,
+     "armedAtOrigin": 399
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "loma-prieta-1989",
+     "name": "Loma Prieta 1989, M6.9",
+     "mw": 6.9
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 6,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 8.800000000000285,
+     "locationErrorKm": 2.591535381158766,
+     "depthErrorKm": 6,
+     "originTimeErrorS": -0.6326928004383383,
+     "mw": 6.999999999999955,
+     "magnitudeError": 0.09999999999995435,
+     "radiusAwareKm": 363.153885389238,
+     "radiusActionKm": 137.41884297633078,
+     "nPhones": 33
+    },
+    "final": {
+     "issuedAtS": 67.30000000000075,
+     "locationErrorKm": 6.043531804382119,
+     "depthErrorKm": -16,
+     "originTimeErrorS": 0.8550600711153926,
+     "mw": 7.159999999999957,
+     "magnitudeError": 0.25999999999995627,
+     "radiusAwareKm": 340.6430539384928,
+     "radiusActionKm": 168.44476218057025,
+     "nPhones": 376
+    },
+    "needAction": 232,
+    "timely": 211,
+    "late": 21,
+    "missed": 0,
+    "warningMedianS": 16.75409802828701,
+    "warningP90S": 36.31223708706247,
+    "overAlerted": 29,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 13,
+      "mmiMedian": 7.39968390983319,
+      "alertedShare": 1,
+      "warningMedianS": -2.6143289366278344,
+      "timelyShare": 0
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 59,
+      "mmiMedian": 6.5269095148928775,
+      "alertedShare": 1,
+      "warningMedianS": 1.4739446831695666,
+      "timelyShare": 0.864406779661017
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 155,
+      "mmiMedian": 4.924725826058563,
+      "alertedShare": 1,
+      "warningMedianS": 17.258914268753347,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 161,
+      "mmiMedian": 3.9060508166724683,
+      "alertedShare": 1,
+      "warningMedianS": 40.07797193391964,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 12,
+      "mmiMedian": 3.3890430525632045,
+      "alertedShare": 1,
+      "warningMedianS": 54.088225443133794,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 389,
+     "quakeTriggers": 389,
+     "falseTriggers": 0,
+     "rejected": 2,
+     "armedAtOrigin": 399
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "loma-prieta-1989",
+     "name": "Loma Prieta 1989, M6.9",
+     "mw": 6.9
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 7,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 8.100000000000287,
+     "locationErrorKm": 2.0499027225737962,
+     "depthErrorKm": -12,
+     "originTimeErrorS": 1.3562109197220904,
+     "mw": 6.4999999999999565,
+     "magnitudeError": -0.4000000000000439,
+     "radiusAwareKm": 257.58501691325364,
+     "radiusActionKm": 77.87157614075113,
+     "nPhones": 19
+    },
+    "final": {
+     "issuedAtS": 74.00000000000037,
+     "locationErrorKm": 1.591447937361878,
+     "depthErrorKm": -16,
+     "originTimeErrorS": 1.3366579825701734,
+     "mw": 6.859999999999961,
+     "magnitudeError": -0.040000000000039115,
+     "radiusAwareKm": 239.60506590083241,
+     "radiusActionKm": 117.9813520807329,
+     "nPhones": 380
+    },
+    "needAction": 202,
+    "timely": 187,
+    "late": 15,
+    "missed": 0,
+    "warningMedianS": 16.290680072182806,
+    "warningP90S": 35.522512680618796,
+    "overAlerted": 32,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 12,
+      "mmiMedian": 7.156951330560075,
+      "alertedShare": 1,
+      "warningMedianS": -1.7408262516409239,
+      "timelyShare": 0
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 65,
+      "mmiMedian": 6.523766803990657,
+      "alertedShare": 1,
+      "warningMedianS": 1.7544068139045699,
+      "timelyShare": 0.9538461538461539
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 129,
+      "mmiMedian": 4.774542270813027,
+      "alertedShare": 1,
+      "warningMedianS": 17.559681369152273,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 182,
+      "mmiMedian": 3.842143171741723,
+      "alertedShare": 1,
+      "warningMedianS": 41.10501418331921,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 12,
+      "mmiMedian": 3.3544795555053364,
+      "alertedShare": 1,
+      "warningMedianS": 53.15342627798389,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 389,
+     "quakeTriggers": 389,
+     "falseTriggers": 0,
+     "rejected": 4,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "seattle-m7",
+     "name": "Seattle M7.0 (hypothetical)",
+     "mw": 7
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 8,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 4.7000000000002995,
+     "locationErrorKm": 0.4131243533491668,
+     "depthErrorKm": -2,
+     "originTimeErrorS": 0.3888652692699135,
+     "mw": 6.139999999999961,
+     "magnitudeError": -0.8600000000000394,
+     "radiusAwareKm": 205.00204823292734,
+     "radiusActionKm": 55.06177830466186,
+     "nPhones": 48
+    },
+    "final": {
+     "issuedAtS": 72.30000000000047,
+     "locationErrorKm": 0.42734937084548674,
+     "depthErrorKm": -2,
+     "originTimeErrorS": 0.3804742456675536,
+     "mw": 7.099999999999958,
+     "magnitudeError": 0.0999999999999579,
+     "radiusAwareKm": 329.2678492507548,
+     "radiusActionKm": 156.8258779620919,
+     "nPhones": 367
+    },
+    "needAction": 207,
+    "timely": 100,
+    "late": 107,
+    "missed": 0,
+    "warningMedianS": -0.16868586860099288,
+    "warningP90S": 38.969597310192846,
+    "overAlerted": 21,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 60,
+      "mmiMedian": 8.145769040898333,
+      "alertedShare": 1,
+      "warningMedianS": -1.9104385135125184,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 67,
+      "mmiMedian": 7.891149683786951,
+      "alertedShare": 1,
+      "warningMedianS": -0.5852659902388764,
+      "timelyShare": 0.29850746268656714
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 42,
+      "mmiMedian": 6.759020916876176,
+      "alertedShare": 1,
+      "warningMedianS": 5.493166177263085,
+      "timelyShare": 1
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 3,
+      "mmiMedian": 5.540688275595308,
+      "alertedShare": 1,
+      "warningMedianS": 13.191658762361442,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 96,
+      "mmiMedian": 4.030477763391041,
+      "alertedShare": 1,
+      "warningMedianS": 49.00438299098575,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 132,
+      "mmiMedian": 3.6180408074949884,
+      "alertedShare": 1,
+      "warningMedianS": 55.9996770085956,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 375,
+     "quakeTriggers": 375,
+     "falseTriggers": 0,
+     "rejected": 2,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "seattle-m7",
+     "name": "Seattle M7.0 (hypothetical)",
+     "mw": 7
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 7,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 4.6000000000003,
+     "locationErrorKm": 0.5676161624134799,
+     "depthErrorKm": 0,
+     "originTimeErrorS": 0.11630280476636035,
+     "mw": 5.999999999999962,
+     "magnitudeError": -1.0000000000000382,
+     "radiusAwareKm": 187.78556312599903,
+     "radiusActionKm": 48.24338801290651,
+     "nPhones": 50
+    },
+    "final": {
+     "issuedAtS": 75.80000000000027,
+     "locationErrorKm": 0.2823155138182108,
+     "depthErrorKm": -2,
+     "originTimeErrorS": 0.40171530559263036,
+     "mw": 7.07999999999996,
+     "magnitudeError": 0.0799999999999601,
+     "radiusAwareKm": 307.45042785702026,
+     "radiusActionKm": 153.16483267133663,
+     "nPhones": 363
+    },
+    "needAction": 189,
+    "timely": 85,
+    "late": 104,
+    "missed": 0,
+    "warningMedianS": -0.5468619882210932,
+    "warningP90S": 30.307772102672175,
+    "overAlerted": 14,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 66,
+      "mmiMedian": 8.062099940026782,
+      "alertedShare": 1,
+      "warningMedianS": -1.8422736978214167,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 58,
+      "mmiMedian": 7.6773853035230175,
+      "alertedShare": 1,
+      "warningMedianS": -0.5304210299773411,
+      "timelyShare": 0.3448275862068966
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 33,
+      "mmiMedian": 6.778210795126238,
+      "alertedShare": 1,
+      "warningMedianS": 5.562685480010687,
+      "timelyShare": 1
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 5,
+      "mmiMedian": 4.39065228190619,
+      "alertedShare": 1,
+      "warningMedianS": 19.163588191703987,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 99,
+      "mmiMedian": 3.9035687152102603,
+      "alertedShare": 1,
+      "warningMedianS": 47.62799268950083,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 139,
+      "mmiMedian": 3.5103545233680724,
+      "alertedShare": 1,
+      "warningMedianS": 56.43052266792101,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 365,
+     "quakeTriggers": 365,
+     "falseTriggers": 0,
+     "rejected": 2,
+     "armedAtOrigin": 399
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "mexico-1985",
+     "name": "Michoacán 1985, M8.0",
+     "mw": 8
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 14,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 11.400000000000276,
+     "locationErrorKm": 34.08095183898215,
+     "depthErrorKm": -7,
+     "originTimeErrorS": 5.102958260155466,
+     "mw": 5.859999999999965,
+     "magnitudeError": -2.140000000000035,
+     "radiusAwareKm": 163.8306355066561,
+     "radiusActionKm": 39.4226687644732,
+     "nPhones": 18
+    },
+    "final": {
+     "issuedAtS": 75.70000000000027,
+     "locationErrorKm": 40.768839785531924,
+     "depthErrorKm": -25,
+     "originTimeErrorS": 8.214432385485502,
+     "mw": 5.939999999999968,
+     "magnitudeError": -2.0600000000000316,
+     "radiusAwareKm": 122.83626177986662,
+     "radiusActionKm": 46.84079471780933,
+     "nPhones": 273
+    },
+    "needAction": 379,
+    "timely": 46,
+    "late": 1,
+    "missed": 332,
+    "warningMedianS": 2.3059949098120427,
+    "warningP90S": 4.151233409327162,
+    "overAlerted": 0,
+    "alertedTotal": 47,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 42,
+      "mmiMedian": 7.9218313484523994,
+      "alertedShare": 1,
+      "warningMedianS": 2.1889862633279122,
+      "timelyShare": 0.9761904761904762
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 4,
+      "mmiMedian": 7.634969009484727,
+      "alertedShare": 1,
+      "warningMedianS": 7.064917538744353,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 91,
+      "mmiMedian": 6.730658452154801,
+      "alertedShare": 0.01098901098901099,
+      "warningMedianS": 25.7053938617385,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 263,
+      "mmiMedian": 6.099219817313773,
+      "alertedShare": 0,
+      "warningMedianS": null,
+      "timelyShare": null
+     }
+    ],
+    "deviceStats": {
+     "triggers": 423,
+     "quakeTriggers": 423,
+     "falseTriggers": 0,
+     "rejected": 2,
+     "armedAtOrigin": 399
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "mexico-1985",
+     "name": "Michoacán 1985, M8.0",
+     "mw": 8
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 8,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 11.500000000000275,
+     "locationErrorKm": 5.275877519036215,
+     "depthErrorKm": -11,
+     "originTimeErrorS": 2.079593429028119,
+     "mw": 6.4599999999999556,
+     "magnitudeError": -1.5400000000000444,
+     "radiusAwareKm": 247.9793441284528,
+     "radiusActionKm": 73.35840878931776,
+     "nPhones": 13
+    },
+    "final": {
+     "issuedAtS": 67.90000000000072,
+     "locationErrorKm": 2.374549746849193,
+     "depthErrorKm": 5,
+     "originTimeErrorS": 0.19787360922668462,
+     "mw": 7.999999999999949,
+     "magnitudeError": -5.062616992290714e-14,
+     "radiusAwareKm": 607.612039185824,
+     "radiusActionKm": 397.14226744945336,
+     "nPhones": 351
+    },
+    "needAction": 373,
+    "timely": 372,
+    "late": 1,
+    "missed": 0,
+    "warningMedianS": 45.10928061386012,
+    "warningP90S": 46.84214854780335,
+    "overAlerted": 1,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 49,
+      "mmiMedian": 7.555360251171118,
+      "alertedShare": 1,
+      "warningMedianS": 2.604352203911308,
+      "timelyShare": 0.9795918367346939
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 6,
+      "mmiMedian": 6.660033799542715,
+      "alertedShare": 1,
+      "warningMedianS": 10.42840268149627,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 90,
+      "mmiMedian": 6.527474780779219,
+      "alertedShare": 1,
+      "warningMedianS": 35.114116885318296,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 255,
+      "mmiMedian": 5.800458604661867,
+      "alertedShare": 1,
+      "warningMedianS": 45.88020352331157,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 410,
+     "quakeTriggers": 410,
+     "falseTriggers": 0,
+     "rejected": 0,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "haiti-2010",
+     "name": "Haiti 2010, M7.0",
+     "mw": 7
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 4,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 7.100000000000291,
+     "locationErrorKm": 0.5339876928500493,
+     "depthErrorKm": -3,
+     "originTimeErrorS": 0.45341112577740006,
+     "mw": 6.819999999999953,
+     "magnitudeError": -0.1800000000000468,
+     "radiusAwareKm": 323.66230106708826,
+     "radiusActionKm": 112.02711984788039,
+     "nPhones": 43
+    },
+    "final": {
+     "issuedAtS": 77.90000000000015,
+     "locationErrorKm": 1.3795500096004338,
+     "depthErrorKm": -9,
+     "originTimeErrorS": 0.8181094319620783,
+     "mw": 7.059999999999959,
+     "magnitudeError": 0.05999999999995875,
+     "radiusAwareKm": 307.52847931535143,
+     "radiusActionKm": 149.73960241195527,
+     "nPhones": 368
+    },
+    "needAction": 239,
+    "timely": 190,
+    "late": 49,
+    "missed": 0,
+    "warningMedianS": 1.7064137093164193,
+    "warningP90S": 27.173826727161284,
+    "overAlerted": 6,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 1,
+      "mmiMedian": 7.864712324649815,
+      "alertedShare": 1,
+      "warningMedianS": -3.879318530955711,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 54,
+      "mmiMedian": 7.572756214058711,
+      "alertedShare": 1,
+      "warningMedianS": -0.6884751569490843,
+      "timelyShare": 0.2037037037037037
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 125,
+      "mmiMedian": 7.267911220706209,
+      "alertedShare": 1,
+      "warningMedianS": 1.6712866870330867,
+      "timelyShare": 0.96
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 26,
+      "mmiMedian": 5.621498587101539,
+      "alertedShare": 1,
+      "warningMedianS": 12.395983990565684,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 110,
+      "mmiMedian": 4.100486921520609,
+      "alertedShare": 1,
+      "warningMedianS": 35.19173270445444,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 84,
+      "mmiMedian": 3.4979899778187145,
+      "alertedShare": 1,
+      "warningMedianS": 54.379074981102335,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 374,
+     "quakeTriggers": 374,
+     "falseTriggers": 0,
+     "rejected": 4,
+     "armedAtOrigin": 397
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "haiti-2010",
+     "name": "Haiti 2010, M7.0",
+     "mw": 7
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 9,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 7.000000000000291,
+     "locationErrorKm": 1.776025487152719,
+     "depthErrorKm": -1,
+     "originTimeErrorS": 0.2645406310292371,
+     "mw": 6.739999999999957,
+     "magnitudeError": -0.2600000000000433,
+     "radiusAwareKm": 307.3202980435781,
+     "radiusActionKm": 101.4864837229652,
+     "nPhones": 40
+    },
+    "final": {
+     "issuedAtS": 75.40000000000029,
+     "locationErrorKm": 1.1909414321067011,
+     "depthErrorKm": -7,
+     "originTimeErrorS": 0.8774071411472635,
+     "mw": 6.879999999999961,
+     "magnitudeError": -0.12000000000003919,
+     "radiusAwareKm": 257.58501691325364,
+     "radiusActionKm": 120.71225648787731,
+     "nPhones": 364
+    },
+    "needAction": 224,
+    "timely": 168,
+    "late": 56,
+    "missed": 0,
+    "warningMedianS": 1.5816765952657725,
+    "warningP90S": 32.16206505955114,
+    "overAlerted": 31,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 4,
+      "mmiMedian": 8.177859248200242,
+      "alertedShare": 1,
+      "warningMedianS": -3.2600478731250186,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 58,
+      "mmiMedian": 7.462232576049637,
+      "alertedShare": 1,
+      "warningMedianS": -0.4867089168667573,
+      "timelyShare": 0.1724137931034483
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 103,
+      "mmiMedian": 7.12637006041091,
+      "alertedShare": 1,
+      "warningMedianS": 1.614689314478765,
+      "timelyShare": 0.9611650485436893
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 34,
+      "mmiMedian": 5.101911219745225,
+      "alertedShare": 1,
+      "warningMedianS": 15.02263872483387,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 127,
+      "mmiMedian": 4.015738208823224,
+      "alertedShare": 1,
+      "warningMedianS": 37.85263622080262,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 74,
+      "mmiMedian": 3.377963326690333,
+      "alertedShare": 1,
+      "warningMedianS": 55.0189010554824,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 370,
+     "quakeTriggers": 370,
+     "falseTriggers": 0,
+     "rejected": 0,
+     "armedAtOrigin": 398
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "ecuador-2016",
+     "name": "Ecuador 2016, M7.8",
+     "mw": 7.8
+    },
+    "phones": 400,
+    "detected": false,
+    "alerts": 20,
+    "events": 2,
+    "falseEvents": 2,
+    "cancelled": false,
+    "first": null,
+    "final": null,
+    "needAction": 377,
+    "timely": 84,
+    "late": 293,
+    "missed": 0,
+    "warningMedianS": -4.764281992462443,
+    "warningP90S": 13.188081743865617,
+    "overAlerted": 2,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 6,
+      "mmiMedian": 7.480186027983641,
+      "alertedShare": 1,
+      "warningMedianS": -23.835715913796626,
+      "timelyShare": 0
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 16,
+      "mmiMedian": 7.278631921778642,
+      "alertedShare": 1,
+      "warningMedianS": -32.52822178866326,
+      "timelyShare": 0
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 367,
+      "mmiMedian": 6.12110531054227,
+      "alertedShare": 1,
+      "warningMedianS": -4.476525617807361,
+      "timelyShare": 0.21798365122615804
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 11,
+      "mmiMedian": 4.8785363115454725,
+      "alertedShare": 1,
+      "warningMedianS": 9.700361458441058,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 390,
+     "quakeTriggers": 390,
+     "falseTriggers": 0,
+     "rejected": 2,
+     "armedAtOrigin": 399
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "ecuador-2016",
+     "name": "Ecuador 2016, M7.8",
+     "mw": 7.8
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 8,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 15.100000000000263,
+     "locationErrorKm": 2.3604819880834906,
+     "depthErrorKm": -19,
+     "originTimeErrorS": 1.8015642053320686,
+     "mw": 6.799999999999952,
+     "magnitudeError": -1.000000000000048,
+     "radiusAwareKm": 329.3589478821559,
+     "radiusActionKm": 109.78957331872152,
+     "nPhones": 12
+    },
+    "final": {
+     "issuedAtS": 55.20000000000081,
+     "locationErrorKm": 3.729546055085564,
+     "depthErrorKm": -19,
+     "originTimeErrorS": 2.2556076114537156,
+     "mw": 7.819999999999948,
+     "magnitudeError": 0.01999999999994806,
+     "radiusAwareKm": 578.926457509624,
+     "radiusActionKm": 339.21913025506,
+     "nPhones": 314
+    },
+    "needAction": 371,
+    "timely": 363,
+    "late": 8,
+    "missed": 0,
+    "warningMedianS": 32.73769443758411,
+    "warningP90S": 34.85801724101122,
+    "overAlerted": 1,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 8,
+      "mmiMedian": 7.6170954341781485,
+      "alertedShare": 1,
+      "warningMedianS": -3.6888923196757357,
+      "timelyShare": 0
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 19,
+      "mmiMedian": 6.70073340924573,
+      "alertedShare": 1,
+      "warningMedianS": 4.905039676802218,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 361,
+      "mmiMedian": 5.961678066873319,
+      "alertedShare": 1,
+      "warningMedianS": 32.92673060509678,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 12,
+      "mmiMedian": 5.070224456075897,
+      "alertedShare": 1,
+      "warningMedianS": 45.63410020064938,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 399,
+     "quakeTriggers": 399,
+     "falseTriggers": 0,
+     "rejected": 0,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "laquila-2009",
+     "name": "L'Aquila 2009, M6.3",
+     "mw": 6.3
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 10,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 14.400000000000265,
+     "locationErrorKm": 3.0013141794033,
+     "depthErrorKm": -6,
+     "originTimeErrorS": 0.8289900939002681,
+     "mw": 6.619999999999954,
+     "magnitudeError": 0.3199999999999541,
+     "radiusAwareKm": 281.75349775710856,
+     "radiusActionKm": 88.55444124446876,
+     "nPhones": 9
+    },
+    "final": {
+     "issuedAtS": 71.90000000000049,
+     "locationErrorKm": 0.4542888880618649,
+     "depthErrorKm": -6,
+     "originTimeErrorS": 1.306384941104211,
+     "mw": 6.299999999999968,
+     "magnitudeError": -3.197442310920451e-14,
+     "radiusAwareKm": 162.8329923014462,
+     "radiusActionKm": 64.36869284380009,
+     "nPhones": 331
+    },
+    "needAction": 35,
+    "timely": 31,
+    "late": 4,
+    "missed": 0,
+    "warningMedianS": 9.379118382467254,
+    "warningP90S": 11.54861332617359,
+    "overAlerted": 10,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 3,
+      "mmiMedian": 7.380715869360214,
+      "alertedShare": 1,
+      "warningMedianS": -13.461708009349302,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 1,
+      "mmiMedian": 5.06061092494875,
+      "alertedShare": 1,
+      "warningMedianS": -3.2026928249358964,
+      "timelyShare": 0
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 179,
+      "mmiMedian": 4.019066101044409,
+      "alertedShare": 1,
+      "warningMedianS": 9.527874104172966,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 152,
+      "mmiMedian": 3.367455542149723,
+      "alertedShare": 1,
+      "warningMedianS": 35.569409944557385,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 65,
+      "mmiMedian": 2.9928547596446453,
+      "alertedShare": 1,
+      "warningMedianS": 49.71298636561007,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 337,
+     "quakeTriggers": 337,
+     "falseTriggers": 0,
+     "rejected": 3,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "laquila-2009",
+     "name": "L'Aquila 2009, M6.3",
+     "mw": 6.3
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 14,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 15.80000000000026,
+     "locationErrorKm": 5.386934179605662,
+     "depthErrorKm": -4,
+     "originTimeErrorS": 0.3727829958833251,
+     "mw": 6.699999999999952,
+     "magnitudeError": 0.3999999999999524,
+     "radiusAwareKm": 302.23681720508466,
+     "radiusActionKm": 97.34103487971879,
+     "nPhones": 12
+    },
+    "final": {
+     "issuedAtS": 70.40000000000057,
+     "locationErrorKm": 2.0717472343995853,
+     "depthErrorKm": -6,
+     "originTimeErrorS": 1.0020549965432695,
+     "mw": 6.2799999999999665,
+     "magnitudeError": -0.020000000000033324,
+     "radiusAwareKm": 158.48533223243066,
+     "radiusActionKm": 63.175913752729684,
+     "nPhones": 299
+    },
+    "needAction": 25,
+    "timely": 18,
+    "late": 7,
+    "missed": 0,
+    "warningMedianS": 6.063414046113262,
+    "warningP90S": 9.723355782049584,
+    "overAlerted": 11,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 4,
+      "mmiMedian": 7.25876253469097,
+      "alertedShare": 1,
+      "warningMedianS": -14.061797374175018,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 3,
+      "mmiMedian": 5.465664020021001,
+      "alertedShare": 1,
+      "warningMedianS": -5.37772283685392,
+      "timelyShare": 0
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 167,
+      "mmiMedian": 3.9353052365099392,
+      "alertedShare": 1,
+      "warningMedianS": 8.094045987966123,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 164,
+      "mmiMedian": 3.3361826523772455,
+      "alertedShare": 1,
+      "warningMedianS": 34.20047873434436,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 62,
+      "mmiMedian": 2.9233518232763687,
+      "alertedShare": 1,
+      "warningMedianS": 48.327725897448204,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 319,
+     "quakeTriggers": 319,
+     "falseTriggers": 0,
+     "rejected": 0,
+     "armedAtOrigin": 399
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "izmit-1999",
+     "name": "Izmit 1999, M7.6",
+     "mw": 7.6
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 5,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 14.400000000000265,
+     "locationErrorKm": 0.5921032110421907,
+     "depthErrorKm": -5,
+     "originTimeErrorS": 1.013461723520619,
+     "mw": 7.29999999999995,
+     "magnitudeError": -0.30000000000004956,
+     "radiusAwareKm": 445.64307391874536,
+     "radiusActionKm": 197.46943215204737,
+     "nPhones": 61
+    },
+    "final": {
+     "issuedAtS": 28.10000000000043,
+     "locationErrorKm": 0.7365531574665478,
+     "depthErrorKm": -5,
+     "originTimeErrorS": 1.033323900532901,
+     "mw": 8.099999999999946,
+     "magnitudeError": 0.4999999999999467,
+     "radiusAwareKm": 630.7366440719306,
+     "radiusActionKm": 432.9298007228317,
+     "nPhones": 303
+    },
+    "needAction": 370,
+    "timely": 336,
+    "late": 34,
+    "missed": 0,
+    "warningMedianS": 9.43751795193417,
+    "warningP90S": 32.107463620949794,
+    "overAlerted": 5,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 22,
+      "mmiMedian": 8.415284658067897,
+      "alertedShare": 1,
+      "warningMedianS": -9.817009328389931,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 7,
+      "mmiMedian": 7.749661863450893,
+      "alertedShare": 1,
+      "warningMedianS": -8.953029914503613,
+      "timelyShare": 0
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 4,
+      "mmiMedian": 7.451243400083981,
+      "alertedShare": 1,
+      "warningMedianS": -1.8352134518445382,
+      "timelyShare": 0
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 259,
+      "mmiMedian": 6.99155012101949,
+      "alertedShare": 1,
+      "warningMedianS": 8.559816490988634,
+      "timelyShare": 0.9961389961389961
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 69,
+      "mmiMedian": 6.023255978273734,
+      "alertedShare": 1,
+      "warningMedianS": 29.031991116754742,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 39,
+      "mmiMedian": 4.449872178601957,
+      "alertedShare": 1,
+      "warningMedianS": 46.55256294894516,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 392,
+     "quakeTriggers": 392,
+     "falseTriggers": 0,
+     "rejected": 0,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "izmit-1999",
+     "name": "Izmit 1999, M7.6",
+     "mw": 7.6
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 9,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 6.600000000000293,
+     "locationErrorKm": 2.7766681442910763,
+     "depthErrorKm": -7,
+     "originTimeErrorS": 1.3746472873463103,
+     "mw": 5.539999999999968,
+     "magnitudeError": -2.0600000000000316,
+     "radiusAwareKm": 117.10836164320426,
+     "radiusActionKm": 33.34349922943147,
+     "nPhones": 19
+    },
+    "final": {
+     "issuedAtS": 25.500000000000394,
+     "locationErrorKm": 1.667754683437614,
+     "depthErrorKm": -5,
+     "originTimeErrorS": 1.1419873776544378,
+     "mw": 7.899999999999944,
+     "magnitudeError": 0.29999999999994476,
+     "radiusAwareKm": 586.1490744978255,
+     "radiusActionKm": 364.7930944534892,
+     "nPhones": 281
+    },
+    "needAction": 358,
+    "timely": 334,
+    "late": 24,
+    "missed": 0,
+    "warningMedianS": 17.111582878755275,
+    "warningP90S": 32.595036705054724,
+    "overAlerted": 7,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 16,
+      "mmiMedian": 8.45282888215064,
+      "alertedShare": 1,
+      "warningMedianS": -2.114470458459337,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 8,
+      "mmiMedian": 7.99513452877731,
+      "alertedShare": 1,
+      "warningMedianS": -1.3200173119286513,
+      "timelyShare": 0
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 3,
+      "mmiMedian": 7.774134979950002,
+      "alertedShare": 1,
+      "warningMedianS": 5.418986318994256,
+      "timelyShare": 1
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 256,
+      "mmiMedian": 6.752744481156231,
+      "alertedShare": 1,
+      "warningMedianS": 16.371416686939916,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 70,
+      "mmiMedian": 5.652851441666083,
+      "alertedShare": 1,
+      "warningMedianS": 28.531879943058705,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 47,
+      "mmiMedian": 4.2462839412335365,
+      "alertedShare": 1,
+      "warningMedianS": 49.18474779723499,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 392,
+     "quakeTriggers": 392,
+     "falseTriggers": 0,
+     "rejected": 4,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "istanbul-m72",
+     "name": "Istanbul M7.2 (hypothetical)",
+     "mw": 7.2
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 11,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 7.000000000000291,
+     "locationErrorKm": 2.872740156970944,
+     "depthErrorKm": 0,
+     "originTimeErrorS": -0.024981152284488495,
+     "mw": 6.7599999999999545,
+     "magnitudeError": -0.4400000000000457,
+     "radiusAwareKm": 307.3202980435781,
+     "radiusActionKm": 103.97915430166904,
+     "nPhones": 31
+    },
+    "final": {
+     "issuedAtS": 34.00000000000051,
+     "locationErrorKm": 0.5958106276571998,
+     "depthErrorKm": -8,
+     "originTimeErrorS": 0.8385136482364981,
+     "mw": 7.439999999999952,
+     "magnitudeError": 0.23999999999995225,
+     "radiusAwareKm": 432.6298893774947,
+     "radiusActionKm": 230.99405919447236,
+     "nPhones": 365
+    },
+    "needAction": 373,
+    "timely": 336,
+    "late": 37,
+    "missed": 0,
+    "warningMedianS": 5.077151693139477,
+    "warningP90S": 23.283981053001533,
+    "overAlerted": 6,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 2,
+      "mmiMedian": 8.58112599762131,
+      "alertedShare": 1,
+      "warningMedianS": -4.179320630018395,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 32,
+      "mmiMedian": 7.9844038544217355,
+      "alertedShare": 1,
+      "warningMedianS": -0.8525627843616901,
+      "timelyShare": 0.03125
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 210,
+      "mmiMedian": 7.240663684248568,
+      "alertedShare": 1,
+      "warningMedianS": 3.73240405439524,
+      "timelyShare": 0.9809523809523809
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 87,
+      "mmiMedian": 6.246687064894515,
+      "alertedShare": 1,
+      "warningMedianS": 14.240748696412911,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 58,
+      "mmiMedian": 5.537426513933877,
+      "alertedShare": 1,
+      "warningMedianS": 24.662521550429947,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 11,
+      "mmiMedian": 3.536197187793302,
+      "alertedShare": 1,
+      "warningMedianS": 56.964456323125866,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 397,
+     "quakeTriggers": 397,
+     "falseTriggers": 0,
+     "rejected": 4,
+     "armedAtOrigin": 399
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "istanbul-m72",
+     "name": "Istanbul M7.2 (hypothetical)",
+     "mw": 7.2
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 10,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 6.700000000000292,
+     "locationErrorKm": 1.8101149567202028,
+     "depthErrorKm": 0,
+     "originTimeErrorS": 0.012971695143960016,
+     "mw": 6.679999999999956,
+     "magnitudeError": -0.520000000000044,
+     "radiusAwareKm": 291.6317415242702,
+     "radiusActionKm": 94.36660001392738,
+     "nPhones": 22
+    },
+    "final": {
+     "issuedAtS": 35.700000000000536,
+     "locationErrorKm": 3.0680775511041674,
+     "depthErrorKm": -6,
+     "originTimeErrorS": 1.1166364620375235,
+     "mw": 7.179999999999954,
+     "magnitudeError": -0.02000000000004576,
+     "radiusAwareKm": 352.12682035671605,
+     "radiusActionKm": 172.31526582099832,
+     "nPhones": 352
+    },
+    "needAction": 360,
+    "timely": 326,
+    "late": 34,
+    "missed": 0,
+    "warningMedianS": 6.028419336618092,
+    "warningP90S": 23.11840283908233,
+    "overAlerted": 2,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 1,
+      "mmiMedian": 8.316287888858621,
+      "alertedShare": 1,
+      "warningMedianS": -2.963592304808479,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 34,
+      "mmiMedian": 7.888891695671851,
+      "alertedShare": 1,
+      "warningMedianS": -1.2089415942751307,
+      "timelyShare": 0.08823529411764706
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 187,
+      "mmiMedian": 7.04220749724065,
+      "alertedShare": 1,
+      "warningMedianS": 4.144804666976353,
+      "timelyShare": 0.9893048128342246
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 103,
+      "mmiMedian": 6.032407992231406,
+      "alertedShare": 1,
+      "warningMedianS": 15.33856293919119,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 63,
+      "mmiMedian": 5.211189692342463,
+      "alertedShare": 1,
+      "warningMedianS": 25.288638411620795,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 12,
+      "mmiMedian": 3.605887511815636,
+      "alertedShare": 1,
+      "warningMedianS": 55.592078432651654,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 397,
+     "quakeTriggers": 397,
+     "falseTriggers": 0,
+     "rejected": 3,
+     "armedAtOrigin": 399
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "turkey-2023",
+     "name": "Turkey–Syria 2023, M7.8",
+     "mw": 7.8
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 8,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 9.400000000000283,
+     "locationErrorKm": 2.422099817805559,
+     "depthErrorKm": 24,
+     "originTimeErrorS": -1.6218097246350487,
+     "mw": 7.039999999999957,
+     "magnitudeError": -0.7600000000000424,
+     "radiusAwareKm": 374.40641387638607,
+     "radiusActionKm": 142.28146895129612,
+     "nPhones": 39
+    },
+    "final": {
+     "issuedAtS": 26.0000000000004,
+     "locationErrorKm": 7.268932480398249,
+     "depthErrorKm": -8,
+     "originTimeErrorS": 1.1359864655528717,
+     "mw": 8.079999999999947,
+     "magnitudeError": 0.27999999999994696,
+     "radiusAwareKm": 638.356523163111,
+     "radiusActionKm": 426.06719464492926,
+     "nPhones": 165
+    },
+    "needAction": 386,
+    "timely": 367,
+    "late": 19,
+    "missed": 0,
+    "warningMedianS": 29.18286747450622,
+    "warningP90S": 38.26360973996316,
+    "overAlerted": 0,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 88,
+      "mmiMedian": 7.937791341501699,
+      "alertedShare": 1,
+      "warningMedianS": 1.2005025993416893,
+      "timelyShare": 0.7840909090909091
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 16,
+      "mmiMedian": 7.2163680385732505,
+      "alertedShare": 1,
+      "warningMedianS": 9.936996062212108,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 266,
+      "mmiMedian": 6.556142344453968,
+      "alertedShare": 1,
+      "warningMedianS": 32.6912805316758,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 30,
+      "mmiMedian": 5.772600905211055,
+      "alertedShare": 1,
+      "warningMedianS": 50.96564930435844,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 401,
+     "quakeTriggers": 401,
+     "falseTriggers": 0,
+     "rejected": 1,
+     "armedAtOrigin": 398
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "turkey-2023",
+     "name": "Turkey–Syria 2023, M7.8",
+     "mw": 7.8
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 8,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 9.200000000000284,
+     "locationErrorKm": 1.0416974752886354,
+     "depthErrorKm": 12,
+     "originTimeErrorS": -0.29439270973549725,
+     "mw": 6.779999999999954,
+     "magnitudeError": -1.0200000000000458,
+     "radiusAwareKm": 317.5706920837911,
+     "radiusActionKm": 104.92546529803803,
+     "nPhones": 21
+    },
+    "final": {
+     "issuedAtS": 21.300000000000335,
+     "locationErrorKm": 0.33804189430516984,
+     "depthErrorKm": -4,
+     "originTimeErrorS": 0.7206721582085089,
+     "mw": 7.9199999999999475,
+     "magnitudeError": 0.1199999999999477,
+     "radiusAwareKm": 586.2411939929189,
+     "radiusActionKm": 371.5242205971663,
+     "nPhones": 119
+    },
+    "needAction": 385,
+    "timely": 378,
+    "late": 7,
+    "missed": 0,
+    "warningMedianS": 30.820377651105538,
+    "warningP90S": 38.091624567904915,
+    "overAlerted": 1,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 99,
+      "mmiMedian": 7.784319512579081,
+      "alertedShare": 1,
+      "warningMedianS": 1.3720433532382437,
+      "timelyShare": 0.9292929292929293
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 18,
+      "mmiMedian": 6.692559356734006,
+      "alertedShare": 1,
+      "warningMedianS": 10.198371692559506,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 257,
+      "mmiMedian": 6.502420074150316,
+      "alertedShare": 1,
+      "warningMedianS": 33.602645946476464,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 26,
+      "mmiMedian": 5.15601387369363,
+      "alertedShare": 1,
+      "warningMedianS": 51.29535069584336,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 400,
+     "quakeTriggers": 400,
+     "falseTriggers": 0,
+     "rejected": 1,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "morocco-2023",
+     "name": "Morocco 2023, M6.8",
+     "mw": 6.8
+    },
+    "phones": 400,
+    "detected": false,
+    "alerts": 22,
+    "events": 2,
+    "falseEvents": 2,
+    "cancelled": false,
+    "first": null,
+    "final": null,
+    "needAction": 220,
+    "timely": 167,
+    "late": 53,
+    "missed": 0,
+    "warningMedianS": 5.1425442796679075,
+    "warningP90S": 6.689036637426499,
+    "overAlerted": 3,
+    "alertedTotal": 390,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 1,
+      "mmiMedian": 5.710889395417061,
+      "alertedShare": 1,
+      "warningMedianS": -28.757492070077145,
+      "timelyShare": 0
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 239,
+      "mmiMedian": 4.90923110762011,
+      "alertedShare": 1,
+      "warningMedianS": 5.645322700588084,
+      "timelyShare": 0.9916317991631799
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 149,
+      "mmiMedian": 4.1566347695043655,
+      "alertedShare": 0.9664429530201343,
+      "warningMedianS": -2.984019739688428,
+      "timelyShare": 0.034722222222222224
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 11,
+      "mmiMedian": 3.3037630363854347,
+      "alertedShare": 0.5454545454545454,
+      "warningMedianS": 16.11823838624224,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 395,
+     "quakeTriggers": 395,
+     "falseTriggers": 0,
+     "rejected": 1,
+     "armedAtOrigin": 399
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "morocco-2023",
+     "name": "Morocco 2023, M6.8",
+     "mw": 6.8
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 14,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 15.300000000000262,
+     "locationErrorKm": 1.3145655632656523,
+     "depthErrorKm": -5,
+     "originTimeErrorS": 0.7449016838331302,
+     "mw": 6.9999999999999565,
+     "magnitudeError": 0.19999999999995666,
+     "radiusAwareKm": 363.6767032312491,
+     "radiusActionKm": 138.79459069039513,
+     "nPhones": 36
+    },
+    "final": {
+     "issuedAtS": 44.90000000000067,
+     "locationErrorKm": 3.6364389375664907,
+     "depthErrorKm": -15,
+     "originTimeErrorS": 1.3959643013594931,
+     "mw": 6.959999999999957,
+     "magnitudeError": 0.1599999999999575,
+     "radiusAwareKm": 318.3066830451935,
+     "radiusActionKm": 132.942350684516,
+     "nPhones": 367
+    },
+    "needAction": 187,
+    "timely": 184,
+    "late": 3,
+    "missed": 0,
+    "warningMedianS": 5.924983298771583,
+    "warningP90S": 22.75338575631979,
+    "overAlerted": 17,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 3,
+      "mmiMedian": 6.453260789373587,
+      "alertedShare": 1,
+      "warningMedianS": -3.8248718392452794,
+      "timelyShare": 0
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 214,
+      "mmiMedian": 4.824889400601023,
+      "alertedShare": 1,
+      "warningMedianS": 5.70420839132797,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 171,
+      "mmiMedian": 4.0449946975502105,
+      "alertedShare": 1,
+      "warningMedianS": 22.615670644957863,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 12,
+      "mmiMedian": 3.3463150752251853,
+      "alertedShare": 1,
+      "warningMedianS": 45.78031758553909,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 394,
+     "quakeTriggers": 394,
+     "falseTriggers": 0,
+     "rejected": 2,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "bam-2003",
+     "name": "Bam 2003, M6.6",
+     "mw": 6.6
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 5,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 5.900000000000295,
+     "locationErrorKm": 14.297519966306352,
+     "depthErrorKm": 18,
+     "originTimeErrorS": -3.5597652716500865,
+     "mw": 7.099999999999958,
+     "magnitudeError": 0.49999999999995826,
+     "radiusAwareKm": 387.16297224618756,
+     "radiusActionKm": 154.51328744893544,
+     "nPhones": 58
+    },
+    "final": {
+     "issuedAtS": 23.600000000000367,
+     "locationErrorKm": 20.751113033121605,
+     "depthErrorKm": 24,
+     "originTimeErrorS": -5.002545649909542,
+     "mw": 8.259999999999948,
+     "magnitudeError": 1.6599999999999486,
+     "radiusAwareKm": 660.1283692680227,
+     "radiusActionKm": 489.55469077509406,
+     "nPhones": 61
+    },
+    "needAction": 67,
+    "timely": 5,
+    "late": 62,
+    "missed": 0,
+    "warningMedianS": -1.902053863880722,
+    "warningP90S": -1.3103700189779548,
+    "overAlerted": 160,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 3,
+      "mmiMedian": 7.203374332682753,
+      "alertedShare": 1,
+      "warningMedianS": -2.4477166822362375,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 59,
+      "mmiMedian": 7.50645678815428,
+      "alertedShare": 1,
+      "warningMedianS": -1.9077742427447397,
+      "timelyShare": 0
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 1,
+      "mmiMedian": 5.499510905181468,
+      "alertedShare": 1,
+      "warningMedianS": 5.4197339621962755,
+      "timelyShare": 1
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 3,
+      "mmiMedian": 4.853095780154149,
+      "alertedShare": 1,
+      "warningMedianS": 11.40045167846181,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 323,
+      "mmiMedian": 3.5258181801351824,
+      "alertedShare": 1,
+      "warningMedianS": 45.93177522027173,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 11,
+      "mmiMedian": 3.1009464927261137,
+      "alertedShare": 1,
+      "warningMedianS": 58.41067370801533,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 354,
+     "quakeTriggers": 354,
+     "falseTriggers": 0,
+     "rejected": 1,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "bam-2003",
+     "name": "Bam 2003, M6.6",
+     "mw": 6.6
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 11,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 5.300000000000297,
+     "locationErrorKm": 5.2595945379349285,
+     "depthErrorKm": -8,
+     "originTimeErrorS": 1.5027341897013284,
+     "mw": 4.939999999999981,
+     "magnitudeError": -1.6600000000000188,
+     "radiusAwareKm": 56.065853593281645,
+     "radiusActionKm": 21.71035454784942,
+     "nPhones": 50
+    },
+    "final": {
+     "issuedAtS": 68.00000000000071,
+     "locationErrorKm": 0.31359878986196915,
+     "depthErrorKm": -6,
+     "originTimeErrorS": 0.6484717363579042,
+     "mw": 6.619999999999965,
+     "magnitudeError": 0.019999999999964935,
+     "radiusAwareKm": 202.6276358319592,
+     "radiusActionKm": 88.48666037329167,
+     "nPhones": 339
+    },
+    "needAction": 70,
+    "timely": 4,
+    "late": 66,
+    "missed": 0,
+    "warningMedianS": -1.4191114674190057,
+    "warningP90S": -0.7561542770381744,
+    "overAlerted": 2,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 2,
+      "mmiMedian": 7.545027207833828,
+      "alertedShare": 1,
+      "warningMedianS": -1.7938120576835013,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 63,
+      "mmiMedian": 7.230247675659411,
+      "alertedShare": 1,
+      "warningMedianS": -1.421398249147309,
+      "timelyShare": 0
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 3,
+      "mmiMedian": 6.2202139541564225,
+      "alertedShare": 1,
+      "warningMedianS": 5.064126454845235,
+      "timelyShare": 1
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 5,
+      "mmiMedian": 3.9914196286266197,
+      "alertedShare": 1,
+      "warningMedianS": 14.609194495316686,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 315,
+      "mmiMedian": 3.4728870191000136,
+      "alertedShare": 1,
+      "warningMedianS": -3.061786576623284,
+      "timelyShare": 0.012698412698412698
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 12,
+      "mmiMedian": 3.109360952220575,
+      "alertedShare": 1,
+      "warningMedianS": 7.604996965157508,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 348,
+     "quakeTriggers": 348,
+     "falseTriggers": 0,
+     "rejected": 7,
+     "armedAtOrigin": 397
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "kashmir-2005",
+     "name": "Kashmir 2005, M7.6",
+     "mw": 7.6
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 10,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 19.900000000000315,
+     "locationErrorKm": 4.620474886845809,
+     "depthErrorKm": -14,
+     "originTimeErrorS": 1.4109437634751423,
+     "mw": 7.459999999999947,
+     "magnitudeError": -0.14000000000005297,
+     "radiusAwareKm": 465.73004607398616,
+     "radiusActionKm": 235.77344668001388,
+     "nPhones": 11
+    },
+    "final": {
+     "issuedAtS": 65.10000000000088,
+     "locationErrorKm": 8.087084280967154,
+     "depthErrorKm": -16,
+     "originTimeErrorS": 3.0610069880608286,
+     "mw": 7.939999999999949,
+     "magnitudeError": 0.33999999999994923,
+     "radiusAwareKm": 600.9517481825242,
+     "radiusActionKm": 378.0766766890338,
+     "nPhones": 380
+    },
+    "needAction": 360,
+    "timely": 351,
+    "late": 9,
+    "missed": 0,
+    "warningMedianS": 13.4538202982328,
+    "warningP90S": 33.839112683963265,
+    "overAlerted": 4,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 6,
+      "mmiMedian": 7.549150633858951,
+      "alertedShare": 1,
+      "warningMedianS": -11.513786062881655,
+      "timelyShare": 0
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 1,
+      "mmiMedian": 6.86242886900864,
+      "alertedShare": 1,
+      "warningMedianS": -6.77119255039473,
+      "timelyShare": 0
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 15,
+      "mmiMedian": 6.523040327792897,
+      "alertedShare": 1,
+      "warningMedianS": 7.570323929404452,
+      "timelyShare": 0.8666666666666667
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 306,
+      "mmiMedian": 6.360841787589316,
+      "alertedShare": 1,
+      "warningMedianS": 13.387404202018384,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 72,
+      "mmiMedian": 4.902057938060018,
+      "alertedShare": 1,
+      "warningMedianS": 34.32550276924857,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 395,
+     "quakeTriggers": 395,
+     "falseTriggers": 0,
+     "rejected": 0,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "kashmir-2005",
+     "name": "Kashmir 2005, M7.6",
+     "mw": 7.6
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 11,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 18.8000000000003,
+     "locationErrorKm": 11.408880370466209,
+     "depthErrorKm": 8,
+     "originTimeErrorS": 0.431766823868152,
+     "mw": 6.979999999999948,
+     "magnitudeError": -0.6200000000000516,
+     "radiusAwareKm": 374.40641387638607,
+     "radiusActionKm": 131.90299899133606,
+     "nPhones": 5
+    },
+    "final": {
+     "issuedAtS": 63.800000000000935,
+     "locationErrorKm": 3.0278911421108297,
+     "depthErrorKm": -20,
+     "originTimeErrorS": 1.9421912670669208,
+     "mw": 7.89999999999995,
+     "magnitudeError": 0.2999999999999501,
+     "radiusAwareKm": 593.6102377736461,
+     "radiusActionKm": 364.9410935499873,
+     "nPhones": 316
+    },
+    "needAction": 347,
+    "timely": 337,
+    "late": 10,
+    "missed": 0,
+    "warningMedianS": 14.373384453278724,
+    "warningP90S": 34.81284622522829,
+    "overAlerted": 1,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 6,
+      "mmiMedian": 7.562397748256063,
+      "alertedShare": 1,
+      "warningMedianS": -10.498650740695421,
+      "timelyShare": 0
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 3,
+      "mmiMedian": 7.4507008272896655,
+      "alertedShare": 1,
+      "warningMedianS": -6.302936543136564,
+      "timelyShare": 0
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 11,
+      "mmiMedian": 5.708095094065532,
+      "alertedShare": 1,
+      "warningMedianS": 8.105400904640465,
+      "timelyShare": 0.9090909090909091
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 309,
+      "mmiMedian": 6.136938365827995,
+      "alertedShare": 1,
+      "warningMedianS": 14.327091195288371,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 71,
+      "mmiMedian": 4.893733996127355,
+      "alertedShare": 1,
+      "warningMedianS": 35.600594094852426,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 394,
+     "quakeTriggers": 394,
+     "falseTriggers": 0,
+     "rejected": 1,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "nepal-2015",
+     "name": "Nepal 2015, M7.8",
+     "mw": 7.8
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 6,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 15.70000000000026,
+     "locationErrorKm": 2.691254358162673,
+     "depthErrorKm": -3,
+     "originTimeErrorS": 1.2139533468027732,
+     "mw": 7.0799999999999566,
+     "magnitudeError": -0.7200000000000433,
+     "radiusAwareKm": 381.84422487802294,
+     "radiusActionKm": 152.903453091767,
+     "nPhones": 56
+    },
+    "final": {
+     "issuedAtS": 27.700000000000426,
+     "locationErrorKm": 1.5595109334720798,
+     "depthErrorKm": -3,
+     "originTimeErrorS": 0.9282246021725937,
+     "mw": 8.139999999999947,
+     "magnitudeError": 0.33999999999994746,
+     "radiusAwareKm": 638.2468571523532,
+     "radiusActionKm": 447.1111242733059,
+     "nPhones": 369
+    },
+    "needAction": 397,
+    "timely": 393,
+    "late": 4,
+    "missed": 0,
+    "warningMedianS": 6.789820113724751,
+    "warningP90S": 9.473855417203657,
+    "overAlerted": 0,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 4,
+      "mmiMedian": 7.613235589368474,
+      "alertedShare": 1,
+      "warningMedianS": -7.51451567585511,
+      "timelyShare": 0
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 374,
+      "mmiMedian": 7.255192086913206,
+      "alertedShare": 1,
+      "warningMedianS": 6.735665994411088,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 11,
+      "mmiMedian": 6.770010945536657,
+      "alertedShare": 1,
+      "warningMedianS": 31.604485616348544,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 11,
+      "mmiMedian": 4.892405378771059,
+      "alertedShare": 1,
+      "warningMedianS": 47.74513024579164,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 397,
+     "quakeTriggers": 397,
+     "falseTriggers": 0,
+     "rejected": 1,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "nepal-2015",
+     "name": "Nepal 2015, M7.8",
+     "mw": 7.8
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 5,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 15.000000000000263,
+     "locationErrorKm": 3.413272818122255,
+     "depthErrorKm": -5,
+     "originTimeErrorS": 1.4185347326133755,
+     "mw": 6.999999999999955,
+     "magnitudeError": -0.8000000000000451,
+     "radiusAwareKm": 363.8086646474221,
+     "radiusActionKm": 139.13999570604574,
+     "nPhones": 17
+    },
+    "final": {
+     "issuedAtS": 31.60000000000048,
+     "locationErrorKm": 3.0829796197513972,
+     "depthErrorKm": -13,
+     "originTimeErrorS": 1.6673300795442039,
+     "mw": 8.039999999999946,
+     "magnitudeError": 0.23999999999994603,
+     "radiusAwareKm": 615.8938335033781,
+     "radiusActionKm": 412.15247531454224,
+     "nPhones": 279
+    },
+    "needAction": 395,
+    "timely": 388,
+    "late": 7,
+    "missed": 0,
+    "warningMedianS": 7.65226192666602,
+    "warningP90S": 10.523375179910289,
+    "overAlerted": 0,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 7,
+      "mmiMedian": 7.875139494562294,
+      "alertedShare": 1,
+      "warningMedianS": -6.654185581891301,
+      "timelyShare": 0
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 364,
+      "mmiMedian": 7.1220439457795575,
+      "alertedShare": 1,
+      "warningMedianS": 7.496927456295271,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 17,
+      "mmiMedian": 5.7855781869696665,
+      "alertedShare": 1,
+      "warningMedianS": 29.68244907650402,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 12,
+      "mmiMedian": 5.078675569023608,
+      "alertedShare": 1,
+      "warningMedianS": 46.77275235531741,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 398,
+     "quakeTriggers": 398,
+     "falseTriggers": 0,
+     "rejected": 2,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "wenchuan-2008",
+     "name": "Wenchuan 2008, M7.9",
+     "mw": 7.9
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 7,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 16.10000000000026,
+     "locationErrorKm": 4.363012611381269,
+     "depthErrorKm": 15,
+     "originTimeErrorS": -0.42241082713629474,
+     "mw": 7.339999999999955,
+     "magnitudeError": -0.5600000000000458,
+     "radiusAwareKm": 444.5061859323687,
+     "radiusActionKm": 204.11771287854208,
+     "nPhones": 42
+    },
+    "final": {
+     "issuedAtS": 37.60000000000056,
+     "locationErrorKm": 0.629869874060362,
+     "depthErrorKm": -17,
+     "originTimeErrorS": 1.5305842135047856,
+     "mw": 8.239999999999947,
+     "magnitudeError": 0.33999999999994657,
+     "radiusAwareKm": 653.4337945877269,
+     "radiusActionKm": 483.3959545876496,
+     "nPhones": 375
+    },
+    "needAction": 399,
+    "timely": 398,
+    "late": 1,
+    "missed": 0,
+    "warningMedianS": 8.028060726227551,
+    "warningP90S": 12.206471904800056,
+    "overAlerted": 0,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 1,
+      "mmiMedian": 7.4437674460738155,
+      "alertedShare": 1,
+      "warningMedianS": -3.928253889910346,
+      "timelyShare": 0
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 351,
+      "mmiMedian": 7.339289505284876,
+      "alertedShare": 1,
+      "warningMedianS": 7.762523580640245,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 37,
+      "mmiMedian": 7.023735093324145,
+      "alertedShare": 1,
+      "warningMedianS": 13.269509335111554,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 11,
+      "mmiMedian": 5.265370671871888,
+      "alertedShare": 1,
+      "warningMedianS": 46.6526954760122,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 399,
+     "quakeTriggers": 399,
+     "falseTriggers": 0,
+     "rejected": 1,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "wenchuan-2008",
+     "name": "Wenchuan 2008, M7.9",
+     "mw": 7.9
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 7,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 15.300000000000262,
+     "locationErrorKm": 1.5365739555757678,
+     "depthErrorKm": -17,
+     "originTimeErrorS": 1.48549028231864,
+     "mw": 6.879999999999954,
+     "magnitudeError": -1.0200000000000466,
+     "radiusAwareKm": 346.37738272613205,
+     "radiusActionKm": 120.84473040340526,
+     "nPhones": 20
+    },
+    "final": {
+     "issuedAtS": 28.400000000000436,
+     "locationErrorKm": 1.4040393941985152,
+     "depthErrorKm": -17,
+     "originTimeErrorS": 1.3940818939181483,
+     "mw": 8.019999999999946,
+     "magnitudeError": 0.11999999999994593,
+     "radiusAwareKm": 615.8938335033781,
+     "radiusActionKm": 405.26448177388374,
+     "nPhones": 347
+    },
+    "needAction": 397,
+    "timely": 394,
+    "late": 3,
+    "missed": 0,
+    "warningMedianS": 9.20606971223042,
+    "warningP90S": 13.589291060834272,
+    "overAlerted": 0,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 3,
+      "mmiMedian": 7.959437602553843,
+      "alertedShare": 1,
+      "warningMedianS": -3.8248718392454855,
+      "timelyShare": 0
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 344,
+      "mmiMedian": 7.174151721027253,
+      "alertedShare": 1,
+      "warningMedianS": 8.81408432388644,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 41,
+      "mmiMedian": 7.0093007122560085,
+      "alertedShare": 1,
+      "warningMedianS": 15.022948374588362,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 12,
+      "mmiMedian": 5.261308870569237,
+      "alertedShare": 1,
+      "warningMedianS": 45.7803175855382,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 395,
+     "quakeTriggers": 394,
+     "falseTriggers": 1,
+     "rejected": 3,
+     "armedAtOrigin": 399
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "chichi-1999",
+     "name": "Chi-Chi 1999, M7.6",
+     "mw": 7.6
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 8,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 12.100000000000273,
+     "locationErrorKm": 5.150212945045068,
+     "depthErrorKm": 26,
+     "originTimeErrorS": -0.581775196967369,
+     "mw": 7.37999999999995,
+     "magnitudeError": -0.2200000000000495,
+     "radiusAwareKm": 457.88590887013925,
+     "radiusActionKm": 213.64933711083722,
+     "nPhones": 40
+    },
+    "final": {
+     "issuedAtS": 31.700000000000482,
+     "locationErrorKm": 15.798783301704495,
+     "depthErrorKm": 18,
+     "originTimeErrorS": 1.5876833309511627,
+     "mw": 7.979999999999946,
+     "magnitudeError": 0.3799999999999466,
+     "radiusAwareKm": 607.8983386751133,
+     "radiusActionKm": 390.7744884591011,
+     "nPhones": 216
+    },
+    "needAction": 373,
+    "timely": 362,
+    "late": 11,
+    "missed": 0,
+    "warningMedianS": 28.386956941508785,
+    "warningP90S": 32.839548531305425,
+    "overAlerted": 1,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 20,
+      "mmiMedian": 7.658341807054101,
+      "alertedShare": 1,
+      "warningMedianS": -0.2866365449687116,
+      "timelyShare": 0.45
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 66,
+      "mmiMedian": 7.308276319350629,
+      "alertedShare": 1,
+      "warningMedianS": 3.317990298682129,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 303,
+      "mmiMedian": 6.122538161942858,
+      "alertedShare": 1,
+      "warningMedianS": 29.695326959179255,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 11,
+      "mmiMedian": 4.410760791847137,
+      "alertedShare": 1,
+      "warningMedianS": 52.55689109290357,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 397,
+     "quakeTriggers": 397,
+     "falseTriggers": 0,
+     "rejected": 2,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "chichi-1999",
+     "name": "Chi-Chi 1999, M7.6",
+     "mw": 7.6
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 7,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 10.900000000000277,
+     "locationErrorKm": 4.006741180475847,
+     "depthErrorKm": 24,
+     "originTimeErrorS": -1.2288958439691573,
+     "mw": 7.0799999999999566,
+     "magnitudeError": -0.5200000000000431,
+     "radiusAwareKm": 380.6901785874288,
+     "radiusActionKm": 149.99821988021722,
+     "nPhones": 17
+    },
+    "final": {
+     "issuedAtS": 59.70000000000088,
+     "locationErrorKm": 6.733448912337977,
+     "depthErrorKm": -6,
+     "originTimeErrorS": 1.563622818074954,
+     "mw": 7.719999999999952,
+     "magnitudeError": 0.11999999999995214,
+     "radiusAwareKm": 535.4887405746922,
+     "radiusActionKm": 308.36639544440914,
+     "nPhones": 370
+    },
+    "needAction": 368,
+    "timely": 362,
+    "late": 6,
+    "missed": 0,
+    "warningMedianS": 29.66206112787323,
+    "warningP90S": 34.66502732935053,
+    "overAlerted": 1,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 36,
+      "mmiMedian": 7.428217458150478,
+      "alertedShare": 1,
+      "warningMedianS": 1.7543956449962046,
+      "timelyShare": 0.8333333333333334
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 61,
+      "mmiMedian": 6.936240862544088,
+      "alertedShare": 1,
+      "warningMedianS": 4.257991432412604,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 291,
+      "mmiMedian": 5.920717464003267,
+      "alertedShare": 1,
+      "warningMedianS": 31.15872850878577,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 12,
+      "mmiMedian": 4.4045454033576625,
+      "alertedShare": 1,
+      "warningMedianS": 52.08451320243147,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 394,
+     "quakeTriggers": 394,
+     "falseTriggers": 0,
+     "rejected": 1,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "kobe-1995",
+     "name": "Kobe 1995, M6.9",
+     "mw": 6.9
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 13,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 9.600000000000282,
+     "locationErrorKm": 3.3494570862354425,
+     "depthErrorKm": 5,
+     "originTimeErrorS": -0.552635902169138,
+     "mw": 6.979999999999955,
+     "magnitudeError": 0.07999999999995477,
+     "radiusAwareKm": 363.2805313704921,
+     "radiusActionKm": 134.42619217630636,
+     "nPhones": 44
+    },
+    "final": {
+     "issuedAtS": 55.80000000000082,
+     "locationErrorKm": 7.6469750189279395,
+     "depthErrorKm": -11,
+     "originTimeErrorS": 2.1947446082953848,
+     "mw": 6.919999999999958,
+     "magnitudeError": 0.01999999999995783,
+     "radiusAwareKm": 281.6967048065635,
+     "radiusActionKm": 126.65018030247666,
+     "nPhones": 278
+    },
+    "needAction": 237,
+    "timely": 216,
+    "late": 21,
+    "missed": 0,
+    "warningMedianS": 4.094050411059827,
+    "warningP90S": 15.631281062229261,
+    "overAlerted": 47,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 15,
+      "mmiMedian": 7.203519933656427,
+      "alertedShare": 1,
+      "warningMedianS": -3.099097830306615,
+      "timelyShare": 0
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 117,
+      "mmiMedian": 6.503873670801525,
+      "alertedShare": 1,
+      "warningMedianS": 2.6109002624297357,
+      "timelyShare": 0.9487179487179487
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 94,
+      "mmiMedian": 5.533591981441813,
+      "alertedShare": 1,
+      "warningMedianS": 6.689130019098363,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 123,
+      "mmiMedian": 3.745372637728642,
+      "alertedShare": 1,
+      "warningMedianS": 41.43632266258268,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 51,
+      "mmiMedian": 3.5226452830197,
+      "alertedShare": 1,
+      "warningMedianS": 52.654847923693154,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 383,
+     "quakeTriggers": 383,
+     "falseTriggers": 0,
+     "rejected": 2,
+     "armedAtOrigin": 399
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "kobe-1995",
+     "name": "Kobe 1995, M6.9",
+     "mw": 6.9
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 12,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 9.300000000000283,
+     "locationErrorKm": 2.3526706267308084,
+     "depthErrorKm": -1,
+     "originTimeErrorS": 0.43010792392577013,
+     "mw": 6.619999999999956,
+     "magnitudeError": -0.28000000000004466,
+     "radiusAwareKm": 281.3059428776796,
+     "radiusActionKm": 87.11996937654476,
+     "nPhones": 35
+    },
+    "final": {
+     "issuedAtS": 69.20000000000064,
+     "locationErrorKm": 1.4625025677307502,
+     "depthErrorKm": -5,
+     "originTimeErrorS": 0.777229775435198,
+     "mw": 6.879999999999961,
+     "magnitudeError": -0.02000000000003954,
+     "radiusAwareKm": 257.3752920111474,
+     "radiusActionKm": 120.26407970097353,
+     "nPhones": 360
+    },
+    "needAction": 210,
+    "timely": 187,
+    "late": 23,
+    "missed": 0,
+    "warningMedianS": 4.36852186863107,
+    "warningP90S": 16.993122593195398,
+    "overAlerted": 39,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 0,
+      "mmiMedian": null,
+      "alertedShare": null,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 16,
+      "mmiMedian": 6.951247432632541,
+      "alertedShare": 1,
+      "warningMedianS": -1.9079688602817542,
+      "timelyShare": 0
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 103,
+      "mmiMedian": 6.304981165060324,
+      "alertedShare": 1,
+      "warningMedianS": 2.8737866049779566,
+      "timelyShare": 0.9320388349514563
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 85,
+      "mmiMedian": 5.515028510699917,
+      "alertedShare": 1,
+      "warningMedianS": 7.174766080697868,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 152,
+      "mmiMedian": 3.6909014671450224,
+      "alertedShare": 1,
+      "warningMedianS": 42.052710340782966,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 44,
+      "mmiMedian": 3.3452557111047607,
+      "alertedShare": 1,
+      "warningMedianS": 53.02231112941314,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 375,
+     "quakeTriggers": 375,
+     "falseTriggers": 0,
+     "rejected": 2,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "tokyo-m73",
+     "name": "Tokyo M7.3 (hypothetical)",
+     "mw": 7.3
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 6,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 7.200000000000291,
+     "locationErrorKm": 1.3562669046619678,
+     "depthErrorKm": 9,
+     "originTimeErrorS": -1.1992158220648603,
+     "mw": 6.919999999999956,
+     "magnitudeError": -0.3800000000000434,
+     "radiusAwareKm": 344.71044553902175,
+     "radiusActionKm": 122.1485496052992,
+     "nPhones": 41
+    },
+    "final": {
+     "issuedAtS": 34.60000000000052,
+     "locationErrorKm": 1.0393549951024998,
+     "depthErrorKm": -3,
+     "originTimeErrorS": 0.6480841235595358,
+     "mw": 7.419999999999955,
+     "magnitudeError": 0.11999999999995481,
+     "radiusAwareKm": 425.5740477128711,
+     "radiusActionKm": 224.9818681530087,
+     "nPhones": 326
+    },
+    "needAction": 344,
+    "timely": 305,
+    "late": 39,
+    "missed": 0,
+    "warningMedianS": 2.5888042572645915,
+    "warningP90S": 27.650624302503235,
+    "overAlerted": 15,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 30,
+      "mmiMedian": 7.989025771001479,
+      "alertedShare": 1,
+      "warningMedianS": -0.30356148352426215,
+      "timelyShare": 0.16666666666666666
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 123,
+      "mmiMedian": 7.635249387755827,
+      "alertedShare": 1,
+      "warningMedianS": 1.0331557987772602,
+      "timelyShare": 0.8861788617886179
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 133,
+      "mmiMedian": 7.315542698088684,
+      "alertedShare": 1,
+      "warningMedianS": 3.7281874548296345,
+      "timelyShare": 1
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 18,
+      "mmiMedian": 6.423482328493304,
+      "alertedShare": 1,
+      "warningMedianS": 12.426729559121295,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 52,
+      "mmiMedian": 4.8081886802848235,
+      "alertedShare": 1,
+      "warningMedianS": 36.486113181696254,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 44,
+      "mmiMedian": 3.7320499280874886,
+      "alertedShare": 1,
+      "warningMedianS": 54.32468690428709,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 396,
+     "quakeTriggers": 396,
+     "falseTriggers": 0,
+     "rejected": 1,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "tokyo-m73",
+     "name": "Tokyo M7.3 (hypothetical)",
+     "mw": 7.3
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 8,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 7.900000000000288,
+     "locationErrorKm": 0.49641034772791875,
+     "depthErrorKm": -5,
+     "originTimeErrorS": 0.935605135869535,
+     "mw": 6.4999999999999565,
+     "magnitudeError": -0.8000000000000433,
+     "radiusAwareKm": 256.87748234940955,
+     "radiusActionKm": 75.49822759892777,
+     "nPhones": 95
+    },
+    "final": {
+     "issuedAtS": 29.700000000000454,
+     "locationErrorKm": 0.41448800396951485,
+     "depthErrorKm": -3,
+     "originTimeErrorS": 0.6339467574759343,
+     "mw": 7.239999999999955,
+     "magnitudeError": -0.060000000000044906,
+     "radiusAwareKm": 363.2805313704921,
+     "radiusActionKm": 183.46092567844607,
+     "nPhones": 296
+    },
+    "needAction": 329,
+    "timely": 244,
+    "late": 85,
+    "missed": 0,
+    "warningMedianS": 1.5958819988157469,
+    "warningP90S": 20.838616501323227,
+    "overAlerted": 8,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 32,
+      "mmiMedian": 7.567081281170422,
+      "alertedShare": 1,
+      "warningMedianS": -1.1262089367344843,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 125,
+      "mmiMedian": 7.559772504420348,
+      "alertedShare": 1,
+      "warningMedianS": 0.26277486696959684,
+      "timelyShare": 0.584
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 125,
+      "mmiMedian": 7.155497454061914,
+      "alertedShare": 1,
+      "warningMedianS": 3.074017205365486,
+      "timelyShare": 0.992
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 17,
+      "mmiMedian": 6.059553857316854,
+      "alertedShare": 1,
+      "warningMedianS": 10.169460619684562,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 43,
+      "mmiMedian": 4.611195210676228,
+      "alertedShare": 1,
+      "warningMedianS": 35.01518670711839,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 58,
+      "mmiMedian": 3.830840974152176,
+      "alertedShare": 1,
+      "warningMedianS": 54.896591146393284,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 385,
+     "quakeTriggers": 385,
+     "falseTriggers": 0,
+     "rejected": 4,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "christchurch-2011",
+     "name": "Christchurch 2011, M6.2",
+     "mw": 6.2
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 6,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 4.300000000000301,
+     "locationErrorKm": 0.5204413391000816,
+     "depthErrorKm": 1,
+     "originTimeErrorS": -0.02806155868371807,
+     "mw": 6.399999999999959,
+     "magnitudeError": 0.19999999999995843,
+     "radiusAwareKm": 236.0768462053784,
+     "radiusActionKm": 70.57135730747177,
+     "nPhones": 160
+    },
+    "final": {
+     "issuedAtS": 14.100000000000266,
+     "locationErrorKm": 0.5841527877567889,
+     "depthErrorKm": -1,
+     "originTimeErrorS": 0.25953334143915474,
+     "mw": 6.119999999999965,
+     "magnitudeError": -0.0800000000000356,
+     "radiusAwareKm": 149.97711872956643,
+     "radiusActionKm": 54.51503890935783,
+     "nPhones": 242
+    },
+    "needAction": 375,
+    "timely": 3,
+    "late": 372,
+    "missed": 0,
+    "warningMedianS": -2.3026322866484388,
+    "warningP90S": -1.036476749165648,
+    "overAlerted": 0,
+    "alertedTotal": 400,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 270,
+      "mmiMedian": 7.522812223588019,
+      "alertedShare": 1,
+      "warningMedianS": -2.6443269044071274,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 104,
+      "mmiMedian": 7.24284743472124,
+      "alertedShare": 1,
+      "warningMedianS": -1.2695459140436287,
+      "timelyShare": 0.019230769230769232
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 1,
+      "mmiMedian": 5.137333971665115,
+      "alertedShare": 1,
+      "warningMedianS": 5.2025327381039705,
+      "timelyShare": 1
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 3,
+      "mmiMedian": 4.111294272848877,
+      "alertedShare": 1,
+      "warningMedianS": 13.022658310942688,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 11,
+      "mmiMedian": 3.330922846555913,
+      "alertedShare": 1,
+      "warningMedianS": 43.281918677538656,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 11,
+      "mmiMedian": 2.8555175619668645,
+      "alertedShare": 1,
+      "warningMedianS": 60.1357029307708,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 255,
+     "quakeTriggers": 254,
+     "falseTriggers": 1,
+     "rejected": 1,
+     "armedAtOrigin": 397
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "christchurch-2011",
+     "name": "Christchurch 2011, M6.2",
+     "mw": 6.2
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 4,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 4.300000000000301,
+     "locationErrorKm": 0.4406964402012845,
+     "depthErrorKm": -1,
+     "originTimeErrorS": 0.1830397005166875,
+     "mw": 6.059999999999962,
+     "magnitudeError": -0.14000000000003787,
+     "radiusAwareKm": 197.6909735785739,
+     "radiusActionKm": 51.71208149067752,
+     "nPhones": 158
+    },
+    "final": {
+     "issuedAtS": 34.900000000000524,
+     "locationErrorKm": 4.499828849723016,
+     "depthErrorKm": -1,
+     "originTimeErrorS": 0.48224558016948627,
+     "mw": 5.739999999999971,
+     "magnitudeError": -0.4600000000000293,
+     "radiusAwareKm": 102.57153104475947,
+     "radiusActionKm": 40.24707457392651,
+     "nPhones": 242
+    },
+    "needAction": 366,
+    "timely": 5,
+    "late": 361,
+    "missed": 0,
+    "warningMedianS": -2.378985818541497,
+    "warningP90S": -1.0786110435355514,
+    "overAlerted": 0,
+    "alertedTotal": 395,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 269,
+      "mmiMedian": 7.423969893939727,
+      "alertedShare": 1,
+      "warningMedianS": -2.703943945456905,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 94,
+      "mmiMedian": 7.046637285955225,
+      "alertedShare": 1,
+      "warningMedianS": -1.2691179421396295,
+      "timelyShare": 0.02127659574468085
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 3,
+      "mmiMedian": 5.404411937417936,
+      "alertedShare": 1,
+      "warningMedianS": 5.824399425482194,
+      "timelyShare": 1
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 5,
+      "mmiMedian": 3.607942728271587,
+      "alertedShare": 1,
+      "warningMedianS": 19.04963293080859,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 17,
+      "mmiMedian": 3.154183367163346,
+      "alertedShare": 1,
+      "warningMedianS": 40.469257265651706,
+      "timelyShare": 1
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 12,
+      "mmiMedian": 2.8402715384962267,
+      "alertedShare": 0.5833333333333334,
+      "warningMedianS": 56.36270995459019,
+      "timelyShare": 1
+     }
+    ],
+    "deviceStats": {
+     "triggers": 260,
+     "quakeTriggers": 260,
+     "falseTriggers": 0,
+     "rejected": 5,
+     "armedAtOrigin": 400
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": {
+     "id": "la-m45",
+     "name": "Los Angeles M4.5 (hypothetical, small)",
+     "mw": 4.5
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 6,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 4.900000000000299,
+     "locationErrorKm": 0.34603953118577446,
+     "depthErrorKm": 0,
+     "originTimeErrorS": 0.09941309469954707,
+     "mw": 4.97999999999998,
+     "magnitudeError": 0.47999999999998,
+     "radiusAwareKm": 57.41421137327052,
+     "radiusActionKm": 21.049822137683805,
+     "nPhones": 51
+    },
+    "final": {
+     "issuedAtS": 23.20000000000036,
+     "locationErrorKm": 0.13278353986634808,
+     "depthErrorKm": -2,
+     "originTimeErrorS": 0.3405586246215744,
+     "mw": 4.599999999999988,
+     "magnitudeError": 0.0999999999999881,
+     "radiusAwareKm": 39.143707204402745,
+     "radiusActionKm": 15.241972098920087,
+     "nPhones": 211
+    },
+    "needAction": 78,
+    "timely": 9,
+    "late": 69,
+    "missed": 0,
+    "warningMedianS": -1.883721335233199,
+    "warningP90S": 0.045998134377975036,
+    "overAlerted": 2,
+    "alertedTotal": 223,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 47,
+      "mmiMedian": 5.0616433514573345,
+      "alertedShare": 1,
+      "warningMedianS": -2.5168777065442645,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 120,
+      "mmiMedian": 4.175184613452929,
+      "alertedShare": 1,
+      "warningMedianS": -0.3596423059200373,
+      "timelyShare": 0.43333333333333335
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 55,
+      "mmiMedian": 3.616114919636776,
+      "alertedShare": 1,
+      "warningMedianS": 3.260120104018207,
+      "timelyShare": 1
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 34,
+      "mmiMedian": 2.482932813159457,
+      "alertedShare": 0.029411764705882353,
+      "warningMedianS": 9.545067185059022,
+      "timelyShare": 1
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 89,
+      "mmiMedian": 1.537437883589252,
+      "alertedShare": 0,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 55,
+      "mmiMedian": 1.205892563072029,
+      "alertedShare": 0,
+      "warningMedianS": null,
+      "timelyShare": null
+     }
+    ],
+    "deviceStats": {
+     "triggers": 223,
+     "quakeTriggers": 223,
+     "falseTriggers": 0,
+     "rejected": 5,
+     "armedAtOrigin": 399
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": {
+     "id": "la-m45",
+     "name": "Los Angeles M4.5 (hypothetical, small)",
+     "mw": 4.5
+    },
+    "phones": 400,
+    "detected": true,
+    "alerts": 4,
+    "events": 1,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": {
+     "issuedAtS": 5.500000000000297,
+     "locationErrorKm": 0.13238146940435983,
+     "depthErrorKm": -2,
+     "originTimeErrorS": 0.36101506045168286,
+     "mw": 4.399999999999992,
+     "magnitudeError": -0.10000000000000764,
+     "radiusAwareKm": 32.333286831089936,
+     "radiusActionKm": 12.265947428659274,
+     "nPhones": 59
+    },
+    "final": {
+     "issuedAtS": 25.20000000000039,
+     "locationErrorKm": 0.34390056969556637,
+     "depthErrorKm": -2,
+     "originTimeErrorS": 0.34709477670896716,
+     "mw": 4.419999999999992,
+     "magnitudeError": -0.08000000000000806,
+     "radiusAwareKm": 33.488930643670756,
+     "radiusActionKm": 12.554606549201708,
+     "nPhones": 180
+    },
+    "needAction": 53,
+    "timely": 2,
+    "late": 51,
+    "missed": 0,
+    "warningMedianS": -2.4411717247685303,
+    "warningP90S": -0.739842286816731,
+    "overAlerted": 0,
+    "alertedTotal": 190,
+    "bins": [
+     {
+      "from": 0,
+      "to": 10,
+      "phones": 32,
+      "mmiMedian": 5.117909091409511,
+      "alertedShare": 1,
+      "warningMedianS": -3.06049658256469,
+      "timelyShare": 0
+     },
+     {
+      "from": 10,
+      "to": 25,
+      "phones": 107,
+      "mmiMedian": 4.064284263159852,
+      "alertedShare": 1,
+      "warningMedianS": -0.8261181383618119,
+      "timelyShare": 0.24299065420560748
+     },
+     {
+      "from": 25,
+      "to": 50,
+      "phones": 59,
+      "mmiMedian": 3.6055294680715466,
+      "alertedShare": 0.864406779661017,
+      "warningMedianS": 2.3297329802416282,
+      "timelyShare": 1
+     },
+     {
+      "from": 50,
+      "to": 100,
+      "phones": 36,
+      "mmiMedian": 2.3590711812018164,
+      "alertedShare": 0,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 100,
+      "to": 200,
+      "phones": 110,
+      "mmiMedian": 1.5389100836724996,
+      "alertedShare": 0,
+      "warningMedianS": null,
+      "timelyShare": null
+     },
+     {
+      "from": 200,
+      "to": 2000,
+      "phones": 56,
+      "mmiMedian": 1.2083983165191108,
+      "alertedShare": 0,
+      "warningMedianS": null,
+      "timelyShare": null
+     }
+    ],
+    "deviceStats": {
+     "triggers": 192,
+     "quakeTriggers": 192,
+     "falseTriggers": 0,
+     "rejected": 10,
+     "armedAtOrigin": 399
+    },
+    "regionalNoisePhones": 0
+   }
+  },
+  {
+   "seed": 1,
+   "metrics": {
+    "scenario": null,
+    "phones": 400,
+    "detected": false,
+    "alerts": 0,
+    "events": 0,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": null,
+    "final": null,
+    "falseAlarm": false,
+    "deviceStats": {
+     "triggers": 25,
+     "quakeTriggers": 0,
+     "falseTriggers": 25,
+     "rejected": 456,
+     "armedAtOrigin": 392
+    },
+    "regionalNoisePhones": 42
+   },
+   "title": "Los Angeles, busy daytime, regional noise (seed 1)",
+   "minutes": 10
+  },
+  {
+   "seed": 2,
+   "metrics": {
+    "scenario": null,
+    "phones": 400,
+    "detected": false,
+    "alerts": 0,
+    "events": 0,
+    "falseEvents": 0,
+    "cancelled": false,
+    "first": null,
+    "final": null,
+    "falseAlarm": false,
+    "deviceStats": {
+     "triggers": 18,
+     "quakeTriggers": 0,
+     "falseTriggers": 18,
+     "rejected": 544,
+     "armedAtOrigin": 389
+    },
+    "regionalNoisePhones": 40
+   },
+   "title": "Los Angeles, busy daytime, regional noise (seed 2)",
+   "minutes": 10
+  }
+ ]
+}

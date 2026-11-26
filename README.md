@@ -49,27 +49,46 @@ improve.
 
 ## Results in simulation
 
-Measured end to end: a simulated earthquake, 400 simulated phones, the real
-detector, the real server brain, alerts, scored against ground truth. "Needed
-cover" means the phone's location shook at intensity V or more.
-
-| Earthquake | First alert | Epicentre error | Final magnitude (true) | Needed cover: warned in time · late · missed | Median warning |
-|---|---|---|---|---|---|
-| Northridge 1994 | 7.0 s | 1.1 km | 6.7 (6.7) | 83% · 17% · 0% | 3.4 s |
-| Loma Prieta 1989 | 8.8 s | 2.6 km | 7.2 (6.9) | 91% · 9% · 0% | 16.8 s |
-| Haiti 2010 | 7.1 s | 0.5 km | 7.1 (7.0) | 79% · 21% · 0% | 1.7 s |
-| Los Angeles M7.0 (hypothetical) | 6.7 s | 0.2 km | 7.1 (7.0) | 73% · 27% · 0% | 2.4 s |
-| Seattle M7.0 (hypothetical) | 4.7 s | 0.4 km | 7.1 (7.0) | 48% · 52% · 0% | −0.2 s |
-
-"Late" is mostly the blind zone: people so close to the fault that strong
-shaking arrives before any alert can. The Seattle fault runs under the city,
-so half the people who needed cover were inside it. Nobody who needed a
-warning was missed in these runs. Fake-earthquake attacks from new devices
-were blocked in every test.
-
-These are the first runs of the full benchmark (21 earthquakes, two seeds
-each, plus false-alarm tests); the complete table is in
+Measured end to end for 21 earthquakes worldwide, two runs each: a simulated
+earthquake, 400 simulated phones, the real detector, the real server brain,
+alerts, scored against ground truth. "Needed cover" means the phone's location
+shook at intensity V or more. Nothing is cherry-picked; every run is in
 [docs/RESULTS.md](docs/RESULTS.md).
+
+| Earthquake | First alert | Epicentre error | People who needed cover: warned in time · late · missed | Median warning | Told to take cover for weak shaking | False alerts |
+|---|---|---|---|---|---|---|
+| Los Angeles M7.0 (hypothetical) | 6.4 s | 0.6 km | 74% · 26% · 0% | 2.8 s | 2.5% of phones | 0 in 2 runs |
+| Northridge 1994, M6.7 | 6.8 s | 2.2 km | 86% · 14% · 0% | 3.9 s | 0.5% of phones | 0 in 2 runs |
+| Loma Prieta 1989, M6.9 | 8.4 s | 2.3 km | 92% · 8% · 0% | 16.6 s | 7.6% of phones | 0 in 2 runs |
+| Seattle M7.0 (hypothetical) | 4.7 s | 0.5 km | 47% · 53% · 0% | -0.3 s | 4.4% of phones | 0 in 2 runs |
+| Michoacán 1985, M8.0 | 11.4 s | 19.7 km | 56% · 0% · 44% | 23.7 s | 0.1% of phones | 0 in 2 runs |
+| Haiti 2010, M7.0 | 7.0 s | 1.1 km | 77% · 23% · 0% | 1.6 s | 4.6% of phones | 0 in 2 runs |
+| Ecuador 2016, M7.8 | 15.1 s | 2.4 km | 60% · 40% · 0% | 14.0 s | 0.4% of phones | 2 in 2 runs |
+| L'Aquila 2009, M6.3 | 15.1 s | 4.2 km | 82% · 18% · 0% | 7.8 s | 2.6% of phones | 0 in 2 runs |
+| Izmit 1999, M7.6 | 10.5 s | 1.7 km | 92% · 8% · 0% | 13.3 s | 1.5% of phones | 0 in 2 runs |
+| Istanbul M7.2 (hypothetical) | 6.8 s | 2.4 km | 90% · 10% · 0% | 5.5 s | 1.0% of phones | 0 in 2 runs |
+| Turkey–Syria 2023, M7.8 | 9.3 s | 1.7 km | 96% · 4% · 0% | 30.0 s | 0.1% of phones | 0 in 2 runs |
+| Morocco 2023, M6.8 | 15.3 s | 1.3 km | 86% · 14% · 0% | 5.5 s | 2.5% of phones | 2 in 2 runs |
+| Bam 2003, M6.6 | 5.6 s | 9.8 km | 6% · 94% · 0% | -1.6 s | 20.3% of phones | 0 in 2 runs |
+| Kashmir 2005, M7.6 | 19.4 s | 8.0 km | 98% · 3% · 0% | 13.9 s | 0.6% of phones | 0 in 2 runs |
+| Nepal 2015, M7.8 | 15.3 s | 3.0 km | 99% · 1% · 0% | 7.3 s | 0.0% of phones | 0 in 2 runs |
+| Wenchuan 2008, M7.9 | 15.7 s | 3.0 km | 100% · 0% · 0% | 8.6 s | 0.0% of phones | 0 in 2 runs |
+| Chi-Chi 1999, M7.6 | 11.5 s | 4.6 km | 97% · 3% · 0% | 29.0 s | 0.3% of phones | 0 in 2 runs |
+| Kobe 1995, M6.9 | 9.4 s | 2.8 km | 90% · 10% · 0% | 4.3 s | 10.8% of phones | 0 in 2 runs |
+| Tokyo M7.3 (hypothetical) | 7.6 s | 0.9 km | 82% · 18% · 0% | 2.1 s | 2.9% of phones | 0 in 2 runs |
+| Christchurch 2011, M6.2 | 4.3 s | 0.5 km | 1% · 99% · 0% | -2.3 s | 0.0% of phones | 0 in 2 runs |
+| Los Angeles M4.5 (hypothetical, small) | 5.2 s | 0.2 km | 9% · 91% · 0% | -2.1 s | 0.3% of phones | 0 in 2 runs |
+
+What the table says, honestly:
+- **"Late" is mostly the blind zone.** When the fault is under the city
+  (Christchurch, Bam, Seattle), strong shaking arrives before any alert can.
+- **Far from the fault, warnings are long:** ~30 s for Turkey–Syria and
+  Chi-Chi, ~17 s for Loma Prieta.
+- **Weak spots:** the offshore Michoacán M8.0 missed 44% of people who needed
+  cover (one-sided coverage and early magnitude underestimate kept the alert
+  area too small), and Ecuador and Morocco each produced a false alert that
+  was then retracted. Bam and Kobe told too many people to take cover. These
+  are the next things to fix (finite-fault ruptures, offshore location).
 
 **Scale:** with 50,000 phones and an M7 under Los Angeles (240,000 messages),
 the brain issues its first alert 4.0 s after the earthquake begins, settles
