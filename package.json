@@ -1,0 +1,33 @@
+{
+  "name": "firstwave",
+  "version": "0.1.0",
+  "description": "Turn ordinary phones into an earthquake early-warning network. Open source, private, and tested end to end in a physics simulator.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "firstwave": "bin/firstwave.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/firstwave.js serve",
+    "sim": "node bin/firstwave.js run",
+    "eval": "node bin/firstwave.js eval",
+    "loc": "node tools/loc.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "earthquake",
+    "early-warning",
+    "seismology",
+    "smartphone",
+    "accelerometer",
+    "simulation",
+    "disaster",
+    "iran"
+  ]
+}

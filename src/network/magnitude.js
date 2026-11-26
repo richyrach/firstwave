@@ -1,0 +1,116 @@
+// Magnitude from many phones, done carefully.
+//
+// The naive approach — invert each phone's peak into a magnitude and take
+// the median — fails for big earthquakes. Near a large fault, shaking in the
+// first seconds barely grows with magnitude ("saturation"), so a 10%
+// amplitude error can become a full magnitude unit of error.
+//
+// Instead we compute a posterior over magnitude:
+//
+//   ln Y_i = μ(M, R_i) + η + ε_i
+//
+//   μ    the fitted relation for phone i's measurement
+//   η    an event term shared by every phone (this earthquake shakes a bit
+//        more or less than average everywhere) — σ_η ≈ 0.3
+//   ε_i  that phone's own scatter (site, table, sensor) — the relation's σ
+//
+// Because η is shared, a thousand phones that all read 30% high cannot
+// talk the system into a magnitude 8: the excess is explained by η. The
+// prior is Gutenberg–Richter (each magnitude unit is ~10× rarer), the same
+// prior the Virtual Seismologist method (Cua & Heaton) uses. Where the data
+// can't tell magnitudes apart, the estimate stays modest instead of running
+// away.
+
+export const MAGNITUDE_DEFAULTS = Object.freeze({
+  sigmaEvent: 0.3,
+  bValue: 1.0,
+  mMin: 3,
+  mMax: 8.8,
+  step: 0.02,
+  capSigmas: 3,
+  maxObservations: 300,
+});
+
+function middle(arr) {
+  const s = Float64Array.from(arr).sort();
+  const n = s.length;
+  return n % 2 ? s[(n - 1) / 2] : 0.5 * (s[n / 2 - 1] + s[n / 2]);
+}
+
+/**
+ * observations: [{ key, value, hypoKm, w }] — w in (0, 1] lowers the
+ * influence of less trusted phones. gm: GroundMotionModel.
+ * Returns { mw, map, low, high, sigma, n } or null.
+ */
+export function bayesianMagnitude(observations, gm, options = {}) {
+  const o = { ...MAGNITUDE_DEFAULTS, ...options };
+  let obs = observations.filter((x) => x.value > 0 && gm.has(x.key));
+  if (!obs.length) return null;
+  if (obs.length > o.maxObservations) {
+    const stride = obs.length / o.maxObservations;
+    obs = Array.from({ length: o.maxObservations }, (_, i) => obs[Math.floor(i * stride)]);
+  }
+  const lnY = obs.map((x) => Math.log(x.value));
+  const d = obs.map((x) => (gm.sigma(x.key) ** 2) / Math.min(1, Math.max(0.1, x.w ?? 1)));
+  const s2 = o.sigmaEvent * o.sigmaEvent;
+  let invSum = 0;
+  for (const v of d) invSum += 1 / v;
+
+  const grid = [];
+  const logPost = [];
+  const r = new Float64Array(obs.length);
+  for (let m = o.mMin; m <= o.mMax + 1e-9; m += o.step) {
+    for (let i = 0; i < obs.length; i++) r[i] = lnY[i] - gm.ln(obs[i].key, m, obs[i].hypoKm);
+    // Robustness: limit how far any one phone can sit from the common
+    // offset (bad table, bad clock), but never cap the common offset itself
+    // — that is the information about magnitude.
+    const centre = middle(r);
+    let quad = 0;
+    let lin = 0;
+    for (let i = 0; i < obs.length; i++) {
+      const cap = o.capSigmas * Math.sqrt(d[i]);
+      let ri = r[i];
+      if (ri > centre + cap) ri = centre + cap;
+      else if (ri < centre - cap) ri = centre - cap;
+      quad += (ri * ri) / d[i];
+      lin += ri / d[i];
+    }
+    // Sherman–Morrison: rᵀ (D + σ²·11ᵀ)⁻¹ r
+    const misfit = quad - (s2 * lin * lin) / (1 + s2 * invSum);
+    grid.push(m);
+    logPost.push(-0.5 * misfit - o.bValue * Math.LN10 * m);
+  }
+  let max = -Infinity;
+  let iMax = 0;
+  logPost.forEach((v, i) => {
+    if (v > max) {
+      max = v;
+      iMax = i;
+    }
+  });
+  const p = logPost.map((v) => Math.exp(v - max));
+  const total = p.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  let low = grid[0];
+  let med = grid[0];
+  let high = grid[grid.length - 1];
+  let gotLow = false;
+  let gotMed = false;
+  let gotHigh = false;
+  for (let i = 0; i < p.length; i++) {
+    acc += p[i] / total;
+    if (!gotLow && acc >= 0.16) {
+      low = grid[i];
+      gotLow = true;
+    }
+    if (!gotMed && acc >= 0.5) {
+      med = grid[i];
+      gotMed = true;
+    }
+    if (!gotHigh && acc >= 0.84) {
+      high = grid[i];
+      gotHigh = true;
+    }
+  }
+  return { mw: med, map: grid[iMax], low, high, sigma: Math.max(0.05, (high - low) / 2), n: obs.length };
+}

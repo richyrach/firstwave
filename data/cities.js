@@ -1,0 +1,75 @@
+// Cities used to place simulated phones. Coordinates and populations are
+// approximate (rounded public figures), good enough for simulation and not
+// meant as an authoritative gazetteer. radiusKm is a rough urban radius.
+
+export const CITIES = Object.freeze([
+  // Iran
+  { name: 'Tehran', fa: 'تهران', country: 'IR', lat: 35.689, lon: 51.389, pop: 9000000, radiusKm: 18 },
+  { name: 'Mashhad', fa: 'مشهد', country: 'IR', lat: 36.297, lon: 59.606, pop: 3300000, radiusKm: 12 },
+  { name: 'Isfahan', fa: 'اصفهان', country: 'IR', lat: 32.654, lon: 51.668, pop: 2200000, radiusKm: 11 },
+  { name: 'Karaj', fa: 'کرج', country: 'IR', lat: 35.84, lon: 50.939, pop: 1900000, radiusKm: 9 },
+  { name: 'Shiraz', fa: 'شیراز', country: 'IR', lat: 29.592, lon: 52.584, pop: 1600000, radiusKm: 9 },
+  { name: 'Tabriz', fa: 'تبریز', country: 'IR', lat: 38.08, lon: 46.292, pop: 1600000, radiusKm: 9 },
+  { name: 'Qom', fa: 'قم', country: 'IR', lat: 34.64, lon: 50.876, pop: 1300000, radiusKm: 8 },
+  { name: 'Ahvaz', fa: 'اهواز', country: 'IR', lat: 31.318, lon: 48.671, pop: 1200000, radiusKm: 9 },
+  { name: 'Kermanshah', fa: 'کرمانشاه', country: 'IR', lat: 34.314, lon: 47.065, pop: 950000, radiusKm: 7 },
+  { name: 'Urmia', fa: 'ارومیه', country: 'IR', lat: 37.553, lon: 45.076, pop: 750000, radiusKm: 6 },
+  { name: 'Rasht', fa: 'رشت', country: 'IR', lat: 37.281, lon: 49.583, pop: 700000, radiusKm: 6 },
+  { name: 'Zahedan', fa: 'زاهدان', country: 'IR', lat: 29.496, lon: 60.862, pop: 600000, radiusKm: 6 },
+  { name: 'Hamadan', fa: 'همدان', country: 'IR', lat: 34.798, lon: 48.515, pop: 560000, radiusKm: 6 },
+  { name: 'Kerman', fa: 'کرمان', country: 'IR', lat: 30.283, lon: 57.079, pop: 550000, radiusKm: 6 },
+  { name: 'Yazd', fa: 'یزد', country: 'IR', lat: 31.897, lon: 54.357, pop: 530000, radiusKm: 6 },
+  { name: 'Ardabil', fa: 'اردبیل', country: 'IR', lat: 38.249, lon: 48.297, pop: 530000, radiusKm: 5 },
+  { name: 'Bandar Abbas', fa: 'بندرعباس', country: 'IR', lat: 27.183, lon: 56.267, pop: 530000, radiusKm: 6 },
+  { name: 'Arak', fa: 'اراک', country: 'IR', lat: 34.092, lon: 49.689, pop: 520000, radiusKm: 5 },
+  { name: 'Eslamshahr', fa: 'اسلامشهر', country: 'IR', lat: 35.552, lon: 51.235, pop: 450000, radiusKm: 4 },
+  { name: 'Zanjan', fa: 'زنجان', country: 'IR', lat: 36.674, lon: 48.485, pop: 430000, radiusKm: 5 },
+  { name: 'Sanandaj', fa: 'سنندج', country: 'IR', lat: 35.314, lon: 46.999, pop: 410000, radiusKm: 5 },
+  { name: 'Qazvin', fa: 'قزوین', country: 'IR', lat: 36.267, lon: 50.004, pop: 400000, radiusKm: 5 },
+  { name: 'Khorramabad', fa: 'خرم‌آباد', country: 'IR', lat: 33.488, lon: 48.356, pop: 370000, radiusKm: 5 },
+  { name: 'Gorgan', fa: 'گرگان', country: 'IR', lat: 36.841, lon: 54.443, pop: 350000, radiusKm: 5 },
+  { name: 'Sari', fa: 'ساری', country: 'IR', lat: 36.563, lon: 53.06, pop: 310000, radiusKm: 4 },
+  { name: 'Kashan', fa: 'کاشان', country: 'IR', lat: 33.983, lon: 51.437, pop: 300000, radiusKm: 4 },
+  { name: 'Qods', fa: 'قدس', country: 'IR', lat: 35.72, lon: 51.11, pop: 300000, radiusKm: 3 },
+  { name: 'Birjand', fa: 'بیرجند', country: 'IR', lat: 32.866, lon: 59.221, pop: 260000, radiusKm: 4 },
+  { name: 'Sabzevar', fa: 'سبزوار', country: 'IR', lat: 36.213, lon: 57.682, pop: 240000, radiusKm: 4 },
+  { name: 'Bojnurd', fa: 'بجنورد', country: 'IR', lat: 37.475, lon: 57.333, pop: 230000, radiusKm: 4 },
+  { name: 'Bushehr', fa: 'بوشهر', country: 'IR', lat: 28.923, lon: 50.82, pop: 230000, radiusKm: 4 },
+  { name: 'Varamin', fa: 'ورامین', country: 'IR', lat: 35.325, lon: 51.647, pop: 220000, radiusKm: 3 },
+  { name: 'Saveh', fa: 'ساوه', country: 'IR', lat: 35.021, lon: 50.357, pop: 220000, radiusKm: 3 },
+  { name: 'Bam', fa: 'بم', country: 'IR', lat: 29.106, lon: 58.357, pop: 130000, radiusKm: 3 },
+  { name: 'Damavand', fa: 'دماوند', country: 'IR', lat: 35.718, lon: 52.065, pop: 50000, radiusKm: 2 },
+  { name: 'Sarpol-e Zahab', fa: 'سرپل ذهاب', country: 'IR', lat: 34.461, lon: 45.863, pop: 45000, radiusKm: 2 },
+  { name: 'Tabas', fa: 'طبس', country: 'IR', lat: 33.596, lon: 56.924, pop: 40000, radiusKm: 2 },
+  { name: 'Rudbar', fa: 'رودبار', country: 'IR', lat: 36.82, lon: 49.42, pop: 30000, radiusKm: 2 },
+  { name: 'Manjil', fa: 'منجیل', country: 'IR', lat: 36.743, lon: 49.402, pop: 15000, radiusKm: 1.5 },
+  // Turkey
+  { name: 'Istanbul', fa: 'استانبول', country: 'TR', lat: 41.008, lon: 28.978, pop: 15600000, radiusKm: 25 },
+  { name: 'Ankara', fa: 'آنکارا', country: 'TR', lat: 39.933, lon: 32.86, pop: 5700000, radiusKm: 15 },
+  { name: 'Izmir', fa: 'ازمیر', country: 'TR', lat: 38.423, lon: 27.143, pop: 4400000, radiusKm: 12 },
+  { name: 'Bursa', fa: 'بورسا', country: 'TR', lat: 40.188, lon: 29.061, pop: 3100000, radiusKm: 10 },
+  { name: 'Konya', fa: 'قونیه', country: 'TR', lat: 37.871, lon: 32.485, pop: 2300000, radiusKm: 9 },
+  { name: 'Adana', fa: 'آدانا', country: 'TR', lat: 37.0, lon: 35.321, pop: 2200000, radiusKm: 9 },
+  { name: 'Gaziantep', fa: 'غازی‌آنتپ', country: 'TR', lat: 37.066, lon: 37.383, pop: 2100000, radiusKm: 8 },
+  { name: 'Sanliurfa', fa: 'شانلی‌اورفا', country: 'TR', lat: 37.159, lon: 38.796, pop: 2100000, radiusKm: 7 },
+  { name: 'Kocaeli', fa: 'کوجائلی', country: 'TR', lat: 40.765, lon: 29.94, pop: 2000000, radiusKm: 8 },
+  { name: 'Diyarbakir', fa: 'دیاربکر', country: 'TR', lat: 37.914, lon: 40.23, pop: 1800000, radiusKm: 8 },
+  { name: 'Kahramanmaras', fa: 'کهرمان‌مرعش', country: 'TR', lat: 37.585, lon: 36.937, pop: 1100000, radiusKm: 6 },
+  { name: 'Malatya', fa: 'ملاطیه', country: 'TR', lat: 38.355, lon: 38.309, pop: 800000, radiusKm: 6 },
+  { name: 'Elazig', fa: 'الازیغ', country: 'TR', lat: 38.675, lon: 39.223, pop: 600000, radiusKm: 5 },
+  { name: 'Osmaniye', fa: 'عثمانیه', country: 'TR', lat: 37.074, lon: 36.247, pop: 550000, radiusKm: 4 },
+  { name: 'Antakya', fa: 'انطاکیه', country: 'TR', lat: 36.202, lon: 36.16, pop: 400000, radiusKm: 5 },
+  { name: 'Adiyaman', fa: 'آدیامان', country: 'TR', lat: 37.764, lon: 38.276, pop: 300000, radiusKm: 4 },
+  // Neighbours (for cross-border scenarios)
+  { name: 'Aleppo', fa: 'حلب', country: 'SY', lat: 36.202, lon: 37.134, pop: 2000000, radiusKm: 9 },
+  { name: 'Idlib', fa: 'ادلب', country: 'SY', lat: 35.93, lon: 36.633, pop: 160000, radiusKm: 3 },
+  { name: 'Latakia', fa: 'لاذقیه', country: 'SY', lat: 35.52, lon: 35.783, pop: 400000, radiusKm: 4 },
+  { name: 'Baghdad', fa: 'بغداد', country: 'IQ', lat: 33.315, lon: 44.366, pop: 7000000, radiusKm: 16 },
+  { name: 'Sulaymaniyah', fa: 'سلیمانیه', country: 'IQ', lat: 35.557, lon: 45.435, pop: 900000, radiusKm: 6 },
+  { name: 'Halabja', fa: 'حلبچه', country: 'IQ', lat: 35.177, lon: 45.986, pop: 100000, radiusKm: 2 },
+]);
+
+export function findCity(name) {
+  const key = name.toLowerCase();
+  return CITIES.find((c) => c.name.toLowerCase() === key) || null;
+}
