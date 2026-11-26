@@ -57,7 +57,8 @@ function applyTheme(mode) {
 }
 
 try {
-  const saved = localStorage.getItem('firstwave.theme');
+  const forced = new URLSearchParams(location.search).get('theme');
+  const saved = forced || localStorage.getItem('firstwave.theme');
   if (saved === 'dark' || saved === 'light') applyTheme(saved);
 } catch {
   /* storage blocked */

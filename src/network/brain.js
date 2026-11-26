@@ -594,7 +594,12 @@ export class Brain {
     // its uncertainty, because warning too few people about a big earthquake
     // costs far more than warning a few too many. Early on the uncertainty
     // is wide and so is the alert; it tightens as phones report.
-    const mwAlert = Math.max(ev.mw + this.o.alertMagnitudeMargin, ev.mwHigh ?? ev.mw);
+    //
+    // Two tiers, two magnitudes: "be aware" uses the generous upper end, so
+    // nobody who might feel it is left out; "take action" uses the confident
+    // estimate, so people aren't sent under tables for weak shaking.
+    const mwAction = ev.mw + this.o.alertMagnitudeMargin;
+    const mwAlert = Math.max(mwAction, ev.mwHigh ?? ev.mw);
     return {
       lat: ev.lat,
       lon: ev.lon,
@@ -602,8 +607,9 @@ export class Brain {
       t0: ev.t0,
       mw: ev.mw,
       mwAlert,
+      mwAction,
       radiusAwareKm: this.gm.radiusForMmi(mwAlert, ev.depthKm, ALERT_TIERS.aware),
-      radiusActionKm: this.gm.radiusForMmi(mwAlert, ev.depthKm, ALERT_TIERS.action),
+      radiusActionKm: this.gm.radiusForMmi(mwAction, ev.depthKm, ALERT_TIERS.action),
     };
   }
 

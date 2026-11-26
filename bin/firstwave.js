@@ -110,36 +110,78 @@ async function main() {
     case 'eval': {
       const phones = num(flags.phones, 600);
       const seeds = String(flags.seeds || '1,2').split(',').map(Number);
-      const ids = flags.scenarios ? String(flags.scenarios).split(',') : SCENARIOS.map((s) => s.id);
-      const rows = [];
-      for (const id of ids) {
-        for (const seed of seeds) {
-          const r = runScenario(getScenario(id), { nPhones: phones, seed });
-          rows.push({ seed, metrics: r.metrics });
-          console.log(formatRun(r.metrics, { seed }));
-          console.log('');
+      const ids = flags.scenarios ? String(flags.scenarios).split(',').filter((x) => x && x !== 'none') : SCENARIOS.map((s) => s.id);
+      const jobs = Math.max(1, num(flags.jobs, 1));
+      const minutes = num(flags.minutes, 10);
+      let rows = [];
+      if (jobs > 1) {
+        // Split the work across child processes, one core each, then merge.
+        const { spawn } = await import('node:child_process');
+        const { tmpdir } = await import('node:os');
+        const { readFileSync, rmSync } = await import('node:fs');
+        const chunks = Array.from({ length: jobs }, () => []);
+        ids.forEach((id, i) => chunks[i % jobs].push(id));
+        const parts = chunks.map((c, i) => ({ ids: c, out: join(tmpdir(), `firstwave-eval-${process.pid}-${i}.json`), noise: false }));
+        parts.push({ ids: [], out: join(tmpdir(), `firstwave-eval-${process.pid}-noise.json`), noise: true });
+        await Promise.all(
+          parts.map(
+            (p) =>
+              new Promise((resolve, reject) => {
+                const args = [fileURLToPath(import.meta.url), 'eval', '--scenarios', p.ids.join(',') || 'none', '--seeds', seeds.join(','), '--phones', String(phones), '--minutes', String(minutes), '--json-out', p.out];
+                if (!p.noise) args.push('--no-noise');
+                const child = spawn(process.execPath, args, { stdio: ['ignore', 'inherit', 'inherit'] });
+                child.on('exit', (code) => (code === 0 ? resolve() : reject(new Error(`eval job failed (${code})`))));
+              }),
+          ),
+        );
+        const byId = new Map();
+        const noise = [];
+        for (const p of parts) {
+          for (const r of JSON.parse(readFileSync(p.out, 'utf8'))) {
+            if (r.metrics.scenario) byId.set(`${r.metrics.scenario.id}:${r.seed}`, r);
+            else noise.push(r);
+          }
+          rmSync(p.out, { force: true });
+        }
+        for (const id of ids) for (const seed of seeds) if (byId.has(`${id}:${seed}`)) rows.push(byId.get(`${id}:${seed}`));
+        rows.push(...noise);
+      } else {
+        for (const id of ids) {
+          for (const seed of seeds) {
+            const r = runScenario(getScenario(id), { nPhones: phones, seed });
+            rows.push({ seed, metrics: r.metrics });
+            console.log(formatRun(r.metrics, { seed }));
+            console.log('');
+          }
+        }
+        if (!flags['no-noise']) {
+          for (const seed of seeds) {
+            const r = runScenario(null, {
+              centre: findCity('Los Angeles'),
+              nPhones: phones,
+              seed,
+              radiusKm: 40,
+              t0: -40,
+              t1: minutes * 60,
+              profile: 'busy',
+              regionalNoise: { count: 40, radiusKm: 0.5 },
+            });
+            const title = `Los Angeles, busy daytime, regional noise (seed ${seed})`;
+            rows.push({ seed, metrics: r.metrics, title, minutes });
+            console.log(formatRun(r.metrics, { title }));
+          }
         }
       }
-      for (const seed of seeds) {
-        const minutes = num(flags.minutes, 10);
-        const r = runScenario(null, {
-          centre: findCity('Los Angeles'),
-          nPhones: phones,
-          seed,
-          radiusKm: 40,
-          t0: -40,
-          t1: minutes * 60,
-          profile: 'busy',
-          regionalNoise: { count: 40, radiusKm: 0.5 },
-        });
-        const title = `Los Angeles, busy daytime, regional noise (seed ${seed})`;
-        rows.push({ seed, metrics: r.metrics, title, minutes });
-        console.log(formatRun(r.metrics, { title }));
+      rows = rows.map((r) => ({ ...r, metrics: { ...r.metrics, timing: undefined } }));
+      if (flags['json-out']) {
+        writeFileSync(flags['json-out'], JSON.stringify(rows));
+        break;
       }
-      const md = formatSuiteMarkdown(rows, { date: new Date().toISOString().slice(0, 10), phones, seeds });
+      const meta = { date: new Date().toISOString().slice(0, 10), phones, seeds };
       const out = join(here, '..', 'docs', 'RESULTS.md');
-      writeFileSync(out, md);
-      console.log(`\nWrote ${out}`);
+      writeFileSync(out, formatSuiteMarkdown(rows, meta));
+      writeFileSync(join(here, '..', 'docs', 'results.json'), JSON.stringify({ meta, rows }, null, 1));
+      console.log(`\nWrote ${out} and docs/results.json`);
       break;
     }
     case 'serve': {
@@ -154,7 +196,7 @@ async function main() {
   firstwave run <scenario> [--phones 800]   simulate one earthquake end to end
   firstwave noise [--minutes 10]            everyday life, no earthquake (false-alarm test)
   firstwave attack [--devices 60]           fake devices report a fake earthquake
-  firstwave eval [--phones 600 --seeds 1,2] benchmark suite → docs/RESULTS.md
+  firstwave eval [--phones 600 --seeds 1,2 --jobs 4]  benchmark → docs/RESULTS.md
   firstwave serve [--port 8080] [--no-sim]  live server, map and phone client
                   [--host 0.0.0.0 --cert c.pem --key k.pem]  https, for real phones`);
   }

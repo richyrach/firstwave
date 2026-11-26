@@ -89,6 +89,7 @@ export function alertForWire(a) {
           t0: Math.round(a.t0 * 1000),
           mw: Math.round(a.mw * 10) / 10,
           mwAlert: Math.round(a.mwAlert * 100) / 100,
+          mwAction: Math.round((a.mwAction ?? a.mwAlert) * 100) / 100,
           radiusAwareKm: Math.round(a.radiusAwareKm),
           radiusActionKm: Math.round(a.radiusActionKm),
           nPhones: a.nPhones,
