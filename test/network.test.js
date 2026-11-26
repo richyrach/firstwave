@@ -10,7 +10,7 @@ import { Brain } from '../src/network/brain.js';
 import { localWarning } from '../src/shared/alert.js';
 
 const ttP = getTable('P');
-const EPI = { lat: 35.72, lon: 51.42, depthKm: 12 };
+const EPI = { lat: 34.05, lon: -118.25, depthKm: 12 };
 
 function ring(n, rng, maxKm = 70) {
   return Array.from({ length: n }, (_, i) => ({ id: `d${i}`, ...destination(EPI.lat, EPI.lon, rng.uniform(0, 360), 2 + maxKm * Math.sqrt(rng.next())) }));
@@ -19,7 +19,7 @@ function ring(n, rng, maxKm = 70) {
 test('grid search recovers the epicentre from clean arrival times', () => {
   const rng = new Rng(1);
   const obs = ring(30, rng).map((p) => ({ ...p, t: 5 + ttP.time(distanceKm(EPI.lat, EPI.lon, p.lat, p.lon), EPI.depthKm), w: 1 }));
-  const loc = gridLocate(obs, { ttP, center: { lat: 35.9, lon: 51.2 } });
+  const loc = gridLocate(obs, { ttP, center: { lat: 34.2, lon: -118.4 } });
   assert.ok(distanceKm(loc.lat, loc.lon, EPI.lat, EPI.lon) < 1, `error ${distanceKm(loc.lat, loc.lon, EPI.lat, EPI.lon)}`);
   assert.ok(Math.abs(loc.t0 - 5) < 0.2);
   assert.equal(loc.nInliers, 30);
@@ -29,7 +29,7 @@ test('grid search shrugs off bad clocks and false triggers', () => {
   const rng = new Rng(2);
   const obs = ring(40, rng).map((p) => ({ ...p, t: ttP.time(distanceKm(EPI.lat, EPI.lon, p.lat, p.lon), EPI.depthKm) + rng.normal(0, 0.25), w: 1 }));
   for (let i = 0; i < 8; i++) obs[i].t += rng.uniform(-15, 15);
-  const loc = gridLocate(obs, { ttP, center: { lat: 35.8, lon: 51.5 } });
+  const loc = gridLocate(obs, { ttP, center: { lat: 34.12, lon: -118.15 } });
   assert.ok(distanceKm(loc.lat, loc.lon, EPI.lat, EPI.lon) < 4);
   assert.ok(loc.nInliers >= 30);
 });
@@ -167,8 +167,8 @@ test('alerts tell each phone its own countdown and level', () => {
 
 test('brain snapshot reflects armed phones and events', () => {
   const brain = new Brain();
-  brain.handle({ type: 'hb', id: 'a', lat: 35.7, lon: 51.4, armed: true }, 0);
-  brain.handle({ type: 'hb', id: 'b', lat: 35.71, lon: 51.41, armed: false }, 0);
+  brain.handle({ type: 'hb', id: 'a', lat: 34.05, lon: -118.24, armed: true }, 0);
+  brain.handle({ type: 'hb', id: 'b', lat: 34.06, lon: -118.23, armed: false }, 0);
   const snap = brain.snapshot(1);
   assert.equal(snap.devices, 2);
   assert.equal(snap.armed, 1);

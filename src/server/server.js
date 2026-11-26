@@ -16,7 +16,7 @@ import { SseHub } from './sse.js';
 import { serveStatic } from './static.js';
 import { RateLimiter } from './ratelimit.js';
 import { validateHeartbeat, validateTrigger, validateAmp, alertForWire } from '../shared/protocol.js';
-import { SCENARIOS, getScenario, customScenario } from '../sim/scenarios.js';
+import { SCENARIOS, DEFAULT_SCENARIO, getScenario, customScenario } from '../sim/scenarios.js';
 import { LiveSimulation } from './live-sim.js';
 import { deliverAlerts } from '../eval/run.js';
 import { computeMetrics } from '../eval/metrics.js';
@@ -125,7 +125,7 @@ export async function startServer({ port = 8080, host = '127.0.0.1', root = ROOT
     if (sim && (sim.state === 'preparing' || sim.state === 'running')) return { status: 409, body: { error: 'a simulation is already running' } };
     let scenario;
     try {
-      scenario = body.scenario === 'custom' ? customScenario(body) : getScenario(String(body.scenario || 'tehran-m7'));
+      scenario = body.scenario === 'custom' ? customScenario(body) : getScenario(String(body.scenario || DEFAULT_SCENARIO));
     } catch (e) {
       return { status: 400, body: { error: e.message } };
     }

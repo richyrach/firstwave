@@ -9,8 +9,8 @@ import { customScenario } from '../src/sim/scenarios.js';
 import { findCity } from '../data/cities.js';
 import { formatRun } from '../src/eval/report.js';
 
-test('a moderate earthquake near Tehran is caught, located and sized', () => {
-  const sc = customScenario({ lat: 35.75, lon: 51.55, depthKm: 10, mw: 6.3 });
+test('a moderate earthquake near Los Angeles is caught, located and sized', () => {
+  const sc = customScenario({ lat: 34.1, lon: -118.1, depthKm: 10, mw: 6.3 });
   const r = runScenario(sc, { nPhones: 260, radiusKm: 150, seed: 11, t1: 70 });
   const m = r.metrics;
   assert.ok(m.detected, 'detected');
@@ -24,7 +24,7 @@ test('a moderate earthquake near Tehran is caught, located and sized', () => {
 
 test('ten minutes of busy everyday life, with correlated street noise, raise no alarm', () => {
   const r = runScenario(null, {
-    centre: findCity('Tehran'),
+    centre: findCity('Los Angeles'),
     nPhones: 200,
     radiusKm: 25,
     seed: 12,
@@ -38,7 +38,7 @@ test('ten minutes of busy everyday life, with correlated street noise, raise no 
 });
 
 test('a coordinated fake earthquake from new devices is blocked', () => {
-  const c = findCity('Tehran');
+  const c = findCity('Los Angeles');
   const r = runScenario(null, {
     centre: c,
     nPhones: 250,

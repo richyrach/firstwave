@@ -151,31 +151,37 @@ test('everyday disturbances follow their rates and render', () => {
 
 test('phones are placed where people live, inside the region', () => {
   const rng = new Rng(2);
-  const phones = placePhones({ lat: 35.7, lon: 51.4, radiusKm: 100, count: 500, rng });
+  const phones = placePhones({ lat: 34.05, lon: -118.24, radiusKm: 100, count: 500, rng });
   assert.equal(phones.length, 500);
-  for (const p of phones) assert.ok(distanceKm(35.7, 51.4, p.lat, p.lon) <= 100.01);
-  const tehran = phones.filter((p) => p.city === 'Tehran').length;
-  assert.ok(tehran > 250, `Tehran share ${tehran}`);
+  for (const p of phones) assert.ok(distanceKm(34.05, -118.24, p.lat, p.lon) <= 100.01);
+  const la = phones.filter((p) => p.city === 'Los Angeles').length;
+  assert.ok(la > 250, `Los Angeles share ${la}`);
   assert.ok(new Set(phones.map((p) => p.id)).size === 500);
-  assert.ok(citiesWithin(35.7, 51.4, 150).some((c) => c.name === 'Qom'));
+  assert.ok(citiesWithin(34.05, -118.24, 150).some((c) => c.name === 'San Bernardino'));
+  // Southern hemisphere and the antimeridian side of the world work too.
+  const nz = placePhones({ lat: -43.53, lon: 172.64, radiusKm: 60, count: 50, rng });
+  for (const p of nz) assert.ok(distanceKm(-43.53, 172.64, p.lat, p.lon) <= 60.01);
 });
 
 test('scenarios and cities are valid', () => {
   for (const s of SCENARIOS) {
     assert.ok(s.mw >= 4 && s.mw <= 8.5);
     assert.ok(s.depthKm > 0 && s.depthKm < 40);
-    assert.ok(typeof s.name === 'string' && s.fa);
+    assert.ok(typeof s.name === 'string' && s.region && s.note);
   }
   assert.equal(getScenario('bam-2003').mw, 6.6);
   assert.throws(() => getScenario('nope'));
   assert.throws(() => customScenario({ lat: 0, lon: 0, mw: 12 }));
   assert.equal(new Set(CITIES.map((c) => c.name)).size, CITIES.length);
+  // Worldwide, not one region.
+  assert.ok(new Set(CITIES.map((c) => c.country)).size >= 30);
+  assert.ok(new Set(SCENARIOS.map((s) => s.region)).size >= 5);
 });
 
 test('a full phone record carries the earthquake at the right time', () => {
   const rng = new Rng(31);
-  const phone = { id: 'p', lat: 35.9, lon: 51.4, site: 'soil', spec: samplePhoneSpec(rng) };
-  const sc = { mw: 6, lat: 35.7, lon: 51.4, depthKm: 10 };
+  const phone = { id: 'p', lat: 34.25, lon: -118.24, site: 'soil', spec: samplePhoneSpec(rng) };
+  const sc = { mw: 6, lat: 34.05, lon: -118.24, depthKm: 10 };
   const { record, truth } = simulatePhoneRecord({ scenario: sc, phone, rng, t0: -10, t1: 30, profile: 'night' });
   assert.ok(truth.tP > 0 && truth.tS > truth.tP);
   assert.ok(truth.mmi > 4);

@@ -15,7 +15,7 @@ import { localWarning } from '/src/shared/alert.js';
 import { alertFromWire, newDeviceId, COARSE_KM } from '/src/shared/protocol.js';
 import { gridCell, distanceKm, destination } from '/src/core/geo.js';
 import { CITIES } from '/data/cities.js';
-import { t, n, lang, setLang } from '/web/shared/i18n.js';
+import { t, n, lang, setLang, bindLanguageSelect } from '/web/shared/i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const model = DetectorModel.fromJSON(detectorJson);
@@ -106,7 +106,7 @@ function setPosition(lat, lon, label) {
     if (!nearest || d < nearest.d) nearest = { city, d };
   }
   st.city = label || (nearest && nearest.d < 40 ? nearest.city : null);
-  $('where').textContent = st.city ? (lang() === 'fa' ? st.city.fa : st.city.name) : `${n(c.lat.toFixed(2))}°, ${n(c.lon.toFixed(2))}°`;
+  $('where').textContent = st.city ? st.city.name : `${n(c.lat.toFixed(2))}°, ${n(c.lon.toFixed(2))}°`;
   heartbeat();
 }
 
@@ -121,7 +121,7 @@ function locate() {
 
 function showCityPicker() {
   const sel = $('city');
-  sel.innerHTML = `<option value="">${t('pickCity')}</option>` + [...CITIES].sort((a, b) => b.pop - a.pop).map((c) => `<option value="${c.name}">${lang() === 'fa' ? c.fa : c.name}</option>`).join('');
+  sel.innerHTML = `<option value="">${t('pickCity')}</option>` + [...CITIES].sort((a, b) => a.name.localeCompare(b.name)).map((c) => `<option value="${c.name}">${c.name}</option>`).join('');
   sel.hidden = false;
 }
 
@@ -370,7 +370,7 @@ $('btn-dismiss').addEventListener('click', () => {
 });
 
 $('btn-drill').addEventListener('click', () => {
-  const here = st.pos || { lat: 35.69, lon: 51.39 };
+  const here = st.pos || { lat: 34.05, lon: -118.24 };
   const epi = destination(here.lat, here.lon, 300, 45);
   const nowS = serverNowMs() / 1000;
   const a = { eventId: 'drill', version: 1, issuedAt: nowS, lat: epi.lat, lon: epi.lon, depthKm: 10, t0: nowS - 3, mw: 6.6, mwAlert: 6.8, radiusAwareKm: 300, radiusActionKm: 150 };
@@ -380,14 +380,8 @@ $('btn-drill').addEventListener('click', () => {
 
 // ------------------------------------------------------------- language
 
-$('btn-lang').addEventListener('click', () => {
-  setLang(lang() === 'fa' ? 'en' : 'fa');
-  $('btn-lang').textContent = lang() === 'fa' ? 'EN' : 'فا';
-  if (st.city) $('where').textContent = lang() === 'fa' ? st.city.fa : st.city.name;
-});
-
+bindLanguageSelect($('lang'));
 setLang(lang());
-$('btn-lang').textContent = lang() === 'fa' ? 'EN' : 'فا';
 
 // Ready: only now can the button do anything.
 $('btn-start').disabled = false;

@@ -1,6 +1,14 @@
-// Interface text in English and Persian.
-// Persian alert wording follows the "sit, take cover, hold on" phrasing
-// taught in Iranian earthquake drills (بنشین، پناه بگیر، نگه دار).
+// Interface text. Each language is a complete set of strings; adding one
+// means adding one more block here. Alert wording follows each language's
+// standard drill phrasing for "Drop, Cover, Hold On".
+
+export const LANGS = Object.freeze([
+  { code: 'en', name: 'English' },
+  { code: 'es', name: 'Español' },
+  { code: 'fa', name: 'فارسی' },
+]);
+
+const RTL = new Set(['fa']);
 
 const STRINGS = {
   en: {
@@ -87,6 +95,90 @@ const STRINGS = {
     magnitudeNear: (m, km) => `Magnitude ${m}, ${km} km away`,
     lastTrigger: 'last trigger',
     never: 'never',
+  },
+  es: {
+    phoneLink: 'Este teléfono como sensor',
+    noEvent: 'Ningún sismo ahora. La red está escuchando.',
+    epicentre: 'Epicentro',
+    depth: 'Profundidad',
+    origin: 'Origen (UTC)',
+    firstAlert: 'Primera alerta',
+    reporting: 'Teléfonos que reportan',
+    recordSection: 'Distancia y tiempo',
+    sectionHint: 'Cada punto es un teléfono que sintió el sismo: cuándo (horizontal) y a qué distancia del epicentro (vertical). Los sismos reales se alinean con las curvas P y S.',
+    whoShakes: 'Quién lo sentirá, y cuándo',
+    drill: 'Simular un sismo',
+    scenario: 'Escenario',
+    phones: 'Teléfonos',
+    run: 'Iniciar',
+    stateCandidate: 'Verificando',
+    stateAlerting: 'Alerta emitida',
+    stateCancelled: 'Cancelada',
+    stateClosed: 'Terminado',
+    afterOrigin: 'después del inicio',
+    noCities: 'No se espera que ninguna ciudad lo sienta.',
+    inSeconds: (s) => `en ${s} s`,
+    now: 'temblando ahora',
+    passed: 'ya pasó',
+    preparing: (d, n) => `Simulando ${d} de ${n} teléfonos: sensores, ruido y el detector del teléfono…`,
+    startsIn: (s) => `Sismo en ${s} s. Mira el mapa.`,
+    running: 'El sismo está ocurriendo ahora.',
+    finished: 'Terminado. Así le fue a la red:',
+    stopped: 'Detenido.',
+    legendP: 'Frente de onda P (rápida, casi inofensiva)',
+    legendS: 'Frente de onda S (más lenta, causa el daño)',
+    legendPhone: 'Teléfonos escuchando',
+    legendTrig: 'Teléfono que detectó',
+    legendMmi: 'Intensidad esperada (MMI)',
+    resFirst: 'Primera alerta',
+    resLoc: 'Error del epicentro',
+    resMag: 'Magnitud: primera → final (real)',
+    resNeed: 'Personas que debían protegerse',
+    resTimely: 'Alertadas antes del sacudimiento',
+    resLate: 'Alertadas tarde',
+    resMissed: 'Sin alerta',
+    resWarn: 'Aviso mediano',
+    resOver: 'Avisadas de protegerse con sacudida débil',
+    km: 'km',
+    simOnly: 'Simulación',
+    trueEpicentre: 'epicentro real (simulación)',
+    appTitle: 'Firstwave',
+    listening: 'Escuchando',
+    listeningHint: 'Deja el teléfono plano sobre una mesa. Siente el suelo como un sismómetro.',
+    settling: 'Estabilizando',
+    settlingHint: 'Mantén el teléfono quieto 20 segundos.',
+    moved: 'En pausa',
+    movedHint: 'El teléfono se movió. Déjalo quieto y volverá a escuchar.',
+    noSensor: 'Sin sensor de movimiento',
+    noSensorHint: 'Este navegador no da datos de movimiento. Prueba Chrome en Android, con https.',
+    startSensor: 'Empezar a escuchar',
+    permissionHint: 'Firstwave necesita el sensor de movimiento y tu ubicación aproximada (al kilómetro).',
+    noise: 'ruido',
+    rate: 'frecuencia',
+    server: 'servidor',
+    connected: 'conectado',
+    offline: 'sin conexión',
+    location: 'ubicación',
+    pickCity: 'Elige tu ciudad',
+    useGps: 'Usar mi ubicación',
+    drillButton: 'Practicar una alerta',
+    alertAction: '¡Sismo!',
+    alertActionLine: 'Se espera un sacudimiento fuerte',
+    alertAware: 'Sismo detectado',
+    alertAwareLine: 'Puede sentirse un sacudimiento leve',
+    shakingIn: 'Sacudimiento en',
+    seconds: 'segundos',
+    shakingNow: 'Está temblando',
+    dropCover: 'Agáchate, cúbrete y sujétate.',
+    dropCoverDetail: 'Métete debajo de una mesa firme y sujétate. Aléjate de las ventanas. No salgas corriendo.',
+    outdoors: 'Si estás afuera: aléjate de edificios, muros y cables eléctricos.',
+    cancelledTitle: 'Alerta cancelada',
+    cancelledLine: 'La red determinó que no era un sismo. Lo sentimos.',
+    dismiss: 'Cerrar',
+    drillTag: 'Simulacro',
+    magnitudeNear: (m, km) => `Magnitud ${m}, a ${km} km`,
+    lastTrigger: 'última detección',
+    never: 'nunca',
   },
   fa: {
     phoneLink: 'این گوشی به عنوان حسگر',
@@ -183,11 +275,12 @@ export function toFa(x) {
 function initialLang() {
   try {
     const saved = localStorage.getItem('firstwave.lang');
-    if (saved === 'en' || saved === 'fa') return saved;
+    if (STRINGS[saved]) return saved;
   } catch {
     /* storage blocked */
   }
-  return (navigator.language || '').toLowerCase().startsWith('fa') ? 'fa' : 'en';
+  const nav = (navigator.language || 'en').toLowerCase().slice(0, 2);
+  return STRINGS[nav] ? nav : 'en';
 }
 
 let current = initialLang();
@@ -201,19 +294,29 @@ export function t(key, ...args) {
   return typeof v === 'function' ? v(...args) : v;
 }
 
+/** Fill a <select> with the available languages and keep it in sync. */
+export function bindLanguageSelect(select, onChange) {
+  select.innerHTML = LANGS.map((l) => `<option value="${l.code}">${l.name}</option>`).join('');
+  select.value = current;
+  select.addEventListener('change', () => {
+    setLang(select.value);
+    onChange?.();
+  });
+}
+
 /** Format a number for display in the current language. */
 export function n(x) {
   return current === 'fa' ? toFa(x) : String(x);
 }
 
 export function setLang(l) {
-  current = l === 'fa' ? 'fa' : 'en';
+  current = STRINGS[l] ? l : 'en';
   try {
     localStorage.setItem('firstwave.lang', current);
   } catch {
     /* private mode */
   }
   document.documentElement.lang = current;
-  document.documentElement.dir = current === 'fa' ? 'rtl' : 'ltr';
+  document.documentElement.dir = RTL.has(current) ? 'rtl' : 'ltr';
   for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
 }

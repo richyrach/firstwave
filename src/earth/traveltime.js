@@ -11,18 +11,18 @@
 // regional seismic networks use for fast locations.
 
 export const MODELS = {
-  'iran-2layer': {
-    id: 'iran-2layer',
-    name: 'Two-layer crust (average for Iran)',
+  'continental-2layer': {
+    id: 'continental-2layer',
+    name: 'Two-layer continental crust (40 km)',
     crustKm: 40,
     vpCrust: 6.1,
     vsCrust: 3.55,
     vpMantle: 8.0,
     vsMantle: 4.5,
   },
-  'generic-2layer': {
-    id: 'generic-2layer',
-    name: 'Two-layer crust (generic continental)',
+  'thin-2layer': {
+    id: 'thin-2layer',
+    name: 'Two-layer crust, thinner (35 km)',
     crustKm: 35,
     vpCrust: 6.0,
     vsCrust: 3.5,
@@ -31,7 +31,7 @@ export const MODELS = {
   },
 };
 
-export const DEFAULT_MODEL = MODELS['iran-2layer'];
+export const DEFAULT_MODEL = MODELS['continental-2layer'];
 
 function velocities(phase, model) {
   if (phase === 'P') return [model.vpCrust, model.vpMantle];

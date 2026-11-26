@@ -10,7 +10,7 @@ import { distanceKm, bearingDeg } from '/src/core/geo.js';
 import { MMI_LEVELS, mmiInfo, romanMmi } from '/src/shared/intensity.js';
 import { DEFAULT_GROUND_MOTION as gm } from '/src/network/gmpe.js';
 import { CITIES } from '/data/cities.js';
-import { t, n, lang, setLang } from '/web/shared/i18n.js';
+import { t, n, lang, setLang, bindLanguageSelect } from '/web/shared/i18n.js';
 
 const KM_PER_DEG = 111.195;
 const RAD = Math.PI / 180;
@@ -30,7 +30,8 @@ const st = {
   cancelled: new Set(),
   sim: null,
   offset: 0,
-  view: { lat: 32.6, lon: 53.6, kmPerPx: 3.4 },
+  // Start on the whole world; zoom to an earthquake when one happens.
+  view: { lat: 20, lon: 10, kmPerPx: 45 },
   userMoved: false,
   focusKey: null,
   colors: {},
@@ -75,9 +76,7 @@ $('btn-theme').addEventListener('click', () => {
   }
 });
 
-$('btn-lang').addEventListener('click', () => {
-  setLang(lang() === 'fa' ? 'en' : 'fa');
-  $('btn-lang').textContent = lang() === 'fa' ? 'EN' : 'فا';
+bindLanguageSelect($('lang'), () => {
   buildLegend();
   fillScenarios();
 });
@@ -97,6 +96,8 @@ function resize() {
   section.height = Math.round(sr.width * 0.58 * dpr);
   section.style.height = `${sr.width * 0.58}px`;
   sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // Until something happens, show the whole world.
+  if (!st.userMoved && !st.focusKey) st.view.kmPerPx = 36000 / Math.max(400, st.W);
 }
 
 function proj(lat, lon) {
@@ -143,7 +144,7 @@ canvas.addEventListener(
     const x = e.clientX - r.left;
     const y = e.clientY - r.top;
     const before = unproj(x, y);
-    st.view.kmPerPx = Math.min(12, Math.max(0.05, st.view.kmPerPx * Math.exp(e.deltaY * 0.0015)));
+    st.view.kmPerPx = Math.min(90, Math.max(0.05, st.view.kmPerPx * Math.exp(e.deltaY * 0.0015)));
     const after = unproj(x, y);
     st.view.lat += before.lat - after.lat;
     st.view.lon += before.lon - after.lon;
@@ -233,8 +234,8 @@ function circleKm(lat, lon, km) {
 
 function drawGraticule() {
   const span = Math.max(st.W, st.H) * st.view.kmPerPx;
-  const steps = [0.1, 0.25, 0.5, 1, 2, 5, 10];
-  const step = steps.find((s) => (s * KM_PER_DEG) / st.view.kmPerPx >= 80) || 10;
+  const steps = [0.1, 0.25, 0.5, 1, 2, 5, 10, 15, 30];
+  const step = steps.find((s) => (s * KM_PER_DEG) / st.view.kmPerPx >= 80) || 30;
   const tl = unproj(0, 0);
   const br = unproj(st.W, st.H);
   ctx.strokeStyle = st.colors.grid;
@@ -242,7 +243,9 @@ function drawGraticule() {
   ctx.fillStyle = st.colors['ink-3'];
   ctx.font = '11px -apple-system, system-ui, sans-serif';
   ctx.beginPath();
-  for (let lat = Math.ceil(br.lat / step) * step; lat <= tl.lat; lat += step) {
+  const latLo = Math.max(-80, Math.ceil(br.lat / step) * step);
+  const latHi = Math.min(80, tl.lat);
+  for (let lat = latLo; lat <= latHi; lat += step) {
     const [, y] = proj(lat, st.view.lon);
     ctx.moveTo(0, y);
     ctx.lineTo(st.W, y);
@@ -254,9 +257,9 @@ function drawGraticule() {
   }
   ctx.stroke();
   const fmt = (v, pos, neg) => `${n(Math.abs(v).toFixed(step < 1 ? 1 : 0))}°${v >= 0 ? pos : neg}`;
-  for (let lat = Math.ceil(br.lat / step) * step; lat <= tl.lat; lat += step) {
+  for (let lat = latLo; lat <= latHi; lat += step) {
     const [, y] = proj(lat, st.view.lon);
-    ctx.fillText(fmt(lat, 'N', 'S'), 6, y - 4);
+    if (y > 24) ctx.fillText(fmt(lat, 'N', 'S'), 6, y - 4);
   }
   for (let lon = Math.ceil(tl.lon / step) * step; lon <= br.lon; lon += step) {
     const [x] = proj(st.view.lat, lon);
@@ -316,11 +319,12 @@ function drawCities() {
     if (x < -40 || y < -20 || x > st.W + 40 || y > st.H + 20) continue;
     ctx.fillStyle = st.colors['ink-2'];
     ctx.fillRect(x - 1.8, y - 1.8, 3.6, 3.6);
-    const label = lang() === 'fa' ? c.fa : c.name;
+    const label = c.name;
     const w = ctx.measureText(label).width;
     const box = [x + 5, y - 13, x + 9 + w, y + 2];
     if (placed.some((b) => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))) continue;
     if (c.pop < 300000 && st.view.kmPerPx > 2.2) continue;
+    if (c.pop < 5000000 && st.view.kmPerPx > 8) continue;
     placed.push(box);
     ctx.fillStyle = st.colors.ink;
     ctx.fillText(label, x + 6, y - 2);
@@ -517,17 +521,22 @@ function nearestCity(lat, lon) {
   return best;
 }
 
-const COMPASS_EN = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-const COMPASS_FA = ['شمال', 'شمال‌شرق', 'شرق', 'جنوب‌شرق', 'جنوب', 'جنوب‌غرب', 'غرب', 'شمال‌غرب'];
+const COMPASS = {
+  en: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'],
+  es: ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'],
+  fa: ['شمال', 'شمال‌شرق', 'شرق', 'جنوب‌شرق', 'جنوب', 'جنوب‌غرب', 'غرب', 'شمال‌غرب'],
+};
 
 function where(lat, lon) {
   const near = nearestCity(lat, lon);
   if (!near) return `${n(lat.toFixed(2))}°, ${n(lon.toFixed(2))}°`;
   const k = Math.round(bearingDeg(near.c.lat, near.c.lon, lat, lon) / 45) % 8;
-  if (near.d < 3) return lang() === 'fa' ? near.c.fa : near.c.name;
-  return lang() === 'fa'
-    ? `${n(Math.round(near.d))} کیلومتری ${COMPASS_FA[k]} ${near.c.fa}`
-    : `${Math.round(near.d)} km ${COMPASS_EN[k]} of ${near.c.name}`;
+  if (near.d < 3) return near.c.name;
+  const dir = (COMPASS[lang()] || COMPASS.en)[k];
+  const km = n(Math.round(near.d));
+  if (lang() === 'fa') return `${km} کیلومتری ${dir} ${near.c.name}`;
+  if (lang() === 'es') return `a ${km} km al ${dir} de ${near.c.name}`;
+  return `${km} km ${dir} of ${near.c.name}`;
 }
 
 function updateEvent() {
@@ -580,7 +589,7 @@ function updateCities() {
       const info = mmiInfo(r.mmi);
       const when = r.left > 0.5 ? t('inSeconds', Math.round(r.left)) : r.left > -15 ? t('now') : t('passed');
       const cls = r.left > 0.5 ? '' : r.left > -15 ? 'now' : 'past';
-      return `<tr><td class="name">${lang() === 'fa' ? r.c.fa : r.c.name}</td><td class="dist">${n(Math.round(r.d))} ${t('km')}</td><td><span class="chip" style="background:${info.color}">${romanMmi(r.mmi)}</span></td><td class="when ${cls}">${when}</td></tr>`;
+      return `<tr><td class="name">${r.c.name}</td><td class="dist">${n(Math.round(r.d))} ${t('km')}</td><td><span class="chip" style="background:${info.color}">${romanMmi(r.mmi)}</span></td><td class="when ${cls}">${when}</td></tr>`;
     })
     .join('');
 }
@@ -617,7 +626,10 @@ async function fillScenarios() {
   }
   const sel = $('sim-scenario');
   const keep = sel.value;
-  sel.innerHTML = scenarios.map((s) => `<option value="${s.id}">${lang() === 'fa' ? s.fa : s.name}</option>`).join('');
+  const regions = [...new Set(scenarios.map((s) => s.region))];
+  sel.innerHTML = regions
+    .map((r) => `<optgroup label="${r}">${scenarios.filter((s) => s.region === r).map((s) => `<option value="${s.id}">${s.name}</option>`).join('')}</optgroup>`)
+    .join('');
   if (keep) sel.value = keep;
 }
 
@@ -712,7 +724,6 @@ function frame(ts) {
 
 window.addEventListener('resize', resize);
 setLang(lang());
-$('btn-lang').textContent = lang() === 'fa' ? 'EN' : 'فا';
 resize();
 buildLegend();
 fillScenarios();

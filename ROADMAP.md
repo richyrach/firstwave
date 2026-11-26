@@ -29,8 +29,9 @@ honest about what it can and can't do.
       quantisation, clipping, orientation, clock error, network delay)
 - [ ] Phones: everyday noise (footsteps, doors, taps, traffic, machines,
       being picked up)
-- [ ] Population: phones placed around real cities (Iran and Turkey first)
-- [ ] Scenario library: historical (approximate parameters) and hypothetical
+- [ ] Population: phones placed around ~150 earthquake-exposed cities worldwide
+- [ ] Scenario library: historical earthquakes from every continent with active
+      faults (approximate parameters) and hypothetical ones
 - [ ] On-phone detector: stillness gate, STA/LTA trigger, features, classifier
 - [ ] Network brain: association, grid-search location, magnitude,
       intensity prediction, alert regions, updates and cancellations
@@ -40,6 +41,7 @@ honest about what it can and can't do.
 - [ ] Live server (zero-dependency HTTP + server-sent events)
 - [ ] Live map of the network
 - [ ] Browser phone client (accelerometer → detector → server → alert)
+- [ ] Interface in English, Spanish and Persian
 - [ ] CLI
 
 ## v0.2 — Real phones
@@ -74,7 +76,8 @@ honest about what it can and can't do.
 - [ ] Independent review by seismologists
 - [ ] Documented performance on real events
 - [ ] Operations handbook for a city or NGO
-- [ ] Persian, Turkish, Arabic, Kurdish, Urdu, Pashto, Spanish and more
+- [ ] Japanese, Turkish, Indonesian, Portuguese, Hindi, Arabic, Nepali, Italian,
+      Greek and more
 
 ---
 

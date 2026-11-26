@@ -47,9 +47,9 @@ test('shuffle is a permutation', () => {
 });
 
 test('great-circle distances match known values', () => {
-  // Tehran to Qom is about 125 km.
-  const d = distanceKm(35.689, 51.389, 34.64, 50.876);
-  assert.ok(d > 120 && d < 130, `got ${d}`);
+  // Los Angeles to San Francisco is about 559 km.
+  const d = distanceKm(34.052, -118.244, 37.775, -122.419);
+  assert.ok(d > 550 && d < 570, `got ${d}`);
   // A quarter of the equator.
   assert.ok(Math.abs(distanceKm(0, 0, 0, 90) - 10007.5) < 1);
   assert.equal(distanceKm(10, 20, 10, 20), 0);
@@ -71,15 +71,15 @@ test('destination and bearing invert each other', () => {
 });
 
 test('local projection round-trips and preserves short distances', () => {
-  const proj = new LocalProjection(35.7, 51.4);
+  const proj = new LocalProjection(34.05, -118.25);
   const r = new Rng(9);
   for (let i = 0; i < 50; i++) {
-    const lat = 35.7 + r.uniform(-1, 1);
-    const lon = 51.4 + r.uniform(-1, 1);
+    const lat = 34.05 + r.uniform(-1, 1);
+    const lon = -118.25 + r.uniform(-1, 1);
     const { x, y } = proj.toXY(lat, lon);
     const back = proj.toLatLon(x, y);
     assert.ok(Math.abs(back.lat - lat) < 1e-9 && Math.abs(back.lon - lon) < 1e-9);
-    const dTrue = distanceKm(35.7, 51.4, lat, lon);
+    const dTrue = distanceKm(34.05, -118.25, lat, lon);
     assert.ok(Math.abs(Math.hypot(x, y) - dTrue) / dTrue < 0.01);
   }
 });

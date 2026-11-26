@@ -67,7 +67,7 @@ button, select { font: inherit; color: inherit; }
 .conn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-3); }
 .conn i { width: 8px; height: 8px; background: var(--ink-3); display: inline-block; }
 .conn.on i { background: var(--ok); }
-.top button { border: 1px solid var(--rule); background: transparent; height: 30px; padding: 0 10px; border-radius: 3px; }
+.top select { border: 1px solid var(--rule); background: transparent; height: 30px; padding: 0 6px; border-radius: 3px; }
 
 .intro { margin-top: 18vh; display: flex; flex-direction: column; gap: 20px; }
 .intro p { margin: 0; color: var(--ink-2); font-size: 17px; }

@@ -41,8 +41,8 @@ export function collectExamples({ nQuakes, nNoise, seed }) {
     const r = rng.fork(`q${i}`);
     const mw = r.uniform(4, 7.8);
     const epiKm = 3 + 217 * r.next() ** 1.5;
-    const scenario = { mw, lat: 35, lon: 51, depthKm: r.uniform(5, 25) };
-    const pos = destination(35, 51, r.uniform(0, 360), epiKm);
+    const scenario = { mw, lat: 0, lon: 0, depthKm: r.uniform(5, 25) };
+    const pos = destination(0, 0, r.uniform(0, 360), epiKm);
     const phone = { id: 'q', ...pos, site: r.bool(0.6) ? 'soil' : 'rock', spec: samplePhoneSpec(r) };
     const { record, truth } = simulatePhoneRecord({ scenario, phone, rng: r, t0: -30, t1: 30, profile: r.pick(['night', 'day']) });
     const { events } = runDetector(record, { model: ACCEPT_ALL });
@@ -58,7 +58,7 @@ export function collectExamples({ nQuakes, nNoise, seed }) {
   }
   for (let i = 0; i < nNoise; i++) {
     const r = rng.fork(`n${i}`);
-    const phone = { id: 'n', lat: 35, lon: 51, site: 'rock', spec: samplePhoneSpec(r) };
+    const phone = { id: 'n', lat: 0, lon: 0, site: 'rock', spec: samplePhoneSpec(r) };
     const { record } = simulatePhoneRecord({ scenario: null, phone, rng: r, t0: 0, t1: 600, profile: r.pick(['day', 'busy']) });
     const { events } = runDetector(record, { model: ACCEPT_ALL });
     for (const ev of events) {

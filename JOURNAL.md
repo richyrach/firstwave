@@ -29,9 +29,10 @@ a problem for this brief.
   Foundation) is open source, but it needs dedicated sensor hardware.
   I found no open system that turns ordinary phones into a network a city,
   a university or an NGO can run themselves.
-- Iran, Turkey, Afghanistan, Nepal, Pakistan, Mexico and many other countries
-  sit on active faults. Bam (2003), Kermanshah (2017) and Turkey–Syria (2023)
-  killed tens of thousands of people.
+- Earthquakes are a global problem. Mexico, Chile, Peru, Ecuador, Haiti, the
+  US West Coast, Japan, Taiwan, the Philippines, Indonesia, Nepal, Pakistan,
+  Turkey, Italy, Greece and many more sit on active faults. Haiti (2010),
+  Nepal (2015) and Turkey–Syria (2023) alone killed well over 150,000 people.
 
 **What "done" means for v0.1:** the full loop runs in a physics simulator
 and is measured honestly. Simulated earthquake → simulated phones (with

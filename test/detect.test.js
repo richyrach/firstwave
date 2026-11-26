@@ -79,9 +79,9 @@ test('the detector catches a nearby earthquake on the P-wave', () => {
   let onTime = 0;
   for (let i = 0; i < 6; i++) {
     const rng = new Rng(`near${i}`);
-    const pos = destination(35.7, 51.4, rng.uniform(0, 360), 20);
+    const pos = destination(34.05, -118.24, rng.uniform(0, 360), 20);
     const phone = { id: 'p', ...pos, site: 'soil', spec: samplePhoneSpec(rng) };
-    const { record, truth } = simulatePhoneRecord({ scenario: { mw: 6, lat: 35.7, lon: 51.4, depthKm: 10 }, phone, rng, t0: -35, t1: 25, profile: 'night' });
+    const { record, truth } = simulatePhoneRecord({ scenario: { mw: 6, lat: 34.05, lon: -118.24, depthKm: 10 }, phone, rng, t0: -35, t1: 25, profile: 'night' });
     const { events } = runDetector(record, { model: defaultDetectorModel() });
     const tr = events.find((e) => e.type === 'trigger');
     if (tr) {
@@ -98,7 +98,7 @@ test('the detector catches a nearby earthquake on the P-wave', () => {
 test('a quiet night produces no triggers', () => {
   for (let i = 0; i < 3; i++) {
     const rng = new Rng(`quiet${i}`);
-    const phone = { id: 'q', lat: 35, lon: 51, site: 'rock', spec: samplePhoneSpec(rng) };
+    const phone = { id: 'q', lat: 34, lon: -118, site: 'rock', spec: samplePhoneSpec(rng) };
     const { record } = simulatePhoneRecord({ scenario: null, phone, rng, t0: 0, t1: 300, profile: 'night' });
     const { events } = runDetector(record, { model: defaultDetectorModel() });
     assert.equal(events.filter((e) => e.type === 'trigger').length, 0);

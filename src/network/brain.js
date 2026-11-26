@@ -413,6 +413,7 @@ export class Brain {
     if (mag.n) {
       ev.mw = mag.mw;
       ev.mwSigma = mag.sigma;
+      ev.mwHigh = mag.high;
     }
     ev.quality = this.quality(ev, now);
     ev.history.push({ at: now, lat: ev.lat, lon: ev.lon, depthKm: ev.depthKm, t0: ev.t0, mw: ev.mw, n: ev.triggers.size });
@@ -562,7 +563,11 @@ export class Brain {
   }
 
   alertParams(ev) {
-    const mwAlert = ev.mw + this.o.alertMagnitudeMargin;
+    // The estimate (median) stays honest; the alert covers the upper end of
+    // its uncertainty, because warning too few people about a big earthquake
+    // costs far more than warning a few too many. Early on the uncertainty
+    // is wide and so is the alert; it tightens as phones report.
+    const mwAlert = Math.max(ev.mw + this.o.alertMagnitudeMargin, ev.mwHigh ?? ev.mw);
     return {
       lat: ev.lat,
       lon: ev.lon,

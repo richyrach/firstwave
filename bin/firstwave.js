@@ -11,7 +11,7 @@
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { SCENARIOS, getScenario, customScenario } from '../src/sim/scenarios.js';
+import { SCENARIOS, DEFAULT_SCENARIO, getScenario, customScenario } from '../src/sim/scenarios.js';
 import { runScenario } from '../src/eval/run.js';
 import { formatRun, formatSuiteMarkdown } from '../src/eval/report.js';
 import { findCity } from '../data/cities.js';
@@ -48,7 +48,7 @@ function scenarioFrom(id) {
 }
 
 function noiseCentre() {
-  const city = findCity(flags.city || 'Tehran');
+  const city = findCity(flags.city || 'Los Angeles');
   if (!city) throw new Error(`Unknown city ${flags.city}`);
   return city;
 }
@@ -57,13 +57,13 @@ async function main() {
   switch (cmd) {
     case 'scenarios': {
       for (const s of SCENARIOS) {
-        console.log(`${s.id.padEnd(18)} M${s.mw.toFixed(1)}  ${s.name}${s.historical ? '' : ''}`);
+        console.log(`${s.id.padEnd(18)} M${s.mw.toFixed(1)}  ${s.region.padEnd(12)} ${s.name}`);
       }
-      console.log('\nAlso: custom --lat 35.7 --lon 51.4 --mw 6.5 [--depth 10]');
+      console.log('\nAlso: custom --lat 34.05 --lon -118.25 --mw 6.5 [--depth 10]');
       break;
     }
     case 'run': {
-      const sc = scenarioFrom(pos[1] || 'tehran-m7');
+      const sc = scenarioFrom(pos[1] || DEFAULT_SCENARIO);
       const seed = num(flags.seed, 1);
       const r = runScenario(sc, { nPhones: num(flags.phones, 800), seed, radiusKm: num(flags.radius, 250), profile: flags.profile || 'night' });
       if (flags.json) console.log(JSON.stringify(r.metrics, null, 2));
@@ -123,7 +123,7 @@ async function main() {
       for (const seed of seeds) {
         const minutes = num(flags.minutes, 10);
         const r = runScenario(null, {
-          centre: findCity('Tehran'),
+          centre: findCity('Los Angeles'),
           nPhones: phones,
           seed,
           radiusKm: 40,
@@ -132,7 +132,7 @@ async function main() {
           profile: 'busy',
           regionalNoise: { count: 40, radiusKm: 0.5 },
         });
-        const title = `Tehran, busy daytime, regional noise (seed ${seed})`;
+        const title = `Los Angeles, busy daytime, regional noise (seed ${seed})`;
         rows.push({ seed, metrics: r.metrics, title, minutes });
         console.log(formatRun(r.metrics, { title }));
       }

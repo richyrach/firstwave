@@ -58,16 +58,16 @@ export function romanMmi(mmi) {
 
 /** Descriptions used by USGS ShakeMap. */
 export const MMI_LEVELS = [
-  { level: 1, en: 'Not felt', fa: 'احساس نمی‌شود', color: '#ffffff' },
-  { level: 2, en: 'Weak', fa: 'ضعیف', color: '#bfccff' },
-  { level: 3, en: 'Weak', fa: 'ضعیف', color: '#a0e6ff' },
-  { level: 4, en: 'Light', fa: 'خفیف', color: '#80ffff' },
-  { level: 5, en: 'Moderate', fa: 'متوسط', color: '#7aff93' },
-  { level: 6, en: 'Strong', fa: 'شدید', color: '#ffff00' },
-  { level: 7, en: 'Very strong', fa: 'خیلی شدید', color: '#ffc800' },
-  { level: 8, en: 'Severe', fa: 'سهمگین', color: '#ff9100' },
-  { level: 9, en: 'Violent', fa: 'ویرانگر', color: '#ff0000' },
-  { level: 10, en: 'Extreme', fa: 'فاجعه‌بار', color: '#c80000' },
+  { level: 1, label: 'Not felt', color: '#ffffff' },
+  { level: 2, label: 'Weak', color: '#bfccff' },
+  { level: 3, label: 'Weak', color: '#a0e6ff' },
+  { level: 4, label: 'Light', color: '#80ffff' },
+  { level: 5, label: 'Moderate', color: '#7aff93' },
+  { level: 6, label: 'Strong', color: '#ffff00' },
+  { level: 7, label: 'Very strong', color: '#ffc800' },
+  { level: 8, label: 'Severe', color: '#ff9100' },
+  { level: 9, label: 'Violent', color: '#ff0000' },
+  { level: 10, label: 'Extreme', color: '#c80000' },
 ];
 
 export function mmiInfo(mmi) {

@@ -123,6 +123,15 @@ button, input, select { font: inherit; color: inherit; }
 
 .tools { display: flex; gap: 8px; align-items: center; }
 
+.tools select {
+  height: 32px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-2);
+  padding: 0 6px;
+}
+
 .tools button, .phone-link {
   display: inline-flex;
   align-items: center;

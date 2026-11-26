@@ -143,8 +143,8 @@ function windowSamples(rng, n, model) {
     const mw = r.uniform(3.5, 8);
     const epiKm = 2 + 298 * r.next() ** 1.3;
     const depthKm = r.uniform(5, 22);
-    const scenario = { mw, lat: 35, lon: 51, depthKm };
-    const pos = destination(35, 51, r.uniform(0, 360), epiKm);
+    const scenario = { mw, lat: 0, lon: 0, depthKm };
+    const pos = destination(0, 0, r.uniform(0, 360), epiKm);
     const phone = { id: 'f', ...pos, site: r.bool(0.6) ? 'soil' : 'rock', spec: samplePhoneSpec(r) };
     const tS0 = travelTime('S', epiKm, depthKm);
     const { record, truth } = simulatePhoneRecord({ scenario, phone, rng: r, t0: -30, t1: Math.max(50, tS0 + 25), profile: 'night' });
