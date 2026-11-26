@@ -385,3 +385,10 @@ setLang(lang());
 
 // Ready: only now can the button do anything.
 $('btn-start').disabled = false;
+
+// /phone#drill opens straight into a practice alert (for demos and docs).
+if (location.hash === '#drill') {
+  $('intro').hidden = true;
+  $('live').hidden = false;
+  $('btn-drill').click();
+}

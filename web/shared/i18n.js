@@ -10,7 +10,7 @@ export const LANGS = Object.freeze([
 
 const RTL = new Set(['fa']);
 
-const STRINGS = {
+export const STRINGS = {
   en: {
     phoneLink: 'This phone as a sensor',
     noEvent: 'No earthquake right now. The network is listening.',
@@ -273,6 +273,13 @@ export function toFa(x) {
 }
 
 function initialLang() {
+  // ?lang=es in the address wins, so a link can be shared in a language.
+  try {
+    const fromUrl = new URLSearchParams(location.search).get('lang');
+    if (STRINGS[fromUrl]) return fromUrl;
+  } catch {
+    /* not in a browser */
+  }
   try {
     const saved = localStorage.getItem('firstwave.lang');
     if (STRINGS[saved]) return saved;

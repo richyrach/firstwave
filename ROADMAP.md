@@ -20,29 +20,29 @@ honest about what it can and can't do.
 
 ---
 
-## v0.1 — The whole loop, in simulation *(Nov 2026, in progress)*
+## v0.1 — The whole loop, in simulation *(Nov 2026, done in simulation)*
 
-- [ ] Physics: travel times in a two-layer crust (Pg, Pn, Sg, Sn)
-- [ ] Physics: stochastic ground-motion synthesis (Boore 2003): Brune
+- [x] Physics: travel times in a two-layer crust (Pg, Pn, Sg, Sn)
+- [x] Physics: stochastic ground-motion synthesis (Boore 2003): Brune
       source, geometric spreading, anelastic Q, kappa, site amplification
-- [ ] Phones: accelerometer model (noise floor, sample-rate jitter,
+- [x] Phones: accelerometer model (noise floor, sample-rate jitter,
       quantisation, clipping, orientation, clock error, network delay)
-- [ ] Phones: everyday noise (footsteps, doors, taps, traffic, machines,
+- [x] Phones: everyday noise (footsteps, doors, taps, traffic, machines,
       being picked up)
-- [ ] Population: phones placed around ~150 earthquake-exposed cities worldwide
-- [ ] Scenario library: historical earthquakes from every continent with active
+- [x] Population: phones placed around ~150 earthquake-exposed cities worldwide
+- [x] Scenario library: historical earthquakes from every continent with active
       faults (approximate parameters) and hypothetical ones
-- [ ] On-phone detector: stillness gate, STA/LTA trigger, features, classifier
-- [ ] Network brain: association, grid-search location, magnitude,
+- [x] On-phone detector: stillness gate, STA/LTA trigger, features, classifier
+- [x] Network brain: association, grid-search location, magnitude,
       intensity prediction, alert regions, updates and cancellations
-- [ ] Defences: device reputation, density checks, simulated spoofing attacks
-- [ ] Evaluation: warning time vs distance, location and magnitude error,
+- [x] Defences: device reputation, density checks, simulated spoofing attacks
+- [x] Evaluation: warning time vs distance, location and magnitude error,
       missed and false alerts, false-alarm rate in noise-only runs
-- [ ] Live server (zero-dependency HTTP + server-sent events)
-- [ ] Live map of the network
-- [ ] Browser phone client (accelerometer → detector → server → alert)
-- [ ] Interface in English, Spanish and Persian
-- [ ] CLI
+- [x] Live server (zero-dependency HTTP + server-sent events)
+- [x] Live map of the network
+- [x] Browser phone client (accelerometer → detector → server → alert)
+- [x] Interface in English, Spanish and Persian
+- [x] CLI
 
 ## v0.2 — Real phones
 
