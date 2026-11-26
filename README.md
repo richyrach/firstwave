@@ -49,15 +49,34 @@ improve.
 
 ## Results in simulation
 
-<!-- RESULTS -->
+Measured end to end: a simulated earthquake, 400 simulated phones, the real
+detector, the real server brain, alerts, scored against ground truth. "Needed
+cover" means the phone's location shook at intensity V or more.
+
+| Earthquake | First alert | Epicentre error | Final magnitude (true) | Needed cover: warned in time · late · missed | Median warning |
+|---|---|---|---|---|---|
+| Northridge 1994 | 7.0 s | 1.1 km | 6.7 (6.7) | 83% · 17% · 0% | 3.4 s |
+| Loma Prieta 1989 | 8.8 s | 2.6 km | 7.2 (6.9) | 91% · 9% · 0% | 16.8 s |
+| Haiti 2010 | 7.1 s | 0.5 km | 7.1 (7.0) | 79% · 21% · 0% | 1.7 s |
+| Los Angeles M7.0 (hypothetical) | 6.7 s | 0.2 km | 7.1 (7.0) | 73% · 27% · 0% | 2.4 s |
+| Seattle M7.0 (hypothetical) | 4.7 s | 0.4 km | 7.1 (7.0) | 48% · 52% · 0% | −0.2 s |
+
+"Late" is mostly the blind zone: people so close to the fault that strong
+shaking arrives before any alert can. The Seattle fault runs under the city,
+so half the people who needed cover were inside it. Nobody who needed a
+warning was missed in these runs. Fake-earthquake attacks from new devices
+were blocked in every test.
+
+These are the first runs of the full benchmark (21 earthquakes, two seeds
+each, plus false-alarm tests); the complete table is in
+[docs/RESULTS.md](docs/RESULTS.md).
 
 **Scale:** with 50,000 phones and an M7 under Los Angeles (240,000 messages),
 the brain issues its first alert 4.0 s after the earthquake begins, settles
 on M7.0 from 37,852 phones, and runs six times faster than real time on a
 laptop (`node tools/bench-brain.js`).
 
-Full table: [docs/RESULTS.md](docs/RESULTS.md). How every number is produced:
-[docs/SCIENCE.md](docs/SCIENCE.md).
+How every number is produced: [docs/SCIENCE.md](docs/SCIENCE.md).
 
 ## Try it
 

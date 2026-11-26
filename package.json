@@ -29,5 +29,13 @@
     "simulation",
     "disaster",
     "public-safety"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/richyrach/firstwave.git"
+  },
+  "homepage": "https://github.com/richyrach/firstwave#readme",
+  "bugs": {
+    "url": "https://github.com/richyrach/firstwave/issues"
+  }
 }
