@@ -102,3 +102,22 @@ interfaces, 76 tests, and the docs.
 (alerts now use the 84th-percentile magnitude to compensate); point sources
 understate long ruptures; real everyday noise will be harder than the
 simulated catalogue; the Android app doesn't exist yet.
+
+**Later the same day — the magnitude, properly.** Watching the live map, a
+simulated M7.0 read 5.9 at 18 s and sagged to 6.2 a minute in, while the
+individual phones mostly said 7.3–7.5. The shared-event-term model was the
+culprit: it let a common offset be explained away cheaply, so with hundreds
+of phones the *shape* of amplitude against distance decided the magnitude,
+and the fitted relations' small shape errors steered it. Now the estimate
+scores the weighted-median residual *level* with a variance that can never
+fall below the event term, the prior is a softened Gutenberg–Richter law
+(b = 0.5) so saturated big earthquakes aren't dragged down, and fitted
+relations hold flat past their peak instead of decreasing with magnitude.
+Los Angeles M7.0 now reads 6.1 → 6.6 → 7.0 at 6, 10 and 15 s and holds.
+
+**Scale.** A load test with 50,000 phones (240,000 messages) first ran in
+41 s for 100 s of network time with one-second stalls. After sampling the
+magnitude observations, caching location subsets, refreshing quality checks
+less often once an alert is out, and sweeping devices every 10 s: 16 s,
+median tick 2.8 ms, worst 0.33 s, 183 MB, first alert at 4.0 s, final M7.0.
+(All on a laptop shared with a running game and the benchmark suite.)

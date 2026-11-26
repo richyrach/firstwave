@@ -144,7 +144,7 @@ async function main() {
     }
     case 'serve': {
       const { startServer } = await import('../src/server/server.js');
-      await startServer({ port: num(flags.port, 8080), host: flags.host || '127.0.0.1', allowSim: !flags['no-sim'] });
+      await startServer({ port: num(flags.port, 8080), host: flags.host || '127.0.0.1', allowSim: !flags['no-sim'], cert: flags.cert || null, key: flags.key || null });
       break;
     }
     default:
@@ -155,7 +155,8 @@ async function main() {
   firstwave noise [--minutes 10]            everyday life, no earthquake (false-alarm test)
   firstwave attack [--devices 60]           fake devices report a fake earthquake
   firstwave eval [--phones 600 --seeds 1,2] benchmark suite → docs/RESULTS.md
-  firstwave serve [--port 8080] [--no-sim]  live server, map and phone client`);
+  firstwave serve [--port 8080] [--no-sim]  live server, map and phone client
+                  [--host 0.0.0.0 --cert c.pem --key k.pem]  https, for real phones`);
   }
 }
 

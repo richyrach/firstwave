@@ -51,6 +51,11 @@ improve.
 
 <!-- RESULTS -->
 
+**Scale:** with 50,000 phones and an M7 under Los Angeles (240,000 messages),
+the brain issues its first alert 4.0 s after the earthquake begins, settles
+on M7.0 from 37,852 phones, and runs six times faster than real time on a
+laptop (`node tools/bench-brain.js`).
+
 Full table: [docs/RESULTS.md](docs/RESULTS.md). How every number is produced:
 [docs/SCIENCE.md](docs/SCIENCE.md).
 
@@ -67,8 +72,18 @@ node --test                                   # the test suite
 ```
 
 With the server running, open the map, pick a scenario and press **Run**.
-Open `/phone` on a phone (served over https) to turn it into a sensor, or
-`/phone#drill` to see what an alert looks like.
+Open `/phone#drill` to see what an alert looks like.
+
+**On a real phone.** Phones only give motion data to https pages. Make a
+throwaway certificate and serve on your local network:
+
+```bash
+openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "/CN=firstwave.local" -keyout key.pem -out cert.pem
+node bin/firstwave.js serve --host 0.0.0.0 --cert cert.pem --key key.pem
+```
+
+Then open `https://<your computer's address>:8080/phone` on the phone, accept
+the certificate warning, tap **Start listening** and lay the phone flat.
 
 ## How it works
 

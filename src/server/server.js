@@ -9,6 +9,8 @@
 //     and drills.
 
 import { createServer } from 'node:http';
+import { createServer as createTlsServer } from 'node:https';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { Brain } from '../network/brain.js';
@@ -77,7 +79,7 @@ function json(res, status, body) {
   res.end(s);
 }
 
-export async function startServer({ port = 8080, host = '127.0.0.1', root = ROOT, tickMs = 100, log = console.log, quiet = false, allowSim = true } = {}) {
+export async function startServer({ port = 8080, host = '127.0.0.1', root = ROOT, tickMs = 100, log = console.log, quiet = false, allowSim = true, cert = null, key = null } = {}) {
   const brain = new Brain({ idPrefix: `ev${Date.now().toString(36)}-` });
   const dashboards = new SseHub();
   const phones = new SseHub();
@@ -215,7 +217,10 @@ export async function startServer({ port = 8080, host = '127.0.0.1', root = ROOT
     }
   }
 
-  const server = createServer(async (req, res) => {
+  // Phones only hand motion data to pages served over https (or localhost),
+  // so pass a certificate to test with a real phone on your network.
+  const tls = cert && key ? { cert: readFileSync(cert), key: readFileSync(key) } : null;
+  const handler = async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('Permissions-Policy', 'accelerometer=(self), geolocation=(self)');
@@ -227,14 +232,17 @@ export async function startServer({ port = 8080, host = '127.0.0.1', root = ROOT
       log(e);
       if (!res.headersSent) json(res, 500, { error: 'internal error' });
     }
-  });
+  };
+  const server = tls ? createTlsServer(tls, handler) : createServer(handler);
 
   await new Promise((r) => server.listen(port, host, r));
   const addr = server.address();
   if (!quiet) {
-    log(`Firstwave is listening on http://${host}:${addr.port}`);
-    log(`  map:   http://${host}:${addr.port}/`);
-    log(`  phone: http://${host}:${addr.port}/phone`);
+    const scheme = tls ? 'https' : 'http';
+    log(`Firstwave is listening on ${scheme}://${host}:${addr.port}`);
+    log(`  map:   ${scheme}://${host}:${addr.port}/`);
+    log(`  phone: ${scheme}://${host}:${addr.port}/phone`);
+    if (!allowSim) log('  simulations are disabled');
   }
 
   return {
