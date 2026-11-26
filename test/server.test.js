@@ -22,6 +22,13 @@ function post(path, body, raw = false) {
   return fetch(`${base}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: raw ? body : JSON.stringify(body) });
 }
 
+test('simulations can be switched off for real deployments', async () => {
+  const locked = await startServer({ port: 0, quiet: true, allowSim: false });
+  const r = await fetch(`http://127.0.0.1:${locked.port}/api/sim`, { method: 'POST', body: '{}' });
+  assert.equal(r.status, 403);
+  await locked.close();
+});
+
 test('clock, status and scenarios', async () => {
   const t = await (await fetch(`${base}/api/time`)).json();
   assert.ok(Math.abs(t.now - Date.now()) < 2000);

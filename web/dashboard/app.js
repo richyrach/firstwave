@@ -243,7 +243,7 @@ function drawGraticule() {
   ctx.fillStyle = st.colors['ink-3'];
   ctx.font = '11px -apple-system, system-ui, sans-serif';
   ctx.beginPath();
-  const latLo = Math.max(-80, Math.ceil(br.lat / step) * step);
+  const latLo = Math.ceil(Math.max(-80, br.lat) / step) * step;
   const latHi = Math.min(80, tl.lat);
   for (let lat = latLo; lat <= latHi; lat += step) {
     const [, y] = proj(lat, st.view.lon);
@@ -414,7 +414,8 @@ function drawMap() {
   drawPhones();
   drawTriggers();
   const sim = st.sim;
-  if (sim?.scenario && sim.originMs && (sim.state === 'running' || sim.state === 'finished')) {
+  const simRecent = sim?.originMs && serverNow() - sim.originMs < 300000;
+  if (sim?.scenario && simRecent && (sim.state === 'running' || sim.state === 'finished')) {
     drawFronts(sim.scenario.lat, sim.scenario.lon, sim.scenario.depthKm, sim.originMs, true);
     const [x, y] = proj(sim.scenario.lat, sim.scenario.lon);
     ctx.lineWidth = 1.4;

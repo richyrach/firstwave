@@ -22,8 +22,14 @@ export class GroundMotionModel {
     const r = this.rel[key];
     if (!r) throw new RangeError(`No relation "${key}"`);
     const [c0, c1, c2, c3, c4, c5] = r.c;
-    const dm = mw - 6;
     const lr = Math.log(Math.sqrt(hypoKm * hypoKm + r.h * r.h));
+    let dm = mw - 6;
+    // A quadratic in M eventually turns down, which no physical measurement
+    // does: past its peak, hold it flat (saturation), never decreasing.
+    if (c2 < 0) {
+      const peak = -(c1 + c4 * lr) / (2 * c2);
+      if (dm > peak) dm = peak;
+    }
     return c0 + c1 * dm + c2 * dm * dm + (c3 + c4 * dm) * lr + c5 * hypoKm;
   }
 

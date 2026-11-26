@@ -77,7 +77,7 @@ function json(res, status, body) {
   res.end(s);
 }
 
-export async function startServer({ port = 8080, host = '127.0.0.1', root = ROOT, tickMs = 100, log = console.log, quiet = false } = {}) {
+export async function startServer({ port = 8080, host = '127.0.0.1', root = ROOT, tickMs = 100, log = console.log, quiet = false, allowSim = true } = {}) {
   const brain = new Brain({ idPrefix: `ev${Date.now().toString(36)}-` });
   const dashboards = new SseHub();
   const phones = new SseHub();
@@ -94,6 +94,10 @@ export async function startServer({ port = 8080, host = '127.0.0.1', root = ROOT
       if (sim && sim.state === 'running') simOutputs.push(o);
       if (o.type === 'alert' || o.type === 'cancel') {
         const w = alertForWire(o);
+        // An event detected only by simulated phones is a drill, and every
+        // phone must show it as one.
+        const ev = brain.events.get(o.eventId);
+        if (ev && ev.devices.size && [...ev.devices].every((id) => id.startsWith('sim-'))) w.drill = true;
         recent.push(w);
         while (recent.length > 50) recent.shift();
         phones.send('alert', w);
@@ -190,6 +194,7 @@ export async function startServer({ port = 8080, host = '127.0.0.1', root = ROOT
         return res.end();
       }
       case 'POST /api/sim': {
+        if (!allowSim) return json(res, 403, { error: 'simulations are disabled on this server' });
         let body = {};
         try {
           body = JSON.parse((await readBody(req)) || '{}');
@@ -200,6 +205,7 @@ export async function startServer({ port = 8080, host = '127.0.0.1', root = ROOT
         return json(res, r.status, r.body);
       }
       case 'POST /api/sim/stop':
+        if (!allowSim) return json(res, 403, { error: 'simulations are disabled on this server' });
         if (sim) sim.stop();
         brain.removeDevices((id) => id.startsWith('sim-'));
         dashboards.send('sim', sim ? { ...sim.info(), state: 'stopped' } : { state: 'none' });

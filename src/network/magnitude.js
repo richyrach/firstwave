@@ -5,25 +5,39 @@
 // first seconds barely grows with magnitude ("saturation"), so a 10%
 // amplitude error can become a full magnitude unit of error.
 //
-// Instead we compute a posterior over magnitude:
+// Instead we compute a posterior over magnitude from the *level* of the
+// shaking, robustly:
 //
 //   ln Y_i = μ(M, R_i) + η + ε_i
 //
 //   μ    the fitted relation for phone i's measurement
 //   η    an event term shared by every phone (this earthquake shakes a bit
 //        more or less than average everywhere) — σ_η ≈ 0.3
-//   ε_i  that phone's own scatter (site, table, sensor) — the relation's σ
+//   ε_i  that phone's own scatter (site, table, sensor)
 //
-// Because η is shared, a thousand phones that all read 30% high cannot
-// talk the system into a magnitude 8: the excess is explained by η. The
-// prior is Gutenberg–Richter (each magnitude unit is ~10× rarer), the same
-// prior the Virtual Seismologist method (Cua & Heaton) uses. Where the data
-// can't tell magnitudes apart, the estimate stays modest instead of running
-// away.
+// For each candidate M, the residuals r_i = ln Y_i − μ(M, R_i) are summarised
+// by their weighted median (one bad table or clock can't move it). The
+// likelihood treats that median as one measurement whose uncertainty can
+// never drop below σ_η, however many phones report: a thousand phones that
+// all read 30% high are still one earthquake that happened to shake 30%
+// harder. (An earlier version let η absorb the common level and judged M by
+// how amplitudes fall off with distance; that made the fitted relations'
+// small shape errors decide the magnitude. See JOURNAL.md.)
+//
+// Silent armed phones add censored evidence through the measured detection
+// curve, capped in total so they inform but can't overwhelm. The prior is a
+// softened Gutenberg–Richter law (bigger earthquakes are rarer), in the
+// spirit of the Virtual Seismologist method (Cua & Heaton). Alerts use the
+// posterior's upper end.
 
 export const MAGNITUDE_DEFAULTS = Object.freeze({
   sigmaEvent: 0.3,
-  bValue: 1.0,
+  // Half the Gutenberg–Richter slope (b = 1 for the population of all
+  // earthquakes). The full prior is statistically right on average, but for
+  // big earthquakes, whose early shaking barely grows with magnitude, it
+  // dominates the weak evidence and pulls estimates down — the one mistake
+  // early warning can least afford.
+  bValue: 0.5,
   mMin: 3,
   mMax: 8.8,
   step: 0.02,
@@ -34,6 +48,7 @@ export const MAGNITUDE_DEFAULTS = Object.freeze({
   // and how much each one counts.
   silentFloor: 0.15,
   silentWeight: 0.5,
+  silentTotal: 12,
   maxSilent: 200,
 });
 
@@ -100,38 +115,41 @@ export function bayesianMagnitude(observations, gm, options = {}) {
     obs = Array.from({ length: o.maxObservations }, (_, i) => obs[Math.floor(i * stride)]);
   }
   const lnY = obs.map((x) => Math.log(x.value));
-  const d = obs.map((x) => (gm.sigma(x.key) ** 2) / Math.min(1, Math.max(0.1, x.w ?? 1)));
-  const s2 = o.sigmaEvent * o.sigmaEvent;
-  let invSum = 0;
-  for (const v of d) invSum += 1 / v;
-
+  const w = obs.map((x) => Math.min(1, Math.max(0.1, x.w ?? 1)));
+  const sig = obs.map((x) => gm.sigma(x.key));
+  let sw = 0;
+  let sw2 = 0;
+  for (const v of w) {
+    sw += v;
+    sw2 += v * v;
+  }
+  const nEff = (sw * sw) / sw2;
+  const typical = middle(sig, new Float64Array(sig.length));
+  // Uncertainty of the robust level: scatter shrinks with more phones (1.57
+  // is the efficiency loss of a median), the event term never does.
+  const levelVar = o.sigmaEvent * o.sigmaEvent + (1.57 * typical * typical) / nEff;
+  const silentScale = silent.length ? Math.min(o.silentWeight, o.silentTotal / silent.reduce((a, x) => a + x.n, 0)) : 0;
   const r = new Float64Array(obs.length);
-  const scratch = new Float64Array(obs.length);
+  const order = obs.map((_, i) => i);
   const logPostAt = (m) => {
     for (let i = 0; i < obs.length; i++) r[i] = lnY[i] - gm.ln(obs[i].key, m, obs[i].hypoKm);
-    // Robustness: limit how far any one phone can sit from the common
-    // offset (bad table, bad clock), but never cap the common offset itself
-    // — that is the information about magnitude.
-    const centre = middle(r, scratch);
-    let quad = 0;
-    let lin = 0;
-    for (let i = 0; i < obs.length; i++) {
-      const cap = o.capSigmas * Math.sqrt(d[i]);
-      let ri = r[i];
-      if (ri > centre + cap) ri = centre + cap;
-      else if (ri < centre - cap) ri = centre - cap;
-      quad += (ri * ri) / d[i];
-      lin += ri / d[i];
+    order.sort((a, b) => r[a] - r[b]);
+    let acc = 0;
+    let level = r[order[order.length - 1]];
+    for (const i of order) {
+      acc += w[i];
+      if (acc >= sw / 2) {
+        level = r[i];
+        break;
+      }
     }
-    // Sherman–Morrison: rᵀ (D + σ²·11ᵀ)⁻¹ r
-    const misfit = quad - (s2 * lin * lin) / (1 + s2 * invSum);
     let silentLog = 0;
     for (let j = 0; j < silent.length; j++) {
       const z = (silentInfo[j].lnA50 - gm.ln(silent[j].key, m, silent[j].hypoKm)) / silentInfo[j].sd;
       const pQuiet = o.silentFloor + (1 - o.silentFloor) * normCdf(z);
-      silentLog += silent[j].n * o.silentWeight * Math.log(pQuiet);
+      silentLog += silent[j].n * silentScale * Math.log(pQuiet);
     }
-    return -0.5 * misfit + silentLog - o.bValue * Math.LN10 * m;
+    return (-0.5 * level * level) / levelVar + silentLog - o.bValue * Math.LN10 * m;
   };
 
   // Coarse pass over the whole range, then a fine pass where the posterior

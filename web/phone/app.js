@@ -298,7 +298,7 @@ function onAlert(w) {
   const lw = localWarning(a, st.pos, serverNowMs() / 1000);
   if (!lw.tier) return;
   const upgrade = st.alert && st.alert.eventId === w.eventId;
-  st.alert = { ...a, lw, drill: false };
+  st.alert = { ...a, lw, drill: Boolean(w.drill) };
   showAlert(upgrade);
 }
 

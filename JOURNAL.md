@@ -49,3 +49,56 @@ alarms. The same detector and brain then run live with real phones.
   engineering-seismology approach, rather than made-up waveforms.
 - The simulator is the test bench, so it gets tested against physics
   (travel times, spectra, amplitude falloff), not just against itself.
+
+## 2026-11-26 — Day 1, continued: building the whole loop
+
+**Built today:** the seismic simulator (travel times, stochastic ground
+motion, sources, sites), the phone model (sensor noise, clocks, everyday
+disturbances), ~150 cities and 21 earthquake scenarios worldwide, the
+on-phone detector with a neural network trained from scratch, the server
+brain, the end-to-end runner and scorer, adversarial tests, a zero-dependency
+live server, the live map, the phone client, English/Spanish/Persian
+interfaces, 76 tests, and the docs.
+
+**What broke, and what it taught:**
+
+1. *First calibration was off.* Simulated shaking came out ~2× below
+   published ground-motion models, and P-waves were stronger than S-waves at
+   100 km (physically wrong). Fixed with a realistic stress drop, body-wave
+   spreading for P, and an empirical P/S scale. Now M7 at 20 km ≈ 0.18 g.
+2. *Phantom earthquakes.* Late S-wave triggers far from the epicentre seeded
+   fake second events. Fixed by associating "coda" triggers to the event
+   whose waves are still passing, and keeping events open until their waves
+   have crossed the network.
+3. *Magnitude ran away to 8.1 for a 7.0.* For big earthquakes, early shaking
+   barely grows with magnitude (saturation), so small amplitude errors became
+   huge magnitude errors. Replaced the median of per-phone magnitudes with a
+   proper posterior: a shared event term, a Gutenberg–Richter prior.
+4. *Then it collapsed to 3.0.* Capping each phone's misfit made the
+   likelihood flat far from the truth, so the prior won. Fixed by capping
+   deviations from the common offset instead.
+5. *Selection bias.* Relations fitted only on phones that triggered were
+   biased: far away, only unusually strong shaking triggers a phone. Refitted
+   on onset-anchored windows from every phone, with censored regression,
+   separately for P and S triggers, and added silent phones to the
+   magnitude likelihood through a measured detection curve.
+6. *Every phone was "brand new".* Devices that went quiet for 30 minutes were
+   forgotten, so simulated phones lost their trust. Going quiet now only
+   disarms a phone.
+7. *A fake-earthquake attack got through* early in the event, when too few
+   armed phones were near the epicentre to judge. Now an event needs
+   triggers from established devices and a trust-weighted inner fraction
+   over at least 10 km.
+8. *Interface bugs:* `display: flex` beat the `hidden` attribute (alert
+   screen visible on load); the start button worked before the app loaded;
+   the phone skipped connecting for alerts when it had no motion sensor.
+9. *Simulated alerts looked real.* An event seen only by simulated phones is
+   now sent as a drill, and `serve --no-sim` disables simulations.
+10. *Too regional.* The first version centred on one country. It's now
+    worldwide: cities and historical earthquakes on every continent with
+    active faults, a neutral crust model, a world map by default.
+
+**Known weaknesses (next):** large earthquakes are underestimated early
+(alerts now use the 84th-percentile magnitude to compensate); point sources
+understate long ruptures; real everyday noise will be harder than the
+simulated catalogue; the Android app doesn't exist yet.
