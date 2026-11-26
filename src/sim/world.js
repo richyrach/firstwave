@@ -50,6 +50,7 @@ export function simulatePhoneRecord({
   eventTerm = 1,
   maxShakingKm = 450,
   model = DEFAULT_MODEL,
+  extraDisturbances = [],
 }) {
   let gm = null;
   if (scenario) {
@@ -72,7 +73,7 @@ export function simulatePhoneRecord({
     }
   }
   const truth = scenario ? groundTruth(scenario, phone, gm, model) : null;
-  const events = planDisturbances(rng, t0, t1, profile, noiseRate);
+  const events = planDisturbances(rng, t0, t1, profile, noiseRate).concat(extraDisturbances);
   const dist = events.length ? renderDisturbances(events, { t0, t1, dt: 0.01, rng }) : null;
   const record = renderPhone(phone.spec, {
     ground: gm,

@@ -35,6 +35,15 @@ export class GroundMotionModel {
     return this.rel[key]?.sigma ?? 0.6;
   }
 
+  /**
+   * How likely a phone is to trigger, given the wave (P or S) it's feeling.
+   * Returns { a50, spread }: amplitude of 50% detection (m/s²) and a
+   * log-normal spread.
+   */
+  detection(phase) {
+    return this.json.detection?.[phase] ?? { a50: 0.05, spread: 0.5 };
+  }
+
   /** Predicted shaking intensity (MMI) at a hypocentral distance. */
   mmi(mw, hypoKm) {
     return mmiFromMotion(this.median('pgaS', mw, hypoKm), this.median('pgvS', mw, hypoKm));

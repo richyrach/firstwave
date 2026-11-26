@@ -29,7 +29,21 @@ export const MAGNITUDE_DEFAULTS = Object.freeze({
   step: 0.02,
   capSigmas: 3,
   maxObservations: 300,
+  // Silent phones: probability an armed phone stays quiet for reasons that
+  // have nothing to do with the shaking (picked up, app paused, lost packet),
+  // and how much each one counts.
+  silentFloor: 0.15,
+  silentWeight: 0.5,
+  maxSilent: 200,
 });
+
+/** Standard normal CDF (Abramowitz & Stegun 26.2.17). */
+export function normCdf(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989422804014327 * Math.exp(-0.5 * z * z);
+  const p = d * t * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return z > 0 ? 1 - p : p;
+}
 
 function middle(arr) {
   const s = Float64Array.from(arr).sort();
@@ -39,13 +53,24 @@ function middle(arr) {
 
 /**
  * observations: [{ key, value, hypoKm, w }] — w in (0, 1] lowers the
- * influence of less trusted phones. gm: GroundMotionModel.
- * Returns { mw, map, low, high, sigma, n } or null.
+ * influence of less trusted phones.
+ * silent: [{ key, hypoKm, n }] — armed phones the wave has already passed
+ * that did NOT trigger. Using the measured detection curve, each one says
+ * "the shaking here was probably small". These are what stop a few loud
+ * phones (or fake ones) from inflating the magnitude.
+ * gm: GroundMotionModel. Returns { mw, map, low, high, sigma, n } or null.
  */
 export function bayesianMagnitude(observations, gm, options = {}) {
   const o = { ...MAGNITUDE_DEFAULTS, ...options };
   let obs = observations.filter((x) => x.value > 0 && gm.has(x.key));
   if (!obs.length) return null;
+  const silent = (o.silent || []).filter((x) => gm.has(x.key)).slice(0, o.maxSilent);
+  // P(phone triggers | M, R) = Φ((μ − ln A50) / √(σ² + σ_η² + spread²)):
+  // the detection curve convolved with ground-motion scatter.
+  const silentInfo = silent.map((x) => {
+    const det = gm.detection(x.key[0]);
+    return { lnA50: Math.log(det.a50), sd: Math.sqrt(gm.sigma(x.key) ** 2 + o.sigmaEvent ** 2 + det.spread ** 2) };
+  });
   if (obs.length > o.maxObservations) {
     const stride = obs.length / o.maxObservations;
     obs = Array.from({ length: o.maxObservations }, (_, i) => obs[Math.floor(i * stride)]);
@@ -77,8 +102,14 @@ export function bayesianMagnitude(observations, gm, options = {}) {
     }
     // Sherman–Morrison: rᵀ (D + σ²·11ᵀ)⁻¹ r
     const misfit = quad - (s2 * lin * lin) / (1 + s2 * invSum);
+    let silentLog = 0;
+    for (let j = 0; j < silent.length; j++) {
+      const z = (silentInfo[j].lnA50 - gm.ln(silent[j].key, m, silent[j].hypoKm)) / silentInfo[j].sd;
+      const pQuiet = o.silentFloor + (1 - o.silentFloor) * normCdf(z);
+      silentLog += silent[j].n * o.silentWeight * Math.log(pQuiet);
+    }
     grid.push(m);
-    logPost.push(-0.5 * misfit - o.bValue * Math.LN10 * m);
+    logPost.push(-0.5 * misfit + silentLog - o.bValue * Math.LN10 * m);
   }
   let max = -Infinity;
   let iMax = 0;

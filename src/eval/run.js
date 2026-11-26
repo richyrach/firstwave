@@ -20,6 +20,7 @@ import detectorJson from '../../models/detector.js';
 import { Brain } from '../network/brain.js';
 import { localWarning } from '../shared/alert.js';
 import { computeMetrics } from './metrics.js';
+import { planRegionalNoise, attackMessages } from './adversity.js';
 
 export const RUN_DEFAULTS = Object.freeze({
   nPhones: 1500,
@@ -47,7 +48,7 @@ const TIER_RANK = { aware: 1, action: 2 };
  * Turn every phone's simulated record into network messages.
  * Returns { messages, truths, stats } with messages sorted by arrival time.
  */
-export function simulatePhones(scenario, phones, o, rng) {
+export function simulatePhones(scenario, phones, o, rng, regional = new Map()) {
   const model = o.detectorModel || defaultDetectorModel();
   const net = rng.fork('uplink');
   const messages = [];
@@ -65,6 +66,7 @@ export function simulatePhones(scenario, phones, o, rng) {
       profile: o.profile,
       noiseRate: o.noiseRate,
       eventTerm,
+      extraDisturbances: regional.get(phone.id) || [],
     });
     if (truth) truths.set(phone.id, truth);
     const { events } = runDetector(record, { model });
@@ -144,15 +146,21 @@ export function runScenario(scenario, options = {}) {
   const centre = scenario || o.centre;
   const phones = o.phones || placePhones({ lat: centre.lat, lon: centre.lon, radiusKm: o.radiusKm, count: o.nPhones, rng: rng.fork('phones') });
   const started = Date.now();
-  const { messages, truths, stats } = simulatePhones(scenario, phones, o, rng);
+  const regional = o.regionalNoise
+    ? planRegionalNoise(phones, { ...o.regionalNoise, t0: o.t0, t1: o.t1, rng: rng.fork('regional') })
+    : new Map();
+  const { messages, truths, stats } = simulatePhones(scenario, phones, o, rng, regional);
   const simMs = Date.now() - started;
   const brain = new Brain(o.brain || {});
-  const outputs = replay(messages, { t0: o.t0, t1: o.t1, tickS: o.tickS, brain, extra: o.extraMessages || [] });
+  const extra = [...(o.extraMessages || [])];
+  if (o.attack) extra.push(...attackMessages({ ...o.attack, rng: rng.fork('attack') }));
+  const outputs = replay(messages, { t0: o.t0, t1: o.t1, tickS: o.tickS, brain, extra });
   const alerts = outputs.filter((x) => x.type === 'alert');
   const cancels = outputs.filter((x) => x.type === 'cancel');
   const receipts = deliverAlerts(alerts, cancels, phones, o, rng);
   const metrics = computeMetrics({ scenario, phones, truths, alerts, cancels, receipts });
   metrics.deviceStats = stats;
+  metrics.regionalNoisePhones = [...regional.values()].length;
   metrics.timing = { simulateMs: simMs, totalMs: Date.now() - started };
   return { scenario, options: o, phones, truths, messages, outputs, alerts, cancels, receipts, brain, metrics };
 }

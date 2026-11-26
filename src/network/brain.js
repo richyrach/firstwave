@@ -24,7 +24,7 @@
 
 import { distanceKm, gridCell, centroid } from '../core/geo.js';
 import { getTable, DEFAULT_MODEL } from '../earth/traveltime.js';
-import { median } from '../core/stats.js';
+import { median, quantile } from '../core/stats.js';
 import { gridLocate } from './locate.js';
 import { bayesianMagnitude } from './magnitude.js';
 import { DEFAULT_GROUND_MOTION } from './gmpe.js';
@@ -33,6 +33,7 @@ import { ALERT_TIERS } from '../shared/intensity.js';
 export const BRAIN_DEFAULTS = Object.freeze({
   cellKm: 2,
   deviceTimeoutS: 1800,
+  deviceRetainS: 30 * 86400,
   establishedAfterS: 3600,
   newDeviceWeight: 0.3,
   minP: 0.5,
@@ -43,8 +44,10 @@ export const BRAIN_DEFAULTS = Object.freeze({
   minWeight: 3.5,
   minCells: 3,
   minSpreadKm: 3,
-  minInnerFraction: 0.1,
+  minInnerFraction: 0.25,
   innerMinArmed: 8,
+  innerMinKm: 10,
+  minEstablished: 3,
   maxRmsS: 1.3,
   assocTolS: 2.0,
   minMw: 4.0,
@@ -62,6 +65,7 @@ export const BRAIN_DEFAULTS = Object.freeze({
   candidateTimeoutS: 20,
   codaS: 90,
   closeRadiusKm: 400,
+  detectThreshold: 0.04,
   maxLocateObs: 60,
   settleAfterS: 30,
 });
@@ -255,11 +259,16 @@ export class Brain {
         return keep;
       });
     }
+    // A phone that goes quiet stops counting as armed, but keeps its history
+    // (and the trust it has earned) for a long time: forgetting it would make
+    // every returning phone look brand new.
     for (const d of this.devices.values()) {
-      if (now - d.lastSeen > this.o.deviceTimeoutS) {
+      const quiet = now - d.lastSeen;
+      if (quiet > this.o.deviceTimeoutS && d.armed) {
+        d.armed = false;
         if (d.cellKey) this.cells.get(d.cellKey)?.armed.delete(d.id);
-        this.devices.delete(d.id);
       }
+      if (quiet > this.o.deviceRetainS) this.devices.delete(d.id);
     }
   }
 
@@ -322,10 +331,14 @@ export class Brain {
     return ev;
   }
 
-  /** Armed cells near a point in which no phone has triggered recently. */
-  silentCells(center, radiusKm, now) {
+  /**
+   * Armed cells near a point in which no phone has triggered since `since`
+   * (default: the last 90 s). For an event, pass its origin time so phones
+   * that triggered early in the event are never mistaken for silent ones.
+   */
+  silentCells(center, radiusKm, now, since = now - 90) {
     const triggered = new Set();
-    for (const tr of this.triggers) if (tr.t >= now - 90) triggered.add(tr.id);
+    for (const tr of this.triggers) if (tr.t >= since) triggered.add(tr.id);
     const out = [];
     for (const c of this.cells.values()) {
       if (!c.armed.size) continue;
@@ -374,7 +387,7 @@ export class Brain {
           ttP: this.ttP,
           center: { lat: ev.lat, lon: ev.lon },
           now,
-          silent: this.silentCells(ev, 160, now),
+          silent: this.silentCells(ev, 160, now, ev.t0 - 10),
           radiusKm: ev.state === 'candidate' ? 60 : 30,
           stepKm: 2,
           depths: [Math.max(2, ev.depthKm - 6), ev.depthKm, Math.min(34, ev.depthKm + 6)],
@@ -395,7 +408,7 @@ export class Brain {
       else tr.phase = f.phase;
     }
 
-    const mag = this.estimateMagnitude(ev);
+    const mag = this.estimateMagnitude(ev, now);
     if (mag.n) {
       ev.mw = mag.mw;
       ev.mwSigma = mag.sigma;
@@ -449,20 +462,30 @@ export class Brain {
     return head.concat(picked);
   }
 
-  estimateMagnitude(ev) {
-    // One measurement per phone: its latest amplitude update if it has one,
-    // otherwise its trigger-window peak. Late "coda" triggers measure the
-    // middle of the shaking, which none of the relations describe, so they
-    // are left out.
+  estimateMagnitude(ev, now) {
+    // One measurement per phone, matched to the wave it triggered on: its
+    // latest amplitude update, or its trigger-window peak. Late "coda"
+    // triggers measure the middle of the shaking, which no relation
+    // describes, so they're left out.
     const obs = [];
     for (const tr of this.eventTriggers(ev)) {
-      if (tr.phase === 'C') continue;
+      if (tr.phase !== 'P' && tr.phase !== 'S') continue;
       const hypoKm = Math.hypot(distanceKm(ev.lat, ev.lon, tr.lat, tr.lon), ev.depthKm);
-      const ats = Object.keys(tr.amps).map(Number).filter((a) => this.gm.has(`amp${a}`)).sort((a, b) => b - a);
-      if (ats.length) obs.push({ key: `amp${ats[0]}`, value: tr.amps[ats[0]], hypoKm, w: tr.w });
-      else if (tr.phase === 'P' && this.gm.has('trigP')) obs.push({ key: 'trigP', value: Math.max(tr.pga, 1e-4), hypoKm, w: tr.w });
+      const ats = Object.keys(tr.amps).map(Number).filter((a) => this.gm.has(`${tr.phase}${a}`)).sort((a, b) => b - a);
+      if (ats.length) obs.push({ key: `${tr.phase}${ats[0]}`, value: tr.amps[ats[0]], hypoKm, w: tr.w });
+      else if (this.gm.has(`${tr.phase}1.5`)) obs.push({ key: `${tr.phase}1.5`, value: Math.max(tr.pga, 1e-4), hypoKm, w: tr.w });
     }
-    const est = bayesianMagnitude(obs, this.gm, this.o.magnitude);
+    // Armed phones the wave has already passed that stayed quiet.
+    const silent = [];
+    for (const c of this.silentCells(ev, 300, now, ev.t0 - 10)) {
+      const d = distanceKm(ev.lat, ev.lon, c.lat, c.lon);
+      const sinceP = now - (ev.t0 + this.ttP.time(d, ev.depthKm));
+      if (sinceP < 4) continue;
+      const sinceS = now - (ev.t0 + this.ttS.time(d, ev.depthKm));
+      silent.push({ key: sinceS >= 4 ? 'S1.5' : 'P1.5', threshold: this.o.detectThreshold, hypoKm: Math.hypot(d, ev.depthKm), n: Math.min(c.n, 3), d });
+    }
+    silent.sort((a, b) => a.d - b.d);
+    const est = bayesianMagnitude(obs, this.gm, { ...this.o.magnitude, silent });
     if (!est) return { n: 0 };
     return { mw: est.mw, sigma: est.sigma, low: est.low, high: est.high, n: est.n };
   }
@@ -478,21 +501,29 @@ export class Brain {
       for (const t of ptr) spread = Math.max(spread, 2 * distanceKm(c.lat, c.lon, t.lat, t.lon));
     }
     const dists = ptr.map((t) => distanceKm(ev.lat, ev.lon, t.lat, t.lon));
-    const dInner = dists.length ? Math.max(5, median(dists)) : 5;
+    const dInner = Math.max(this.o.innerMinKm, dists.length ? quantile(dists, 0.7) : 0);
     let armed = 0;
     for (const c of this.cells.values()) if (c.armed.size && distanceKm(ev.lat, ev.lon, c.lat, c.lon) <= dInner) armed += c.armed.size;
+    // Weighted, so that a crowd of brand-new (possibly fake) devices counts
+    // for much less than the established phones around it.
     let triggered = 0;
-    for (const t of all) if (distanceKm(ev.lat, ev.lon, t.lat, t.lon) <= dInner) triggered++;
+    for (const t of all) if (distanceKm(ev.lat, ev.lon, t.lat, t.lon) <= dInner) triggered += t.w;
     const innerFraction = armed >= this.o.innerMinArmed ? Math.min(1, triggered / armed) : 1;
+    let established = 0;
+    for (const t of ptr) {
+      const d = this.devices.get(t.id);
+      if (d && t.recv - d.firstSeen >= this.o.establishedAfterS) established++;
+    }
     const checks = {
       triggers: ptr.length >= this.o.minTriggers,
+      established: established >= this.o.minEstablished,
       weight: weight >= this.o.minWeight,
       cells: cells >= this.o.minCells,
       spread: spread >= this.o.minSpreadKm,
       rms: ev.rmsS <= this.o.maxRmsS,
       inner: innerFraction >= this.o.minInnerFraction,
     };
-    return { ok: Object.values(checks).every(Boolean), checks, nP: ptr.length, n: all.length, weight, cells, spreadKm: spread, innerFraction, armedInner: armed };
+    return { ok: Object.values(checks).every(Boolean), checks, established, nP: ptr.length, n: all.length, weight, cells, spreadKm: spread, innerFraction, armedInner: armed };
   }
 
   /** How many armed phones should have triggered by now, and how many did. */
@@ -505,9 +536,14 @@ export class Brain {
       const d = distanceKm(ev.lat, ev.lon, c.lat, c.lon);
       const R = Math.hypot(d, ev.depthKm);
       if (ev.t0 + this.ttP.time(d, ev.depthKm) > now - 3) continue;
-      if (this.gm.median('trigP', ev.mw, R) < this.o.expectedTriggerPeak) continue;
+      if (this.gm.median('P1.5', ev.mw, R) < this.o.expectedTriggerPeak) continue;
       expected += c.armed.size;
-      for (const id of c.armed) if (ev.devices.has(id)) observed++;
+      // Weighted by trust, so fake devices can't keep a fake event alive.
+      for (const id of c.armed) {
+        if (!ev.devices.has(id)) continue;
+        const d = this.devices.get(id);
+        observed += d ? this.weightOf(d, now) : 0;
+      }
     }
     return { expected, observed };
   }

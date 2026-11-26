@@ -38,9 +38,15 @@ export function placePhones({ lat, lon, radiusKm = 200, count = 1000, rng, rural
         const p = destination(c.lat, c.lon, (Math.atan2(dx, dy) * 180) / Math.PI, Math.hypot(dx, dy));
         if (distanceKm(lat, lon, p.lat, p.lon) <= radiusKm) pos = p;
       }
-      if (!pos) pos = { lat: c.lat, lon: c.lon };
+      if (!pos) {
+        // The city lies mostly outside the region: place the phone in the
+        // countryside instead of outside the boundary.
+        pos = destination(lat, lon, rng.uniform(0, 360), radiusKm * Math.sqrt(rng.next()));
+        city = null;
+      }
     }
     const urban = city !== null;
+    if (!urban && pos && distanceKm(lat, lon, pos.lat, pos.lon) > radiusKm) pos = { lat, lon };
     phones.push({
       id: `${idPrefix}${i.toString(36)}`,
       lat: pos.lat,

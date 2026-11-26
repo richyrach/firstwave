@@ -55,8 +55,10 @@ function unit(v) {
 }
 
 export class PhoneDetector {
-  constructor({ fs, model = FALLBACK_MODEL, params = {} } = {}) {
+  constructor({ fs, model = FALLBACK_MODEL, params = {}, trace = false } = {}) {
     if (!(fs > 0)) throw new RangeError('PhoneDetector needs a sample rate');
+    // With trace on, the processed signals are kept for analysis tools.
+    this.trace = trace ? { t: [], v: [], h: [], m: [] } : null;
     this.fs = fs;
     this.dt = 1 / fs;
     this.p = { ...DETECTOR_DEFAULTS, ...params };
@@ -109,6 +111,12 @@ export class PhoneDetector {
     const hmag = Math.hypot(d[0] - vert * u[0], d[1] - vert * u[1], d[2] - vert * u[2]);
     const mag = Math.hypot(d[0], d[1], d[2]);
 
+    if (this.trace) {
+      this.trace.t.push(t);
+      this.trace.v.push(vert);
+      this.trace.h.push(hmag);
+      this.trace.m.push(mag);
+    }
     const k = this.head;
     this.bt[k] = t;
     this.bv[k] = vert;
@@ -258,8 +266,8 @@ export class PhoneDetector {
 }
 
 /** Run a detector over a whole recorded stream (used by the simulator and tests). */
-export function runDetector(record, { model, params } = {}) {
-  const det = new PhoneDetector({ fs: record.fs, model, params });
+export function runDetector(record, { model, params, trace = false } = {}) {
+  const det = new PhoneDetector({ fs: record.fs, model, params, trace });
   const events = [];
   for (let i = 0; i < record.t.length; i++) {
     const ev = det.push(record.t[i], record.x[i], record.y[i], record.z[i]);
