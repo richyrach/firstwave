@@ -48,56 +48,81 @@ const TIER_RANK = { aware: 1, action: 2 };
  * Turn every phone's simulated record into network messages.
  * Returns { messages, truths, stats } with messages sorted by arrival time.
  */
+/** Shared state for simulating a set of phones one at a time. */
+export function phoneSimContext(scenario, o, rng) {
+  return {
+    scenario,
+    o,
+    rng,
+    model: o.detectorModel || defaultDetectorModel(),
+    net: rng.fork('uplink'),
+    eventTerm: scenario ? rng.fork('event').lognormal(1, 0.25) : 1,
+    stats: { triggers: 0, quakeTriggers: 0, falseTriggers: 0, rejected: 0, armedAtOrigin: 0 },
+  };
+}
+
+/**
+ * Simulate one phone and turn what its detector did into network messages.
+ * Returns { messages, truth }.
+ */
+export function simulatePhone(ctx, phone, extraDisturbances = []) {
+  const { scenario, o, net, stats } = ctx;
+  const prng = ctx.rng.fork(`phone:${phone.id}`);
+  const { record, truth } = simulatePhoneRecord({
+    scenario,
+    phone,
+    rng: prng,
+    t0: o.t0,
+    t1: o.t1,
+    profile: o.profile,
+    noiseRate: o.noiseRate,
+    eventTerm: ctx.eventTerm,
+    extraDisturbances,
+  });
+  const { events } = runDetector(record, { model: ctx.model });
+  const cell = gridCell(phone.lat, phone.lon, o.coarsenKm);
+  const clock = phone.spec.clockErrorMs / 1000;
+  const base = { id: phone.id, lat: cell.lat, lon: cell.lon };
+  const messages = [{ at: -3600 + net.uniform(0, 60), msg: { type: 'hb', ...base, armed: false } }];
+  let armed = false;
+  const send = (at, msg) => {
+    if (net.bool(o.uplink.loss)) return;
+    messages.push({ at: at + net.lognormal(o.uplink.medianS, o.uplink.sigmaLn), msg });
+  };
+  for (const ev of events) {
+    if (ev.type === 'armed' || ev.type === 'disarmed') {
+      if (ev.t <= 0) armed = ev.type === 'armed';
+      send(ev.emittedAt, { type: 'hb', ...base, armed: ev.type === 'armed' });
+    } else if (ev.type === 'trigger') {
+      stats.triggers++;
+      if (truth && ev.t >= truth.tP - 0.5) stats.quakeTriggers++;
+      else stats.falseTriggers++;
+      send(ev.emittedAt, { type: 'trigger', ...base, t: ev.t + clock, p: ev.p, pga: ev.pga });
+    } else if (ev.type === 'amp') {
+      send(ev.emittedAt, { type: 'amp', id: phone.id, t: ev.t + clock, at: ev.at, peak: ev.peak });
+    } else if (ev.type === 'rejected') {
+      stats.rejected++;
+    }
+  }
+  if (armed) stats.armedAtOrigin++;
+  return { messages, truth };
+}
+
+/**
+ * Turn every phone's simulated record into network messages.
+ * Returns { messages, truths, stats } with messages sorted by arrival time.
+ */
 export function simulatePhones(scenario, phones, o, rng, regional = new Map()) {
-  const model = o.detectorModel || defaultDetectorModel();
-  const net = rng.fork('uplink');
+  const ctx = phoneSimContext(scenario, o, rng);
   const messages = [];
   const truths = new Map();
-  const stats = { triggers: 0, quakeTriggers: 0, falseTriggers: 0, rejected: 0, armedAtOrigin: 0 };
-  const eventTerm = scenario ? rng.fork('event').lognormal(1, 0.25) : 1;
   for (const phone of phones) {
-    const prng = rng.fork(`phone:${phone.id}`);
-    const { record, truth } = simulatePhoneRecord({
-      scenario,
-      phone,
-      rng: prng,
-      t0: o.t0,
-      t1: o.t1,
-      profile: o.profile,
-      noiseRate: o.noiseRate,
-      eventTerm,
-      extraDisturbances: regional.get(phone.id) || [],
-    });
-    if (truth) truths.set(phone.id, truth);
-    const { events } = runDetector(record, { model });
-    const cell = gridCell(phone.lat, phone.lon, o.coarsenKm);
-    const clock = phone.spec.clockErrorMs / 1000;
-    const base = { id: phone.id, lat: cell.lat, lon: cell.lon };
-    messages.push({ at: -3600 + net.uniform(0, 60), msg: { type: 'hb', ...base, armed: false } });
-    let armed = false;
-    const send = (at, msg) => {
-      if (net.bool(o.uplink.loss)) return;
-      messages.push({ at: at + net.lognormal(o.uplink.medianS, o.uplink.sigmaLn), msg });
-    };
-    for (const ev of events) {
-      if (ev.type === 'armed' || ev.type === 'disarmed') {
-        if (ev.t <= 0) armed = ev.type === 'armed';
-        send(ev.emittedAt, { type: 'hb', ...base, armed: ev.type === 'armed' });
-      } else if (ev.type === 'trigger') {
-        stats.triggers++;
-        if (truth && ev.t >= truth.tP - 0.5) stats.quakeTriggers++;
-        else stats.falseTriggers++;
-        send(ev.emittedAt, { type: 'trigger', ...base, t: ev.t + clock, p: ev.p, pga: ev.pga });
-      } else if (ev.type === 'amp') {
-        send(ev.emittedAt, { type: 'amp', id: phone.id, t: ev.t + clock, at: ev.at, peak: ev.peak });
-      } else if (ev.type === 'rejected') {
-        stats.rejected++;
-      }
-    }
-    if (armed) stats.armedAtOrigin++;
+    const r = simulatePhone(ctx, phone, regional.get(phone.id) || []);
+    if (r.truth) truths.set(phone.id, r.truth);
+    for (const m of r.messages) messages.push(m);
   }
   messages.sort((a, b) => a.at - b.at);
-  return { messages, truths, stats };
+  return { messages, truths, stats: ctx.stats };
 }
 
 /** Replay messages through a brain on a fixed tick. */

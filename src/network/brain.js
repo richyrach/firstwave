@@ -606,6 +606,15 @@ export class Brain {
     }
   }
 
+  /** Forget devices matching a predicate (e.g. the phones of a finished simulation). */
+  removeDevices(predicate) {
+    for (const d of [...this.devices.values()]) {
+      if (!predicate(d.id)) continue;
+      if (d.cellKey) this.cells.get(d.cellKey)?.armed.delete(d.id);
+      this.devices.delete(d.id);
+    }
+  }
+
   // ---- views -------------------------------------------------------------
 
   summary(ev, type, now) {

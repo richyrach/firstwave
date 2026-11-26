@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firstwave</title>
+<meta name="description" content="Live view of a phone-based earthquake early-warning network.">
+<link rel="stylesheet" href="/web/dashboard/style.css">
+<link rel="icon" href="/web/shared/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="/" aria-label="Firstwave">
+    <svg viewBox="0 0 64 20" width="64" height="20" aria-hidden="true"><path d="M1 11 L14 11 L16.5 8.7 L18.6 13.2 L20.3 9.4 L22 12 L24 11 L28 11 L30 3.5 L32.4 18.2 L34.6 1.6 L37 17 L39 6.4 L41 14.6 L43.2 8.8 L45.5 12.4 L48 10.4 L52 11.3 L63 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Firstwave</span>
+  </a>
+  <dl class="stats">
+    <div><dt>phones</dt><dd id="st-devices">0</dd></div>
+    <div><dt>listening</dt><dd id="st-armed">0</dd></div>
+    <div><dt>triggers, 2 min</dt><dd id="st-triggers">0</dd></div>
+    <div><dt>UTC</dt><dd id="st-clock" class="clock">--:--:--.-</dd></div>
+  </dl>
+  <div class="tools">
+    <button id="btn-lang" type="button" title="فارسی / English">فا</button>
+    <button id="btn-theme" type="button" title="Light / dark">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 2.2a7.8 7.8 0 1 0 7.8 7.8A6 6 0 0 1 10 2.2Z" fill="currentColor"/></svg>
+    </button>
+    <a class="phone-link" href="/phone" title="Open the phone client">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="5.2" y="1.8" width="9.6" height="16.4" rx="2.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.6 15.4h2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span data-t="phoneLink">This phone as a sensor</span>
+    </a>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="map-wrap" aria-label="Map of the network">
+    <canvas id="map"></canvas>
+    <div class="legend" id="legend"></div>
+    <div class="map-note" id="map-note" hidden></div>
+    <div class="scale" id="scale"></div>
+  </section>
+
+  <aside class="side">
+    <section class="event" id="event" aria-live="polite">
+      <div class="event-empty" id="event-empty" data-t="noEvent">No earthquake right now. The network is listening.</div>
+      <div class="event-body" id="event-body" hidden>
+        <div class="event-top">
+          <div class="mag"><span class="m">M</span><span id="ev-mw">–</span><span class="pm" id="ev-sigma"></span></div>
+          <div class="state" id="ev-state"></div>
+        </div>
+        <dl class="facts">
+          <div><dt data-t="epicentre">Epicentre</dt><dd id="ev-where">–</dd></div>
+          <div><dt data-t="depth">Depth</dt><dd id="ev-depth">–</dd></div>
+          <div><dt data-t="origin">Origin (UTC)</dt><dd id="ev-origin">–</dd></div>
+          <div><dt data-t="firstAlert">First alert</dt><dd id="ev-first">–</dd></div>
+          <div><dt data-t="reporting">Phones reporting</dt><dd id="ev-n">–</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section-plot">
+      <h2 data-t="recordSection">Record section</h2>
+      <canvas id="section" width="360" height="210"></canvas>
+      <p class="hint" data-t="sectionHint">Each dot is a phone that felt the quake: when (across) and how far from the epicentre (down). Real earthquakes line up on the P and S curves.</p>
+    </section>
+
+    <section class="cities">
+      <h2 data-t="whoShakes">Who shakes, and when</h2>
+      <table id="cities"><tbody></tbody></table>
+    </section>
+
+    <section class="sim">
+      <h2 data-t="drill">Simulate an earthquake</h2>
+      <form id="sim-form">
+        <label><span data-t="scenario">Scenario</span>
+          <select id="sim-scenario"></select>
+        </label>
+        <label><span data-t="phones">Phones</span>
+          <input id="sim-phones" type="number" min="20" max="2000" step="10" value="300">
+        </label>
+        <button type="submit" id="sim-run" data-t="run">Run</button>
+      </form>
+      <div class="progress" id="sim-progress" hidden><div></div></div>
+      <p class="sim-status" id="sim-status"></p>
+      <div class="sim-result" id="sim-result" hidden></div>
+    </section>
+  </aside>
+</main>
+
+<script type="module" src="/web/dashboard/app.js"></script>
+</body>
+</html>

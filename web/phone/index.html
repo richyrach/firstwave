@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14181b">
+<title>Firstwave phone</title>
+<meta name="description" content="Turns this phone into an earthquake sensor for the Firstwave network.">
+<link rel="stylesheet" href="/web/phone/style.css">
+<link rel="icon" href="/web/shared/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <span class="name" data-t="appTitle">Firstwave</span>
+    <span class="conn" id="conn"><i></i><span id="conn-text" data-t="offline">offline</span></span>
+    <button id="btn-lang" type="button">فا</button>
+  </header>
+
+  <section class="intro" id="intro">
+    <p data-t="permissionHint">Firstwave needs the motion sensor and your rough location (to the nearest kilometre).</p>
+    <button class="primary" id="btn-start" type="button" data-t="startSensor" disabled>Start listening</button>
+  </section>
+
+  <section class="live" id="live" hidden>
+    <div class="status">
+      <div class="word" id="status-word" data-t="settling">Settling</div>
+      <p class="hint" id="status-hint" data-t="settlingHint">Keep the phone still for 20 seconds.</p>
+    </div>
+    <figure class="trace">
+      <canvas id="trace"></canvas>
+      <figcaption><span><span data-t="noise">noise</span> <b id="noise">–</b></span><span><span data-t="rate">rate</span> <b id="rate">–</b></span></figcaption>
+    </figure>
+    <dl class="info">
+      <div><dt data-t="location">location</dt><dd><span id="where">–</span> <button class="link" id="btn-city" type="button" data-t="pickCity">Pick your city</button></dd></div>
+      <div><dt data-t="lastTrigger">last trigger</dt><dd id="last" data-t="never">never</dd></div>
+    </dl>
+    <select id="city" hidden></select>
+    <button class="ghost" id="btn-drill" type="button" data-t="drillButton">Practise an alert</button>
+  </section>
+</main>
+
+<div class="alert" id="alert" hidden role="alertdialog" aria-live="assertive">
+  <div class="alert-inner">
+    <span class="drill-tag" id="alert-drill" data-t="drillTag" hidden>Drill</span>
+    <h1 id="alert-title"></h1>
+    <p class="line" id="alert-line"></p>
+    <div class="count">
+      <span class="lead" id="alert-lead" data-t="shakingIn">Shaking in</span>
+      <span class="num" id="alert-num">–</span>
+      <span class="unit" id="alert-unit" data-t="seconds">seconds</span>
+    </div>
+    <p class="do" data-t="dropCover">Drop, cover, hold on.</p>
+    <p class="detail" data-t="dropCoverDetail">Get under a sturdy table and hold on. Stay away from windows. Do not run outside.</p>
+    <p class="detail" data-t="outdoors">Outdoors: move away from buildings, walls and power lines.</p>
+    <p class="meta" id="alert-meta"></p>
+    <button class="dismiss" id="btn-dismiss" type="button" data-t="dismiss">Dismiss</button>
+  </div>
+</div>
+
+<script type="module" src="/web/phone/app.js"></script>
+</body>
+</html>
