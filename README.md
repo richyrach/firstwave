@@ -26,9 +26,9 @@ improve.
 
 - **A physics simulator.** Earthquakes from magnitude 4 to 8 with the
   stochastic ground-motion method used to build seismic hazard maps; travel
-  times through a layered crust; rock and soil sites; around 150 cities in
-  earthquake country on every continent; historical and hypothetical
-  scenarios.
+  times through a layered crust; rock and soil sites; 156 cities in
+  earthquake country across 47 countries; 21 historical and hypothetical
+  earthquakes from California to Christchurch.
 - **Simulated phones that behave like real ones.** Noisy, coarse,
   saturating accelerometers at random angles, wrong clocks, flaky networks,
   and everyday life: footsteps, doors, taps, passing trucks, washing
