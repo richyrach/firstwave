@@ -49,11 +49,6 @@ function angleDeg(a, b) {
   return (Math.acos(Math.min(1, Math.max(-1, d))) * 180) / Math.PI;
 }
 
-function unit(v) {
-  const n = Math.hypot(v[0], v[1], v[2]) || 1;
-  return [v[0] / n, v[1] / n, v[2] / n];
-}
-
 export class PhoneDetector {
   constructor({ fs, model = FALLBACK_MODEL, params = {}, trace = false } = {}) {
     if (!(fs > 0)) throw new RangeError('PhoneDetector needs a sample rate');
@@ -100,16 +95,27 @@ export class PhoneDetector {
 
   /** Feed one sample. Returns the events it produced (usually none). */
   push(t, ax, ay, az) {
+    // Scalar code on purpose: this runs 50+ times a second on every phone,
+    // so it allocates nothing per sample.
     const events = [];
-    const raw = [ax, ay, az];
-    if (!this.baseline) this.baseline = raw.slice();
-    const g = raw.map((v, i) => this.grav[i].process(v));
-    const gf = raw.map((v, i) => this.fastGrav[i].process(v));
-    const u = unit(g);
-    const d = raw.map((v, i) => this.lp[i].process(this.hp[i].process(v - this.baseline[i])));
-    const vert = d[0] * u[0] + d[1] * u[1] + d[2] * u[2];
-    const hmag = Math.hypot(d[0] - vert * u[0], d[1] - vert * u[1], d[2] - vert * u[2]);
-    const mag = Math.hypot(d[0], d[1], d[2]);
+    if (!this.baseline) this.baseline = [ax, ay, az];
+    const b = this.baseline;
+    const gx = this.grav[0].process(ax);
+    const gy = this.grav[1].process(ay);
+    const gz = this.grav[2].process(az);
+    const fx = this.fastGrav[0].process(ax);
+    const fy = this.fastGrav[1].process(ay);
+    const fz = this.fastGrav[2].process(az);
+    const gn = Math.hypot(gx, gy, gz) || 1;
+    const ux = gx / gn;
+    const uy = gy / gn;
+    const uz = gz / gn;
+    const dx = this.lp[0].process(this.hp[0].process(ax - b[0]));
+    const dy = this.lp[1].process(this.hp[1].process(ay - b[1]));
+    const dz = this.lp[2].process(this.hp[2].process(az - b[2]));
+    const vert = dx * ux + dy * uy + dz * uz;
+    const hmag = Math.hypot(dx - vert * ux, dy - vert * uy, dz - vert * uz);
+    const mag = Math.hypot(dx, dy, dz);
 
     if (this.trace) {
       this.trace.t.push(t);
@@ -135,7 +141,8 @@ export class PhoneDetector {
     this.blockSum2 += cf;
     this.blockN++;
     if (this.blockN >= this.fs) {
-      this.blocks.push({ rms: Math.sqrt(this.blockSum2 / this.blockN), g: u });
+      const g = [ux, uy, uz];
+      this.blocks.push({ rms: Math.sqrt(this.blockSum2 / this.blockN), g });
       if (this.blocks.length > this.p.stillBlocks) this.blocks.shift();
       this.blockSum2 = 0;
       this.blockN = 0;
@@ -143,16 +150,16 @@ export class PhoneDetector {
         !this.armed &&
         this.blocks.length === this.p.stillBlocks &&
         this.blocks.every((b) => b.rms < this.p.stillRms) &&
-        angleDeg(this.blocks[0].g, u) < this.p.stillTiltDeg
+        angleDeg(this.blocks[0].g, g) < this.p.stillTiltDeg
       ) {
         this.armed = true;
-        this.armRef = u;
+        this.armRef = g;
         events.push({ type: 'armed', t });
       }
     }
 
     // Picked up or knocked over: gravity has rotated. Stop listening.
-    if (this.armed && angleDeg(unit(gf), this.armRef) > this.p.disarmTiltDeg) {
+    if (this.armed && this.tiltFromArm(fx, fy, fz) > this.p.disarmTiltDeg) {
       this.armed = false;
       this.blocks = [];
       events.push({ type: 'disarmed', t, reason: 'moved' });
@@ -208,6 +215,13 @@ export class PhoneDetector {
       }
     }
     return events;
+  }
+
+  tiltFromArm(fx, fy, fz) {
+    const n = Math.hypot(fx, fy, fz) || 1;
+    const r = this.armRef;
+    const d = (fx * r[0] + fy * r[1] + fz * r[2]) / n;
+    return (Math.acos(Math.min(1, Math.max(-1, d))) * 180) / Math.PI;
   }
 
   resetTrigger(t, refractoryS) {

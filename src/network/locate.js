@@ -23,7 +23,7 @@ export const LOCATE_DEFAULTS = Object.freeze({
   capS: 3,
   silentWeight: 0.4,
   silentMarginS: 3,
-  maxSilent: 600,
+  maxSilent: 150,
 });
 
 function evaluate(px, py, depth, o, w, ox, oy, sx, sy, sn, opts, ttP, now, out) {
@@ -78,7 +78,16 @@ export function gridLocate(obs, { ttP, center, now = Infinity, silent = [], ...r
     o[i] = ob.t;
     w[i] = ob.w ?? 1;
   });
-  const sil = silent.length > opts.maxSilent ? [...silent].sort((a, b) => b.n - a.n).slice(0, opts.maxSilent) : silent;
+  // The silent phones nearest the search centre carry almost all the
+  // information; far ones only cost time.
+  const sil =
+    silent.length > opts.maxSilent
+      ? silent
+          .map((c) => ({ c, d: (c.lat - center.lat) ** 2 + ((c.lon - center.lon) * Math.cos((center.lat * Math.PI) / 180)) ** 2 }))
+          .sort((a, b) => a.d - b.d)
+          .slice(0, opts.maxSilent)
+          .map((x) => x.c)
+      : silent;
   const sx = new Float64Array(sil.length);
   const sy = new Float64Array(sil.length);
   const sn = new Float64Array(sil.length);

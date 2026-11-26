@@ -46,14 +46,6 @@ export function orientationMatrix({ yawDeg = 0, tiltDeg = 0, tiltDirDeg = 0, fac
   return axes;
 }
 
-function apply(R, v) {
-  return [
-    R[0][0] * v[0] + R[0][1] * v[1] + R[0][2] * v[2],
-    R[1][0] * v[0] + R[1][1] * v[1] + R[1][2] * v[2],
-    R[2][0] * v[0] + R[2][1] * v[1] + R[2][2] * v[2],
-  ];
-}
-
 /** Draw a random phone: sensor quality, orientation, coupling, clock error. */
 export function samplePhoneSpec(rng) {
   const cls = SENSOR_CLASSES[rng.weightedIndex(SENSOR_CLASSES.map((c) => c.weight))];
@@ -116,6 +108,7 @@ export function renderPhone(spec, { ground = null, disturbance = null, rotations
   const y = new Float64Array(count);
   const z = new Float64Array(count);
   const jitter = spec.jitterMs / 1000;
+  const R = spec.rotation;
   let last = -Infinity;
   for (let k = 0; k < count; k++) {
     let tk = t0 + k / fs + (jitter > 0 ? rng.normal(0, jitter) : 0);
@@ -139,17 +132,22 @@ export function renderPhone(spec, { ground = null, disturbance = null, rotations
       az += interp(disturbance.z, dx);
     }
     // Specific force: at rest the sensor reads +g along the world's up axis.
-    let world = [ae, an, az + G];
+    let we = ae;
+    let wn = an;
+    let wu = az + G;
     for (const r of rotations) {
       if (tk > r.start && tk < r.end) {
         const phase = (tk - r.start) / (r.end - r.start);
-        world = rotateVector(world, r.axis, r.angle * Math.sin(Math.PI * phase) ** 2);
+        const v = rotateVector([we, wn, wu], r.axis, r.angle * Math.sin(Math.PI * phase) ** 2);
+        we = v[0];
+        wn = v[1];
+        wu = v[2];
       }
     }
-    const dev = apply(spec.rotation, world);
     const out = [0, 0, 0];
     for (let a = 0; a < 3; a++) {
-      let v = dev[a] * spec.scale[a] + spec.bias[a] + rng.normal(0, spec.noiseRms);
+      const row = R[a];
+      let v = (row[0] * we + row[1] * wn + row[2] * wu) * spec.scale[a] + spec.bias[a] + rng.normal(0, spec.noiseRms);
       v = Math.round(v / spec.lsb) * spec.lsb;
       if (v > spec.range) v = spec.range;
       if (v < -spec.range) v = -spec.range;

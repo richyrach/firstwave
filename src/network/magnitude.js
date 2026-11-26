@@ -45,10 +45,34 @@ export function normCdf(z) {
   return z > 0 ? 1 - p : p;
 }
 
-function middle(arr) {
-  const s = Float64Array.from(arr).sort();
-  const n = s.length;
-  return n % 2 ? s[(n - 1) / 2] : 0.5 * (s[n / 2 - 1] + s[n / 2]);
+/** Median by quickselect (O(n)); scratch is reused to avoid allocation. */
+function middle(arr, scratch) {
+  const a = scratch;
+  const n = arr.length;
+  for (let i = 0; i < n; i++) a[i] = arr[i];
+  const k = n >> 1;
+  let lo = 0;
+  let hi = n - 1;
+  while (lo < hi) {
+    const pivot = a[(lo + hi) >> 1];
+    let i = lo;
+    let j = hi;
+    while (i <= j) {
+      while (a[i] < pivot) i++;
+      while (a[j] > pivot) j--;
+      if (i <= j) {
+        const t = a[i];
+        a[i] = a[j];
+        a[j] = t;
+        i++;
+        j--;
+      }
+    }
+    if (k <= j) hi = j;
+    else if (k >= i) lo = i;
+    else break;
+  }
+  return a[k];
 }
 
 /**
@@ -81,15 +105,14 @@ export function bayesianMagnitude(observations, gm, options = {}) {
   let invSum = 0;
   for (const v of d) invSum += 1 / v;
 
-  const grid = [];
-  const logPost = [];
   const r = new Float64Array(obs.length);
-  for (let m = o.mMin; m <= o.mMax + 1e-9; m += o.step) {
+  const scratch = new Float64Array(obs.length);
+  const logPostAt = (m) => {
     for (let i = 0; i < obs.length; i++) r[i] = lnY[i] - gm.ln(obs[i].key, m, obs[i].hypoKm);
     // Robustness: limit how far any one phone can sit from the common
     // offset (bad table, bad clock), but never cap the common offset itself
     // — that is the information about magnitude.
-    const centre = middle(r);
+    const centre = middle(r, scratch);
     let quad = 0;
     let lin = 0;
     for (let i = 0; i < obs.length; i++) {
@@ -108,8 +131,22 @@ export function bayesianMagnitude(observations, gm, options = {}) {
       const pQuiet = o.silentFloor + (1 - o.silentFloor) * normCdf(z);
       silentLog += silent[j].n * o.silentWeight * Math.log(pQuiet);
     }
+    return -0.5 * misfit + silentLog - o.bValue * Math.LN10 * m;
+  };
+
+  // Coarse pass over the whole range, then a fine pass where the posterior
+  // actually lives.
+  const coarse = [];
+  for (let m = o.mMin; m <= o.mMax + 1e-9; m += 0.1) coarse.push([m, logPostAt(m)]);
+  const peak = Math.max(...coarse.map((c) => c[1]));
+  const alive = coarse.filter((c) => c[1] > peak - 12).map((c) => c[0]);
+  const from = Math.max(o.mMin, Math.min(...alive) - 0.1);
+  const to = Math.min(o.mMax, Math.max(...alive) + 0.1);
+  const grid = [];
+  const logPost = [];
+  for (let m = from; m <= to + 1e-9; m += o.step) {
     grid.push(m);
-    logPost.push(-0.5 * misfit + silentLog - o.bValue * Math.LN10 * m);
+    logPost.push(logPostAt(m));
   }
   let max = -Infinity;
   let iMax = 0;

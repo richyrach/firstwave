@@ -48,6 +48,7 @@ export const BRAIN_DEFAULTS = Object.freeze({
   innerMinArmed: 8,
   innerMinKm: 10,
   minEstablished: 3,
+  reportLatencyS: 2.6,
   maxRmsS: 1.3,
   assocTolS: 2.0,
   minMw: 4.0,
@@ -502,12 +503,24 @@ export class Brain {
     }
     const dists = ptr.map((t) => distanceKm(ev.lat, ev.lon, t.lat, t.lon));
     const dInner = Math.max(this.o.innerMinKm, dists.length ? quantile(dists, 0.7) : 0);
+    // Count only armed phones whose report should already have arrived —
+    // phones the wave hasn't reached yet (or whose message is still in
+    // flight) say nothing either way.
     let armed = 0;
-    for (const c of this.cells.values()) if (c.armed.size && distanceKm(ev.lat, ev.lon, c.lat, c.lon) <= dInner) armed += c.armed.size;
+    for (const c of this.cells.values()) {
+      if (!c.armed.size) continue;
+      const d = distanceKm(ev.lat, ev.lon, c.lat, c.lon);
+      if (d > dInner) continue;
+      if (ev.t0 + this.ttP.time(d, ev.depthKm) + this.o.reportLatencyS > now) continue;
+      armed += c.armed.size;
+    }
     // Weighted, so that a crowd of brand-new (possibly fake) devices counts
     // for much less than the established phones around it.
     let triggered = 0;
-    for (const t of all) if (distanceKm(ev.lat, ev.lon, t.lat, t.lon) <= dInner) triggered += t.w;
+    for (const t of all) {
+      const d = distanceKm(ev.lat, ev.lon, t.lat, t.lon);
+      if (d <= dInner && ev.t0 + this.ttP.time(d, ev.depthKm) + this.o.reportLatencyS <= now) triggered += t.w;
+    }
     const innerFraction = armed >= this.o.innerMinArmed ? Math.min(1, triggered / armed) : 1;
     let established = 0;
     for (const t of ptr) {
