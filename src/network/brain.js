@@ -173,6 +173,7 @@ export class Brain {
     const tr = d?.lastTrigger;
     if (!tr || Math.abs(tr.t - t) > 0.05) return;
     tr.amps[at] = peak;
+    if (!(tr.lastAt >= at)) tr.lastAt = at;
     if (tr.event) {
       const ev = this.events.get(tr.event);
       if (ev) ev.dirty = true;
@@ -262,7 +263,10 @@ export class Brain {
     }
     // A phone that goes quiet stops counting as armed, but keeps its history
     // (and the trust it has earned) for a long time: forgetting it would make
-    // every returning phone look brand new.
+    // every returning phone look brand new. Checked every 10 s: with tens of
+    // thousands of phones, every tick would be wasteful.
+    if (this.lastDeviceSweep !== undefined && now - this.lastDeviceSweep < 10) return;
+    this.lastDeviceSweep = now;
     for (const d of this.devices.values()) {
       const quiet = now - d.lastSeen;
       if (quiet > this.o.deviceTimeoutS && d.armed) {
@@ -377,7 +381,7 @@ export class Brain {
 
     // Relocate with the P-wave triggers: the earliest ones (closest to the
     // source, most informative) plus an even spread of the rest.
-    const ptr = this.locationSubset(this.eventTriggers(ev, 'P'));
+    const ptr = this.cachedLocationSubset(ev);
     const settled = now - ev.t0 > this.o.settleAfterS && ev.relocations > 4;
     if (ptr.length >= 3 && !(settled && now - (ev.lastRelocation ?? -Infinity) < 5)) {
       ev.relocations = (ev.relocations || 0) + 1;
@@ -402,11 +406,15 @@ export class Brain {
         ev.rmsS = loc.rmsS;
       }
     }
-    // Re-check every associated trigger against the new estimate.
-    for (const tr of this.eventTriggers(ev)) {
-      const f = this.fit(ev, tr);
-      if (!f) this.detach(ev, tr);
-      else tr.phase = f.phase;
+    // Re-check every associated trigger, but only if the estimate moved.
+    const moved = !ev.checkedAt || distanceKm(ev.lat, ev.lon, ev.checkedAt.lat, ev.checkedAt.lon) > 1 || Math.abs(ev.t0 - ev.checkedAt.t0) > 0.2 || ev.depthKm !== ev.checkedAt.depthKm;
+    if (moved) {
+      for (const tr of this.eventTriggers(ev)) {
+        const f = this.fit(ev, tr);
+        if (!f) this.detach(ev, tr);
+        else tr.phase = f.phase;
+      }
+      ev.checkedAt = { lat: ev.lat, lon: ev.lon, t0: ev.t0, depthKm: ev.depthKm };
     }
 
     const mag = this.estimateMagnitude(ev, now);
@@ -415,7 +423,12 @@ export class Brain {
       ev.mwSigma = mag.sigma;
       ev.mwHigh = mag.high;
     }
-    ev.quality = this.quality(ev, now);
+    // The quality checks decide whether to declare; once an alert is out
+    // they're only for display, so refresh them occasionally.
+    if (ev.state === 'candidate' || !ev.qualityAt || now - ev.qualityAt > 5) {
+      ev.quality = this.quality(ev, now);
+      ev.qualityAt = now;
+    }
     ev.history.push({ at: now, lat: ev.lat, lon: ev.lon, depthKm: ev.depthKm, t0: ev.t0, mw: ev.mw, n: ev.triggers.size });
 
     if (ev.state === 'candidate') {
@@ -452,6 +465,16 @@ export class Brain {
     }
   }
 
+  cachedLocationSubset(ev) {
+    let n = 0;
+    for (const k of ev.triggers) if (this.byKey.get(k)?.phase === 'P') n++;
+    const c = ev.locCache;
+    if (c && n < c.n * 1.1 && n - c.n < 20) return c.subset.filter((tr) => tr.event === ev.id && tr.phase === 'P');
+    const subset = this.locationSubset(this.eventTriggers(ev, 'P'));
+    ev.locCache = { n, subset };
+    return subset;
+  }
+
   locationSubset(trs) {
     const max = this.o.maxLocateObs;
     if (trs.length <= max) return trs;
@@ -469,12 +492,16 @@ export class Brain {
     // latest amplitude update, or its trigger-window peak. Late "coda"
     // triggers measure the middle of the shaking, which no relation
     // describes, so they're left out.
+    // A few hundred phones pin the level down; beyond that, an even sample
+    // keeps a city-sized network fast.
+    const all = this.eventTriggers(ev).filter((tr) => tr.phase === 'P' || tr.phase === 'S');
+    const cap = 2 * (this.o.magnitude?.maxObservations ?? 300);
+    const stride = all.length > cap ? all.length / cap : 1;
     const obs = [];
-    for (const tr of this.eventTriggers(ev)) {
-      if (tr.phase !== 'P' && tr.phase !== 'S') continue;
+    for (let k = 0; k < all.length && obs.length < cap; k = stride === 1 ? k + 1 : Math.floor((obs.length + 1) * stride)) {
+      const tr = all[k];
       const hypoKm = Math.hypot(distanceKm(ev.lat, ev.lon, tr.lat, tr.lon), ev.depthKm);
-      const ats = Object.keys(tr.amps).map(Number).filter((a) => this.gm.has(`${tr.phase}${a}`)).sort((a, b) => b - a);
-      if (ats.length) obs.push({ key: `${tr.phase}${ats[0]}`, value: tr.amps[ats[0]], hypoKm, w: tr.w });
+      if (tr.lastAt && this.gm.has(`${tr.phase}${tr.lastAt}`)) obs.push({ key: `${tr.phase}${tr.lastAt}`, value: tr.amps[tr.lastAt], hypoKm, w: tr.w });
       else if (this.gm.has(`${tr.phase}1.5`)) obs.push({ key: `${tr.phase}1.5`, value: Math.max(tr.pga, 1e-4), hypoKm, w: tr.w });
     }
     // Armed phones the wave has already passed that stayed quiet.
