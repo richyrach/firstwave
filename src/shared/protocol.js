@@ -110,3 +110,31 @@ export function newDeviceId(random = Math.random) {
   for (let i = 0; i < 16; i++) s += chars[Math.floor(random() * chars.length)];
   return s;
 }
+
+const r4 = (x) => Math.round(x * 1e4) / 1e4;
+
+/** The brain's state as streamed to the live map (times in Unix ms). */
+export function snapshotForWire(s, sinceS) {
+  return {
+    now: Math.round(s.now * 1000),
+    devices: s.devices,
+    armed: s.armed,
+    cells: s.cells.map((c) => [r4(c.lat), r4(c.lon), c.n]),
+    triggers: s.triggers.map((t) => [r4(t.lat), r4(t.lon), Math.round(t.t * 1000), t.event, t.phase]),
+    events: s.events
+      .filter((e) => e.state !== 'dropped' && e.t0 > sinceS)
+      .map((e) => ({
+        id: e.id,
+        state: e.state,
+        lat: e.lat,
+        lon: e.lon,
+        depthKm: e.depthKm,
+        t0: Math.round(e.t0 * 1000),
+        mw: e.mw,
+        mwSigma: e.mwSigma,
+        nTriggers: e.nTriggers,
+        quality: e.quality,
+        alert: e.alert ? alertForWire(e.alert) : null,
+      })),
+  };
+}

@@ -5,12 +5,17 @@
 // its alerts. Wavefronts and predicted shaking are computed in the browser
 // with the very same modules the server uses.
 
-import { getTable } from '/src/earth/traveltime.js';
-import { distanceKm, bearingDeg } from '/src/core/geo.js';
-import { MMI_LEVELS, mmiInfo, romanMmi } from '/src/shared/intensity.js';
-import { DEFAULT_GROUND_MOTION as gm } from '/src/network/gmpe.js';
-import { CITIES } from '/data/cities.js';
-import { t, n, lang, setLang, bindLanguageSelect } from '/web/shared/i18n.js';
+import { getTable } from '../../src/earth/traveltime.js';
+import { distanceKm, bearingDeg } from '../../src/core/geo.js';
+import { MMI_LEVELS, mmiInfo, romanMmi } from '../../src/shared/intensity.js';
+import { DEFAULT_GROUND_MOTION as gm } from '../../src/network/gmpe.js';
+import { CITIES } from '../../data/cities.js';
+import { t, n, lang, setLang, bindLanguageSelect } from '../shared/i18n.js';
+
+// On a static host (the online demo) there is no server: the whole system,
+// simulated phones and brain included, runs inside this tab instead.
+const DEMO = new URLSearchParams(location.search).has('demo') || location.hostname.endsWith('github.io');
+const local = DEMO ? new (await import('../shared/local-server.js')).LocalServer() : null;
 
 const KM_PER_DEG = 111.195;
 const RAD = Math.PI / 180;
@@ -187,7 +192,7 @@ function onAlert(a) {
   if (!st.firstAlert.has(a.eventId) || a.version === 1) st.firstAlert.set(a.eventId, a.issuedAt);
 }
 
-const es = new EventSource('/api/stream');
+const es = local || new EventSource('/api/stream');
 es.addEventListener('hello', (e) => {
   const d = JSON.parse(e.data);
   st.offset = d.serverTime - Date.now();
@@ -621,7 +626,7 @@ let scenarios = [];
 async function fillScenarios() {
   if (!scenarios.length) {
     try {
-      scenarios = await (await fetch('/api/scenarios')).json();
+      scenarios = local ? local.scenarios() : await (await fetch('/api/scenarios')).json();
     } catch {
       return;
     }
@@ -640,6 +645,16 @@ $('sim-form').addEventListener('submit', async (e) => {
   $('sim-run').disabled = true;
   $('sim-result').hidden = true;
   st.userMoved = false;
+  if (local) {
+    const body = { scenario: $('sim-scenario').value, phones: Number($('sim-phones').value) };
+    local.startSim(body).then((r) => {
+      if (!r.ok) {
+        $('sim-status').textContent = r.error;
+        $('sim-run').disabled = false;
+      }
+    });
+    return;
+  }
   try {
     const res = await fetch('/api/sim', {
       method: 'POST',
@@ -725,6 +740,11 @@ function frame(ts) {
 }
 
 window.addEventListener('resize', resize);
+if (DEMO) {
+  $('event-empty').dataset.t = 'demoEmpty';
+  $('sim-phones').value = 200;
+  document.querySelector('.phone-link').href = '../phone/#drill';
+}
 setLang(lang());
 resize();
 buildLegend();

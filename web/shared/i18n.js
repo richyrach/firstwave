@@ -14,6 +14,7 @@ export const STRINGS = {
   en: {
     phoneLink: 'This phone as a sensor',
     noEvent: 'No earthquake right now. The network is listening.',
+    demoEmpty: 'Demo: no real phones are connected here. Run a simulated earthquake below.',
     epicentre: 'Epicentre',
     depth: 'Depth',
     origin: 'Origin (UTC)',
@@ -99,6 +100,7 @@ export const STRINGS = {
   es: {
     phoneLink: 'Este teléfono como sensor',
     noEvent: 'Ningún sismo ahora. La red está escuchando.',
+    demoEmpty: 'Demo: aquí no hay teléfonos reales conectados. Simula un sismo abajo.',
     epicentre: 'Epicentro',
     depth: 'Profundidad',
     origin: 'Origen (UTC)',
@@ -183,6 +185,7 @@ export const STRINGS = {
   fa: {
     phoneLink: 'این گوشی به عنوان حسگر',
     noEvent: 'الان زلزله‌ای نیست. شبکه در حال گوش دادن است.',
+    demoEmpty: 'نسخه نمایشی: اینجا گوشی واقعی وصل نیست. یک زلزله شبیه‌سازی‌شده را از پایین اجرا کنید.',
     epicentre: 'مرکز زلزله',
     depth: 'عمق',
     origin: 'زمان وقوع (UTC)',

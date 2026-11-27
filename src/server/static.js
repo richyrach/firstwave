@@ -16,17 +16,18 @@ const TYPES = {
   '.webmanifest': 'application/manifest+json',
 };
 
-const ROUTES = {
-  '/': 'web/dashboard/index.html',
-  '/phone': 'web/phone/index.html',
-  '/phone/': 'web/phone/index.html',
+// Short entry points redirect to the real folders, so every page can use
+// relative paths and run unchanged from a static host (GitHub Pages).
+const REDIRECTS = {
+  '/': '/web/dashboard/',
+  '/phone': '/web/phone/',
+  '/phone/': '/web/phone/',
 };
 
 const ALLOWED = ['web/', 'src/', 'models/', 'data/'];
 
 /** Resolve a URL path to a file inside root, or null if it's not allowed. */
 export function resolvePath(root, pathname) {
-  if (ROUTES[pathname]) return join(root, ROUTES[pathname]);
   let rel;
   try {
     rel = decodeURIComponent(pathname).replace(/^\/+/, '');
@@ -34,6 +35,7 @@ export function resolvePath(root, pathname) {
     return null;
   }
   if (rel.includes('\0')) return null;
+  if (rel.endsWith('/')) rel += 'index.html';
   const clean = normalize(rel).replace(/\\/g, '/');
   if (clean.startsWith('..') || clean.includes('/../')) return null;
   if (!ALLOWED.some((p) => clean.startsWith(p))) return null;
@@ -44,6 +46,11 @@ export function resolvePath(root, pathname) {
 export async function serveStatic(req, res, pathname, root) {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { Allow: 'GET, HEAD' });
+    return res.end();
+  }
+  if (REDIRECTS[pathname]) {
+    const q = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+    res.writeHead(302, { Location: REDIRECTS[pathname] + q });
     return res.end();
   }
   const file = resolvePath(root, pathname);

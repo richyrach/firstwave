@@ -10,6 +10,9 @@ import { Rng } from '../core/rng.js';
 import { placePhones } from '../sim/population.js';
 import { phoneSimContext, simulatePhone, RUN_DEFAULTS } from '../eval/run.js';
 
+// Let the server (or the browser page) breathe between phones.
+const yieldToEventLoop = () => new Promise((resolve) => (typeof setImmediate === 'function' ? setImmediate(resolve) : setTimeout(resolve, 0)));
+
 export class LiveSimulation {
   constructor({ scenario, nPhones = 300, seed = 1, radiusKm = 250, t1 = 100 }) {
     this.scenario = scenario;
@@ -56,7 +59,7 @@ export class LiveSimulation {
       for (const m of r.messages) msgs.push(m);
       if (i % 4 === 3 || i === this.phones.length - 1) {
         onProgress?.(i + 1, this.phones.length);
-        await new Promise((resolve) => setImmediate(resolve));
+        await yieldToEventLoop();
       }
     }
     msgs.sort((a, b) => a.at - b.at);

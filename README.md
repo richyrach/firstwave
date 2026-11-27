@@ -3,6 +3,11 @@
 **Earthquake early warning from the phones people already carry.**
 Open source, private by design, and tested end to end in a physics simulator.
 
+**[▶ Try it in your browser](https://richyrach.github.io/firstwave/)**: pick an
+earthquake, press Run, and watch simulated phones detect it and the alerts go
+out. Everything runs in the page; nothing to install. On a phone, open
+[the alert drill](https://richyrach.github.io/firstwave/web/phone/#drill).
+
 ![The live map during a simulated M7.0 under Los Angeles, 18 seconds in: phones that felt the P-wave in red, the P and S wavefronts, predicted shaking, and a countdown for each city](docs/img/live-map.png)
 
 An earthquake sends out two kinds of waves. The first, the **P-wave**, is fast

@@ -8,14 +8,14 @@
 // (roadmap v0.2) does this properly in the background. This client is for
 // testing, demos and drills.
 
-import { PhoneDetector } from '/src/detect/detector.js';
-import { DetectorModel } from '/src/detect/classifier.js';
-import detectorJson from '/models/detector.js';
-import { localWarning } from '/src/shared/alert.js';
-import { alertFromWire, newDeviceId, COARSE_KM } from '/src/shared/protocol.js';
-import { gridCell, distanceKm, destination } from '/src/core/geo.js';
-import { CITIES } from '/data/cities.js';
-import { t, n, lang, setLang, bindLanguageSelect } from '/web/shared/i18n.js';
+import { PhoneDetector } from '../../src/detect/detector.js';
+import { DetectorModel } from '../../src/detect/classifier.js';
+import detectorJson from '../../models/detector.js';
+import { localWarning } from '../../src/shared/alert.js';
+import { alertFromWire, newDeviceId, COARSE_KM } from '../../src/shared/protocol.js';
+import { gridCell, distanceKm, destination } from '../../src/core/geo.js';
+import { CITIES } from '../../data/cities.js';
+import { t, n, lang, setLang, bindLanguageSelect } from '../shared/i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const model = DetectorModel.fromJSON(detectorJson);
@@ -341,7 +341,10 @@ function showCancelled() {
 
 function alarm(tier) {
   try {
-    navigator.vibrate?.(tier === 'action' ? [500, 200, 500, 200, 500, 200, 500] : [300, 200, 300]);
+    // Browsers only allow vibration after the user has touched the page.
+    if (!navigator.userActivation || navigator.userActivation.hasBeenActive) {
+      navigator.vibrate?.(tier === 'action' ? [500, 200, 500, 200, 500, 200, 500] : [300, 200, 300]);
+    }
   } catch {
     /* no vibration */
   }
