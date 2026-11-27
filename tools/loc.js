@@ -13,7 +13,7 @@ import { join, relative, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SKIP = new Set(['.git', 'node_modules', 'dist', '.claude', 'coverage']);
+const SKIP = new Set(['.git', 'node_modules', 'dist', '.claude', 'coverage', 'build', '.gradle']);
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -26,6 +26,10 @@ function walk(dir, out = []) {
 }
 
 function category(rel) {
+  // Data files outside the engine are generated (trained models, benchmark
+  // output, resources exported for the apps): nobody wrote them by hand.
+  if (extname(rel) === '.json' && !rel.startsWith('src/')) return 'generated';
+  if (rel.startsWith('android/')) return 'android';
   if (rel.startsWith('test/')) return 'tests';
   if (rel.startsWith('models/')) return 'generated';
   if (extname(rel) === '.md') return 'docs';
@@ -63,7 +67,7 @@ export function countLines(text, ext) {
       if (!line.includes(block[1], block[0].length)) inBlock = true;
       continue;
     }
-    if ((ext === '.js' || ext === '.mjs') && line.startsWith('//')) {
+    if (['.js', '.mjs', '.kt', '.kts'].includes(ext) && line.startsWith('//')) {
       comment++;
       continue;
     }
@@ -72,7 +76,7 @@ export function countLines(text, ext) {
   return { total: lines.length, blank, comment, code };
 }
 
-const files = walk(root).filter((p) => ['.js', '.mjs', '.css', '.html', '.md', '.json', '.svg'].includes(extname(p)));
+const files = walk(root).filter((p) => ['.js', '.mjs', '.kt', '.kts', '.css', '.html', '.md', '.json', '.svg'].includes(extname(p)));
 const rows = {};
 for (const p of files) {
   const rel = relative(root, p).replace(/\\/g, '/');
@@ -89,8 +93,8 @@ for (const p of files) {
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify(rows, null, 2));
 } else {
-  const order = ['engine', 'interface', 'tests', 'docs', 'generated', 'other'];
-  const label = { engine: 'Engine (src, bin, tools, data)', interface: 'Interface (web)', tests: 'Tests', docs: 'Docs (markdown)', generated: 'Generated models', other: 'Other' };
+  const order = ['engine', 'interface', 'android', 'tests', 'docs', 'other', 'generated'];
+  const label = { engine: 'Engine (src, bin, tools, data)', interface: 'Interface (web)', android: 'Android app (Kotlin)', tests: 'Tests', docs: 'Docs (markdown)', generated: 'Generated (not counted)', other: 'Other' };
   console.log('                                  files    lines   blank  comment   code');
   let sum = { files: 0, total: 0, blank: 0, comment: 0, code: 0 };
   for (const k of order) {
