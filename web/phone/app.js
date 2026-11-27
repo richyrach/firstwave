@@ -16,6 +16,8 @@ import { alertFromWire, newDeviceId, COARSE_KM } from '../../src/shared/protocol
 import { gridCell, distanceKm, destination } from '../../src/core/geo.js';
 import { CITIES } from '../../data/cities.js';
 import { t, n, lang, setLang, bindLanguageSelect } from '../shared/i18n.js';
+import { countryName } from '../shared/strings-web.js';
+import { openPicker } from '../shared/picker.js';
 
 const $ = (id) => document.getElementById(id);
 const model = DetectorModel.fromJSON(detectorJson);
@@ -107,31 +109,53 @@ function setPosition(lat, lon, label) {
   }
   st.city = label || (nearest && nearest.d < 40 ? nearest.city : null);
   $('where').textContent = st.city ? st.city.name : `${n(c.lat.toFixed(2))}°, ${n(c.lon.toFixed(2))}°`;
+  $('btn-city').dataset.t = 'change';
+  $('btn-city').textContent = t('change');
   heartbeat();
 }
 
+/** Ask the phone where it is (to ~1 km); fall back to the picker. */
 function locate() {
   if (!navigator.geolocation) return showCityPicker();
+  $('where').textContent = t('locating');
   navigator.geolocation.getCurrentPosition(
     (p) => setPosition(p.coords.latitude, p.coords.longitude),
-    () => showCityPicker(),
+    () => {
+      $('where').textContent = t('locationFailed');
+      showCityPicker();
+    },
     { enableHighAccuracy: false, maximumAge: 3600000, timeout: 15000 },
   );
 }
 
+/** Searchable list of cities, grouped by country, with "use my location" on top. */
 function showCityPicker() {
-  const sel = $('city');
-  sel.innerHTML = `<option value="">${t('pickCity')}</option>` + [...CITIES].sort((a, b) => a.name.localeCompare(b.name)).map((c) => `<option value="${c.name}">${c.name}</option>`).join('');
-  sel.hidden = false;
+  const byCountry = new Map();
+  for (const c of CITIES) {
+    if (!byCountry.has(c.country)) byCountry.set(c.country, []);
+    byCountry.get(c.country).push(c);
+  }
+  const groups = [...byCountry.entries()]
+    .map(([code, cities]) => ({
+      label: countryName(code, lang()),
+      items: cities.sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ id: c.name, label: c.name, keywords: `${countryName(code, 'en')} ${code}` })),
+    }))
+    .sort((a, b) => a.label.localeCompare(b.label, lang()));
+  openPicker({
+    title: t('chooseCity'),
+    placeholder: t('searchCities'),
+    closeLabel: t('close'),
+    emptyLabel: t('noMatches'),
+    selected: st.city?.name ?? null,
+    action: navigator.geolocation ? { label: t('useMyLocation'), sub: '', onClick: locate } : null,
+    groups,
+    onPick: (name) => {
+      const c = CITIES.find((x) => x.name === name);
+      if (c) setPosition(c.lat, c.lon, c);
+    },
+  });
 }
 
-$('city').addEventListener('change', (e) => {
-  const c = CITIES.find((x) => x.name === e.target.value);
-  if (c) {
-    setPosition(c.lat, c.lon, c);
-    $('city').hidden = true;
-  }
-});
 $('btn-city').addEventListener('click', showCityPicker);
 
 // ------------------------------------------------------------- sensor
@@ -370,6 +394,12 @@ function alarm(tier) {
 $('btn-dismiss').addEventListener('click', () => {
   $('alert').hidden = true;
   st.alert = null;
+  // After a drill opened from a link, go back to the start screen.
+  if (st.drillOnly) {
+    st.drillOnly = false;
+    $('live').hidden = true;
+    $('intro').hidden = false;
+  }
 });
 
 $('btn-drill').addEventListener('click', () => {
@@ -391,6 +421,7 @@ $('btn-start').disabled = false;
 
 // /phone#drill opens straight into a practice alert (for demos and docs).
 if (location.hash === '#drill') {
+  st.drillOnly = true;
   $('intro').hidden = true;
   $('live').hidden = false;
   $('btn-drill').click();

@@ -76,11 +76,41 @@ export class LocalServer {
     this.sim = s;
     this.simOutputs = [];
     this.emit('sim', s.info());
-    const ok = await s.prepare((done, total) => this.emit('sim-progress', { done, total }));
+    const progress = (done, total) => this.emit('sim-progress', { done, total });
+    let ok;
+    try {
+      ok = await this.prepareInWorker(s, progress);
+    } catch {
+      ok = await s.prepare(progress); // no module workers: do it here
+    }
     if (!ok) return { ok: false, error: 'Stopped.' };
     s.start(this.brain, Date.now() / 1000 + 8, () => this.finish(s));
     this.emit('sim', s.info());
     return { ok: true };
+  }
+
+  /** Run the heavy part (every phone's physics and detector) in a worker. */
+  prepareInWorker(s, progress) {
+    return new Promise((resolve, reject) => {
+      const w = new Worker(new URL('./sim-worker.js', import.meta.url), { type: 'module' });
+      s.state = 'preparing';
+      w.onmessage = (e) => {
+        if (e.data.type === 'progress') progress(e.data.done, e.data.total);
+        else if (e.data.type === 'done') {
+          s.phones = e.data.phones;
+          s.truths = new Map(e.data.truths);
+          s.messages = e.data.messages;
+          s.state = 'ready';
+          w.terminate();
+          resolve(true);
+        }
+      };
+      w.onerror = (err) => {
+        w.terminate();
+        reject(err);
+      };
+      w.postMessage({ scenario: s.scenario, nPhones: s.nPhones, seed: s.seed });
+    });
   }
 
   finish(s) {

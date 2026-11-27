@@ -6,11 +6,13 @@
 // with the very same modules the server uses.
 
 import { getTable } from '../../src/earth/traveltime.js';
-import { distanceKm, bearingDeg } from '../../src/core/geo.js';
+import { distanceKm, bearingDeg, destination, gridCell } from '../../src/core/geo.js';
 import { MMI_LEVELS, mmiInfo, romanMmi } from '../../src/shared/intensity.js';
 import { DEFAULT_GROUND_MOTION as gm } from '../../src/network/gmpe.js';
 import { CITIES } from '../../data/cities.js';
 import { t, n, lang, setLang, bindLanguageSelect } from '../shared/i18n.js';
+import { countryName } from '../shared/strings-web.js';
+import { openPicker } from '../shared/picker.js';
 
 // On a static host (the online demo) there is no server: the whole system,
 // simulated phones and brain included, runs inside this tab instead.
@@ -85,6 +87,7 @@ $('btn-theme').addEventListener('click', () => {
 bindLanguageSelect($('lang'), () => {
   buildLegend();
   fillScenarios();
+  labelControls();
 });
 
 // ---------------------------------------------------------------- projection
@@ -124,48 +127,127 @@ function focusOn(lat, lon, radiusKm) {
 
 // ---------------------------------------------------------------- input
 
-let drag = null;
-canvas.addEventListener('pointerdown', (e) => {
-  drag = { x: e.clientX, y: e.clientY, lat: st.view.lat, lon: st.view.lon };
-  canvas.setPointerCapture(e.pointerId);
+const clampLat = (v) => Math.max(-80, Math.min(80, v));
+const wrapLon = (v) => ((((v + 180) % 360) + 360) % 360) - 180;
+const clampZoom = (v) => Math.min(90, Math.max(0.05, v));
+
+/** Zoom by a factor, keeping the map point under (x, y) where it is. */
+function zoomAt(factor, x = st.W / 2, y = st.H / 2) {
+  const before = unproj(x, y);
+  st.view.kmPerPx = clampZoom(st.view.kmPerPx * factor);
+  const after = unproj(x, y);
+  st.view.lat = clampLat(st.view.lat + before.lat - after.lat);
+  st.view.lon = wrapLon(st.view.lon + before.lon - after.lon);
+  st.userMoved = true;
+}
+
+// One finger (or the mouse) drags; two fingers pinch to zoom and drag
+// together. Every pointer is tracked by its id, so a second finger never
+// makes the map jump, and lifting one finger carries on smoothly.
+const pointers = new Map();
+let gesture = null;
+
+function localPoint(x, y) {
+  const r = canvas.getBoundingClientRect();
+  return { x: x - r.left, y: y - r.top };
+}
+
+function beginGesture() {
+  const pts = [...pointers.values()];
+  if (!pts.length) {
+    gesture = null;
+    canvas.classList.remove('dragging');
+    return;
+  }
   canvas.classList.add('dragging');
+  if (pts.length === 1) {
+    gesture = { kind: 'pan', x: pts[0].x, y: pts[0].y, lat: st.view.lat, lon: st.view.lon };
+  } else {
+    const [a, b] = pts;
+    const mid = localPoint((a.x + b.x) / 2, (a.y + b.y) / 2);
+    gesture = { kind: 'pinch', dist: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), kmPerPx: st.view.kmPerPx, anchor: unproj(mid.x, mid.y) };
+  }
+}
+
+function moveGesture() {
+  const pts = [...pointers.values()];
+  if (!gesture) return;
+  if (gesture.kind === 'pan' && pts.length === 1) {
+    const dx = pts[0].x - gesture.x;
+    const dy = pts[0].y - gesture.y;
+    st.view.lat = clampLat(gesture.lat + (dy * st.view.kmPerPx) / KM_PER_DEG);
+    st.view.lon = wrapLon(gesture.lon - (dx * st.view.kmPerPx) / (KM_PER_DEG * Math.cos(st.view.lat * RAD)));
+    if (Math.hypot(dx, dy) > 3) st.userMoved = true;
+  } else if (gesture.kind === 'pinch' && pts.length >= 2) {
+    const [a, b] = pts;
+    st.view.kmPerPx = clampZoom((gesture.kmPerPx * gesture.dist) / Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)));
+    // Keep the spot that was between the fingers between the fingers.
+    const mid = localPoint((a.x + b.x) / 2, (a.y + b.y) / 2);
+    const here = unproj(mid.x, mid.y);
+    st.view.lat = clampLat(st.view.lat + gesture.anchor.lat - here.lat);
+    st.view.lon = wrapLon(st.view.lon + gesture.anchor.lon - here.lon);
+    st.userMoved = true;
+  }
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  try {
+    canvas.setPointerCapture(e.pointerId);
+  } catch {
+    /* pointer already gone */
+  }
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  beginGesture();
 });
 canvas.addEventListener('pointermove', (e) => {
-  if (!drag) return;
-  const dx = e.clientX - drag.x;
-  const dy = e.clientY - drag.y;
-  st.view.lat = drag.lat + (dy * st.view.kmPerPx) / KM_PER_DEG;
-  st.view.lon = drag.lon - (dx * st.view.kmPerPx) / (KM_PER_DEG * Math.cos(st.view.lat * RAD));
-  if (Math.hypot(dx, dy) > 3) st.userMoved = true;
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  moveGesture();
 });
-canvas.addEventListener('pointerup', () => {
-  drag = null;
-  canvas.classList.remove('dragging');
-});
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  canvas.addEventListener(type, (e) => {
+    if (pointers.delete(e.pointerId)) beginGesture();
+  });
+}
 canvas.addEventListener(
   'wheel',
   (e) => {
     e.preventDefault();
-    const r = canvas.getBoundingClientRect();
-    const x = e.clientX - r.left;
-    const y = e.clientY - r.top;
-    const before = unproj(x, y);
-    st.view.kmPerPx = Math.min(90, Math.max(0.05, st.view.kmPerPx * Math.exp(e.deltaY * 0.0015)));
-    const after = unproj(x, y);
-    st.view.lat += before.lat - after.lat;
-    st.view.lon += before.lon - after.lon;
-    st.userMoved = true;
+    const p = localPoint(e.clientX, e.clientY);
+    zoomAt(Math.exp(e.deltaY * 0.0015), p.x, p.y);
   },
   { passive: false },
 );
 canvas.addEventListener('dblclick', (e) => {
-  const r = canvas.getBoundingClientRect();
-  const p = unproj(e.clientX - r.left, e.clientY - r.top);
-  st.view.lat = p.lat;
-  st.view.lon = p.lon;
-  st.view.kmPerPx /= 2;
-  st.userMoved = true;
+  const p = localPoint(e.clientX, e.clientY);
+  zoomAt(0.5, p.x, p.y);
 });
+
+$('zoom-in').addEventListener('click', () => zoomAt(1 / 1.8));
+$('zoom-out').addEventListener('click', () => zoomAt(1.8));
+$('zoom-fit').addEventListener('click', () => {
+  st.userMoved = false;
+  const ev = currentEvent();
+  const sim = st.sim;
+  if (ev) focusOn(ev.lat, ev.lon, 230);
+  else if (sim?.scenario && sim.state !== 'finished' && sim.state !== 'stopped') focusOn(sim.scenario.lat, sim.scenario.lon, 230);
+  else {
+    st.focusKey = null;
+    st.view = { lat: 20, lon: 10, kmPerPx: 36000 / Math.max(400, st.W) };
+  }
+});
+$('legend-toggle').addEventListener('click', () => {
+  const open = $('legend').classList.toggle('open');
+  $('legend-toggle').setAttribute('aria-expanded', String(open));
+});
+
+/** Icon-only buttons get their accessible name in the current language. */
+function labelControls() {
+  for (const el of document.querySelectorAll('[data-label]')) {
+    el.setAttribute('aria-label', t(el.dataset.label));
+    el.title = t(el.dataset.label);
+  }
+}
 
 // ---------------------------------------------------------------- data
 
@@ -240,8 +322,8 @@ function circleKm(lat, lon, km) {
 
 function drawGraticule() {
   const span = Math.max(st.W, st.H) * st.view.kmPerPx;
-  const steps = [0.1, 0.25, 0.5, 1, 2, 5, 10, 15, 30];
-  const step = steps.find((s) => (s * KM_PER_DEG) / st.view.kmPerPx >= 80) || 30;
+  const steps = [0.1, 0.25, 0.5, 1, 2, 5, 10, 15, 30, 60];
+  const step = steps.find((s) => (s * KM_PER_DEG) / st.view.kmPerPx >= 80) || 60;
   const tl = unproj(0, 0);
   const br = unproj(st.W, st.H);
   ctx.strokeStyle = st.colors.grid;
@@ -317,7 +399,9 @@ function drawShaking(alert) {
 }
 
 function drawCities() {
-  const placed = [];
+  // Keep city names clear of the "You" marker and its label.
+  const me = meBox();
+  const placed = me ? [me] : [];
   ctx.font = '11.5px -apple-system, system-ui, "Noto Sans Arabic", Tahoma, sans-serif';
   const sorted = [...CITIES].sort((a, b) => b.pop - a.pop);
   for (const c of sorted) {
@@ -330,6 +414,7 @@ function drawCities() {
     const box = [x + 5, y - 13, x + 9 + w, y + 2];
     if (placed.some((b) => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]))) continue;
     if (c.pop < 300000 && st.view.kmPerPx > 2.2) continue;
+    if (st.W < 600 && c.pop < 500000) continue;
     if (c.pop < 5000000 && st.view.kmPerPx > 8) continue;
     placed.push(box);
     ctx.fillStyle = st.colors.ink;
@@ -409,6 +494,40 @@ function drawFronts(lat, lon, depthKm, t0Ms, dashed) {
   ctx.restore();
 }
 
+const ME_FONT = '650 12.5px -apple-system, system-ui, "Noto Sans Arabic", Tahoma, sans-serif';
+
+/** Screen box covered by the "You" marker and label, or null. */
+function meBox() {
+  if (!st.me) return null;
+  const [x, y] = proj(st.me.lat, st.me.lon);
+  ctx.font = ME_FONT;
+  const w = ctx.measureText(t('you')).width;
+  return [x - 9, y - 10, x + 15 + w, y + 9];
+}
+
+function drawMe() {
+  const [x, y] = proj(st.me.lat, st.me.lon);
+  ctx.save();
+  ctx.lineWidth = 2;
+  ctx.fillStyle = st.colors.paper;
+  ctx.strokeStyle = st.colors.ink;
+  ctx.beginPath();
+  ctx.arc(x, y, 6.5, 0, 2 * Math.PI);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = st.colors.ink;
+  ctx.beginPath();
+  ctx.arc(x, y, 2.6, 0, 2 * Math.PI);
+  ctx.fill();
+  ctx.font = ME_FONT;
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 3.5;
+  ctx.strokeStyle = st.colors.paper;
+  ctx.strokeText(t('you'), x + 10, y + 4);
+  ctx.fillText(t('you'), x + 10, y + 4);
+  ctx.restore();
+}
+
 function drawMap() {
   ctx.fillStyle = st.colors.map;
   ctx.fillRect(0, 0, st.W, st.H);
@@ -419,6 +538,7 @@ function drawMap() {
   drawCities();
   drawPhones();
   drawTriggers();
+  if (st.me) drawMe();
   const sim = st.sim;
   const simRecent = sim?.originMs && serverNow() - sim.originMs < 300000;
   if (sim?.scenario && simRecent && (sim.state === 'running' || sim.state === 'finished')) {
@@ -567,6 +687,13 @@ function updateEvent() {
   $('ev-n').textContent = n(ev.nTriggers);
 }
 
+function cityRow(name, d, mmi, left, cls = '') {
+  const info = mmiInfo(mmi);
+  const when = left > 0.5 ? t('inSeconds', Math.round(left)) : left > -15 ? t('now') : t('passed');
+  const wcls = left > 0.5 ? '' : left > -15 ? 'now' : 'past';
+  return `<tr class="${cls}"><td class="name">${name}</td><td class="dist">${n(Math.round(d))} ${t('km')}</td><td><span class="chip" style="background:${info.color}">${romanMmi(mmi)}</span></td><td class="when ${wcls}">${when}</td></tr>`;
+}
+
 function updateCities() {
   const body = $('cities').tBodies[0];
   const ev = currentEvent();
@@ -576,29 +703,29 @@ function updateCities() {
     return;
   }
   const now = serverNow();
+  const at = (lat, lon) => {
+    const d = distanceKm(alert.lat, alert.lon, lat, lon);
+    return { d, mmi: gm.mmi(alert.mwAlert ?? alert.mw, Math.hypot(d, alert.depthKm)), left: (alert.t0 + ttS.time(d, alert.depthKm) * 1000 - now) / 1000 };
+  };
   const rows = [];
   for (const c of CITIES) {
-    const d = distanceKm(alert.lat, alert.lon, c.lat, c.lon);
-    if (d > alert.radiusAwareKm + 20) continue;
-    const mmi = gm.mmi(alert.mwAlert ?? alert.mw, Math.hypot(d, alert.depthKm));
-    if (mmi < 3) continue;
-    const sAt = alert.t0 + ttS.time(d, alert.depthKm) * 1000;
-    rows.push({ c, d, mmi, left: (sAt - now) / 1000 });
+    const r = at(c.lat, c.lon);
+    if (r.d > alert.radiusAwareKm + 20 || r.mmi < 3) continue;
+    rows.push({ c, ...r });
   }
   rows.sort((a, b) => a.d - b.d);
-  if (!rows.length) {
+  // You first, if you shared where you are.
+  const me = st.me ? at(st.me.lat, st.me.lon) : null;
+  if (!rows.length && !me) {
     body.innerHTML = `<tr><td class="empty">${t('noCities')}</td></tr>`;
     return;
   }
-  body.innerHTML = rows
-    .slice(0, 9)
-    .map((r) => {
-      const info = mmiInfo(r.mmi);
-      const when = r.left > 0.5 ? t('inSeconds', Math.round(r.left)) : r.left > -15 ? t('now') : t('passed');
-      const cls = r.left > 0.5 ? '' : r.left > -15 ? 'now' : 'past';
-      return `<tr><td class="name">${r.c.name}</td><td class="dist">${n(Math.round(r.d))} ${t('km')}</td><td><span class="chip" style="background:${info.color}">${romanMmi(r.mmi)}</span></td><td class="when ${cls}">${when}</td></tr>`;
-    })
-    .join('');
+  body.innerHTML =
+    (me ? cityRow(t('you'), me.d, me.mmi, me.left, 'me') : '') +
+    rows
+      .slice(0, 9)
+      .map((r) => cityRow(r.c.name, r.d, r.mmi, r.left))
+      .join('');
 }
 
 function updateStats() {
@@ -622,6 +749,12 @@ function buildLegend() {
 // ---------------------------------------------------------------- simulation
 
 let scenarios = [];
+const DEFAULT_SCENARIO_ID = 'la-m7';
+
+function scenarioLabel(id) {
+  if (id === 'custom' && st.custom) return st.custom.name;
+  return scenarios.find((x) => x.id === id)?.name ?? id;
+}
 
 async function fillScenarios() {
   if (!scenarios.length) {
@@ -631,13 +764,77 @@ async function fillScenarios() {
       return;
     }
   }
-  const sel = $('sim-scenario');
-  const keep = sel.value;
-  const regions = [...new Set(scenarios.map((s) => s.region))];
-  sel.innerHTML = regions
-    .map((r) => `<optgroup label="${r}">${scenarios.filter((s) => s.region === r).map((s) => `<option value="${s.id}">${s.name}</option>`).join('')}</optgroup>`)
-    .join('');
-  if (keep) sel.value = keep;
+  const input = $('sim-scenario');
+  if (!input.value) input.value = scenarios.some((x) => x.id === DEFAULT_SCENARIO_ID) ? DEFAULT_SCENARIO_ID : scenarios[0]?.id || '';
+  if (st.custom && input.value === 'custom') st.custom.name = t('nearMe');
+  $('sim-scenario-name').textContent = scenarioLabel(input.value);
+}
+
+$('sim-scenario-btn').addEventListener('click', () => {
+  const regions = [...new Set(scenarios.map((x) => x.region))];
+  openPicker({
+    title: t('chooseScenario'),
+    placeholder: t('searchScenarios'),
+    closeLabel: t('close'),
+    emptyLabel: t('noMatches'),
+    selected: $('sim-scenario').value,
+    action: navigator.geolocation ? { label: t('nearMe'), sub: t('nearMeSub'), onClick: nearMe } : null,
+    groups: regions.map((r) => ({
+      label: r,
+      items: scenarios
+        .filter((x) => x.region === r)
+        .map((x) => ({ id: x.id, label: x.name.replace(/ \(hypothetical[^)]*\)$/, ''), sub: x.historical ? '' : t('hypothetical'), keywords: scenarioKeywords(x) })),
+    })),
+    onPick: (id) => {
+      st.custom = null;
+      $('sim-scenario').value = id;
+      $('sim-scenario-name').textContent = scenarioLabel(id);
+    },
+  });
+});
+
+/** Search words for a scenario: its note and the country it is in (local and English names). */
+function scenarioKeywords(x) {
+  let best = null;
+  for (const c of CITIES) {
+    const d = distanceKm(x.lat, x.lon, c.lat, c.lon);
+    if (!best || d < best.d) best = { d, cc: c.country };
+  }
+  const where = best && best.d < 500 ? `${countryName(best.cc, lang())} ${countryName(best.cc, 'en')}` : '';
+  return `${x.note || ''} ${where}`;
+}
+
+/**
+ * "An earthquake near me": ask the browser where we are (rounded to ~1 km),
+ * put a magnitude 7.0 about 60 km away, and run it. The map then shows how
+ * many seconds of warning *you* would get.
+ */
+function nearMe() {
+  $('sim-status').textContent = t('locating');
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const me = gridCell(pos.coords.latitude, pos.coords.longitude, 1);
+      st.me = { lat: me.lat, lon: me.lon };
+      // ~60 km away: far enough that a warning can arrive before the shaking
+      // (closer than ~20 km there's no time at all), close enough to be strong.
+      const epi = destination(me.lat, me.lon, Math.random() * 360, 60);
+      st.custom = { scenario: 'custom', lat: epi.lat, lon: epi.lon, depthKm: 12, mw: 7.0, name: t('nearMe') };
+      $('sim-scenario').value = 'custom';
+      $('sim-scenario-name').textContent = st.custom.name;
+      $('sim-status').textContent = '';
+      $('sim-form').requestSubmit();
+    },
+    () => {
+      $('sim-status').textContent = t('noLocation');
+    },
+    { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 },
+  );
+}
+
+function simBody() {
+  const phones = Number($('sim-phones').value);
+  const id = $('sim-scenario').value;
+  return id === 'custom' && st.custom ? { ...st.custom, phones } : { scenario: id, phones };
 }
 
 $('sim-form').addEventListener('submit', async (e) => {
@@ -646,8 +843,7 @@ $('sim-form').addEventListener('submit', async (e) => {
   $('sim-result').hidden = true;
   st.userMoved = false;
   if (local) {
-    const body = { scenario: $('sim-scenario').value, phones: Number($('sim-phones').value) };
-    local.startSim(body).then((r) => {
+    local.startSim(simBody()).then((r) => {
       if (!r.ok) {
         $('sim-status').textContent = r.error;
         $('sim-run').disabled = false;
@@ -659,7 +855,7 @@ $('sim-form').addEventListener('submit', async (e) => {
     const res = await fetch('/api/sim', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ scenario: $('sim-scenario').value, phones: Number($('sim-phones').value) }),
+      body: JSON.stringify(simBody()),
     });
     const body = await res.json();
     if (!res.ok) {
@@ -742,10 +938,12 @@ function frame(ts) {
 window.addEventListener('resize', resize);
 if (DEMO) {
   $('event-empty').dataset.t = 'demoEmpty';
-  $('sim-phones').value = 200;
+  // Phones simulate fewer phones, so the demo starts quickly.
+  $('sim-phones').value = matchMedia('(max-width: 600px)').matches ? 120 : 200;
   document.querySelector('.phone-link').href = '../phone/#drill';
 }
 setLang(lang());
+labelControls();
 resize();
 buildLegend();
 fillScenarios();

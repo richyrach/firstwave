@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { STRINGS, LANGS, toFa } from '../web/shared/i18n.js';
+import '../web/shared/strings-web.js';
 
 test('every language has every string, of the same kind', () => {
   const keys = Object.keys(STRINGS.en).sort();

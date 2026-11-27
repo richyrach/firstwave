@@ -110,7 +110,6 @@ button, select { font: inherit; color: inherit; }
 .info dd { margin: 0; font-weight: 600; text-align: end; }
 .link { border: 0; background: none; color: var(--ink-3); text-decoration: underline; padding: 0 0 0 6px; font-weight: 500; font-size: 14px; cursor: pointer; }
 
-#city { height: 44px; border: 1px solid var(--rule); background: transparent; border-radius: 3px; padding: 0 8px; }
 
 /* ---- the alert ---- */
 

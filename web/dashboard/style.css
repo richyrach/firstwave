@@ -162,7 +162,18 @@ button, input, select { font: inherit; color: inherit; }
   overflow: hidden;
 }
 
-#map { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+#map { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+
+.map-tools { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; border: 1px solid var(--rule); background: var(--paper); }
+[dir='rtl'] .map-tools { right: auto; left: 12px; }
+.map-tools button, .legend-toggle { width: 38px; height: 38px; border: 0; background: transparent; color: var(--ink-2); display: grid; place-items: center; cursor: pointer; touch-action: manipulation; }
+.map-tools button + button { border-top: 1px solid var(--rule); }
+.map-tools button:hover, .legend-toggle:hover { color: var(--ink); }
+.legend-toggle { position: absolute; left: 12px; bottom: 12px; border: 1px solid var(--rule); background: var(--paper); display: none; }
+
+.picker-btn { height: 32px; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper-2); color: var(--ink); padding: 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; min-width: 0; font: inherit; text-align: start; }
+.picker-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picker-btn svg { flex: none; color: var(--ink-3); }
 #map.dragging { cursor: grabbing; }
 
 .legend {
@@ -251,6 +262,8 @@ button, input, select { font: inherit; color: inherit; }
 .cities td.when.past { color: var(--ink-3); font-weight: 500; }
 .cities .chip { display: inline-block; min-width: 30px; text-align: center; font-size: 11px; font-weight: 700; padding: 1px 4px; color: #1b1b1b; }
 .cities .empty { color: var(--ink-3); font-size: 13px; }
+.cities tr.me td { font-weight: 700; }
+.cities tr.me td.name::before { content: ''; display: inline-block; width: 7px; height: 7px; border: 2px solid currentColor; border-radius: 50%; margin-inline-end: 6px; vertical-align: 1px; }
 
 .sim form { display: grid; grid-template-columns: 1fr 90px auto; gap: 8px; align-items: end; }
 .sim label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--ink-3); min-width: 0; }
@@ -263,7 +276,7 @@ button, input, select { font: inherit; color: inherit; }
   min-width: 0;
 }
 
-.sim button {
+.sim button[type='submit'] {
   height: 32px;
   padding: 0 16px;
   border: 1px solid var(--ink);
@@ -274,7 +287,7 @@ button, input, select { font: inherit; color: inherit; }
   cursor: pointer;
 }
 
-.sim button:disabled { opacity: 0.5; cursor: default; }
+.sim button[type='submit']:disabled { opacity: 0.5; cursor: default; }
 
 .progress { height: 3px; background: var(--rule); margin-top: 12px; }
 .progress div { height: 100%; width: 0; background: var(--ink); transition: width 0.2s linear; }
@@ -288,9 +301,26 @@ button, input, select { font: inherit; color: inherit; }
 
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; }
-  .map-wrap { min-height: 60vh; }
-  .side { border-left: 0; border-top: 1px solid var(--rule); }
-  .bar { gap: 12px; padding: 10px 16px; }
-  .stats { gap: 14px; order: 3; flex-basis: 100%; }
+  /* A fixed share of the screen (svh ignores the browser's sliding address
+     bar), so there is always page left to scroll with your thumb. */
+  .map-wrap { min-height: 300px; height: 56vh; height: 56svh; }
+  .side { border-left: 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; }
+  [dir='rtl'] .side { border-right: 0; }
+  /* What you need first: the event, then the Run button, then the details. */
+  .side .event { order: 1; }
+  .side .sim { order: 2; }
+  .side .cities { order: 3; }
+  .side .section-plot { order: 4; }
+  .bar { gap: 10px 12px; padding: 8px 16px; }
+  .stats { gap: 16px; order: 3; flex-basis: 100%; }
+  .stats dt { font-size: 10.5px; }
+  .stats dd { font-size: 14px; }
   .phone-link span { display: none; }
+  .legend { display: none; bottom: 58px; max-width: calc(100% - 24px); }
+  .legend.open { display: grid; }
+  .legend-toggle { display: grid; }
+  .scale { bottom: 12px; right: 12px; }
+  .mag { font-size: 48px; }
+  .side > section { padding: 14px 16px; }
+  .sim form { grid-template-columns: minmax(0, 1fr) 74px auto; }
 }
